@@ -1,0 +1,60 @@
+.success-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 80vh;
+  background: #f5f7fa;
+}
+
+.success-card {
+  background: white;
+  padding: 30px;
+  border-radius: 12px;
+  text-align: center;
+  width: 400px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+}
+
+.success-title {
+  color: #28a745;
+  margin-bottom: 10px;
+}
+
+.order-id {
+  font-size: 14px;
+  color: gray;
+  margin-bottom: 20px;
+}
+
+.order-details img {
+  width: 100%;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.order-details h2 {
+  margin: 10px 0;
+}
+
+.status {
+  color: green;
+  font-weight: bold;
+}
+
+.btn-group {
+  margin-top: 20px;
+}
+
+.btn-group button {
+  margin: 5px;
+  padding: 10px 15px;
+  border: none;
+  background: #007bff;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-group button:hover {
+  background: #0056b3;
+}

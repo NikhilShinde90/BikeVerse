@@ -1,0 +1,120 @@
+/* Page wrapper */
+.orders-page {
+  width: 100%;
+  min-height: calc(100vh - 60px);
+  background: #f5f7fa;
+  display: flex;
+  justify-content: center;
+}
+
+/* Container */
+.orders1-container {
+  width: 100%;
+  max-width: 1200px;
+  padding: 30px 20px;
+}
+
+/* Title */
+.orders-title {
+  text-align: center;
+  font-size: 28px;
+  font-weight: 600;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+/* No orders text */
+.no-orders {
+  text-align: center;
+  font-size: 18px;
+  color: #777;
+}
+
+/* Grid layout */
+.orders-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+/* Card */
+.order1-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 15px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(248, 245, 245, 0.08);
+  transition: 0.3s ease;
+}
+
+.order-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Image */
+.bike-image {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+/* Bike name */
+.order-card h3 {
+  font-size: 18px;
+  margin: 10px 0;
+  color: #222;
+}
+
+/* Amount */
+.amount {
+  font-size: 16px;
+  font-weight: 600;
+  color: #ff6600;
+  margin-bottom: 8px;
+}
+
+/* Status base */
+.status {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  text-transform: capitalize;
+}
+
+/* Status colors */
+.status.pending {
+  background: #fff3cd;
+  color: #856404;
+}
+
+.status.completed {
+  background: #d4edda;
+  color: #155724;
+}
+
+.status.cancelled {
+  background: #f8d7da;
+  color: #721c24;
+}
+
+/* Order ID */
+.order-id {
+  font-size: 12px;
+  color: #666;
+}
+
+/* Responsive tweaks */
+@media (max-width: 600px) {
+  .orders-title {
+    font-size: 22px;
+  }
+
+  .bike-image {
+    height: 150px;
+  }
+}

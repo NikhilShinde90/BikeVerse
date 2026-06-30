@@ -1,0 +1,353 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+}
+
+.admin-layout {
+  display: flex;
+  min-height: 100vh;
+  background: #081225;
+  color: white;
+}
+
+/* Sidebar */
+.admin-sidebar {
+  width: 260px;
+  background: #1b2538;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+
+  position: fixed;
+  top: 0;              /* ✅ FIXED */
+  left: 0;             /* ✅ IMPORTANT */
+  height: 100vh;       /* ✅ FULL HEIGHT */
+  z-index: 1000;
+}
+
+/* Main */
+.admin-main {
+  margin-left: 260px;
+  padding: 20px;
+  width: calc(100% - 260px);
+}
+/* Sidebar */
+@media (max-width: 768px) {
+  .admin-sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .admin-main {
+    margin-left: 0;   /* ✅ IMPORTANT FIX */
+    width: 100%;
+  }
+
+  .sidebar-top {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .sidebar-nav {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .sidebar-nav li {
+    white-space: nowrap;
+  }
+}
+
+.sidebar-nav li:hover {
+  background: #2d3748;
+}
+
+.sidebar-nav li.active {
+  background: #3b82f6;
+  color: white;
+}
+
+/* Logout */
+.admin-logout-btn {
+  padding: 14px;
+  border-radius: 12px;
+  background: #ef4444;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.admin-logout-btn:hover {
+  background: #dc2626;
+}
+
+/* Main Area */
+@media (max-width: 768px) {
+  .admin-main {
+    margin-left: 0;
+    padding: 20px;
+  }
+}
+
+.search-box {
+  width: 100%;
+  max-width: 400px;
+  padding: 10px 15px;
+  border-radius: 8px;
+  border: none;
+  margin-bottom: 20px;
+  background: #1f2937;
+  color: white;
+}
+
+/* Cards & Stats */
+.admin-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.admin-stat-card {
+  background: #1f2937;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+.stat-value {
+  font-size: 32px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+/* Grids */
+.orders-container,
+.dealer-grid,
+.user-grid,
+.bikes-container {
+  display: grid ;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 20px ;
+}
+
+/* Shared Card Styles */
+.order-card,
+.dealer-card,
+.user-card,
+.bike-card {
+  background: #1e293b;
+  padding: 18px;
+  border-radius: 16px;
+  text-align: left;
+}
+
+/* Images */
+.order-image,
+.bike-image {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Actions & Buttons */
+.order-actions,
+.dealer-actions,
+.user-actions {
+  margin-top: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.approve-btn {
+  background: #10b981;
+  color: white;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.approve-btn:disabled {
+  background: #065f42;
+  cursor: not-allowed;
+}
+
+.reject-btn {
+  background: #ef4444;
+  color: white;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.reject-btn:disabled {
+  background: #7f1d1d;
+  cursor: not-allowed;
+}
+
+.edit-btn {
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.edit-btn:hover {
+  background: #2563eb;
+}
+
+.delete-btn {
+  background: #ef4444;
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.delete-btn:hover {
+  background: #dc2626;
+}
+
+/* Status Badges */
+.status-badge {
+  display: inline-block;
+  padding: 5px 10px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: bold;
+  margin-top: 5px;
+}
+
+.status-badge.success {
+  background: #28a745;
+  color: white;
+}
+
+.status-badge.failed {
+  background: #dc3545;
+  color: white;
+}
+
+/* Add Bike Form */
+.add-bike-form input,
+.add-bike-form textarea {
+  display: block;
+  width: 100%;
+  max-width: 500px;
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 6px;
+  border: none;
+  background: #1f2937;
+  color: white;
+}
+
+.add-bike-form button {
+  margin-top: 10px;
+  padding: 12px 20px;
+  background: #10b981;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.add-bike-form button:hover {
+  background: #059669;
+}
+
+/* Revenue Card */
+.revenue-card {
+  background: #10b981;
+  padding: 30px;
+  border-radius: 16px;
+  text-align: center;
+  margin-top: 20px;
+}
+
+.revenue-value {
+  font-size: 40px;
+  font-weight: bold;
+  margin-top: 10px;
+}
+
+/* Modal Styling */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-image-only {
+  background: transparent;
+  padding: 0;
+  border-radius: 10px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.fullscreen-image {
+  max-width: 90vw;
+  max-height: 90vh;
+  object-fit: contain;
+  border-radius: 10px;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.8);
+  background: #fff;
+}
+
+/* responsive  */
+@media (max-width: 768px) {
+  .admin-sidebar {
+    position: relative;
+    width: 100%;
+    height: auto;
+    top: 0;
+    flex-direction: row;
+    overflow-x: auto;
+  }
+
+  .sidebar-top {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .sidebar-nav {
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+  }
+
+  .sidebar-nav li {
+    white-space: nowrap;
+  }
+}

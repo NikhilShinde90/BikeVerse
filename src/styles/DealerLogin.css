@@ -1,0 +1,48 @@
+.dealer-login-page {
+  height: 100vh;
+  background: #f1f3f6; /* same as auth */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* CARD */
+.login-card {
+  background: white;
+  padding: 40px;
+  border-radius: 8px;
+  width: 350px;
+  text-align: center;
+
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* TITLE */
+.login-card h2 {
+  margin-bottom: 20px;
+  color: #2874f0;
+}
+
+/* INPUT */
+.login-card input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+}
+
+/* BUTTON */
+.login-card button {
+  width: 100%;
+  padding: 12px;
+  background: #fb641b;
+  border: none;
+  color: white;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.login-card button:hover {
+  background: #e55a00;
+}

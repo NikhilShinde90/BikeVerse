@@ -1,0 +1,99 @@
+/* ================= ROOT ================= */
+:root {
+  --primary: #2874f0;
+  --secondary: #fb641b;
+  --bg: #f1f3f6;
+  --card: #ffffff;
+  --text: #212121;
+  --muted: #878787;
+  --border: #e0e0e0;
+}
+
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY */
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+}
+
+/* ROOT */
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* MAIN CONTENT */
+.main-content {
+  margin-top: 70px;
+  padding: 0;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ================= CARDS ================= */
+.card, .panel, section {
+  background: var(--card);
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+/* ================= INPUTS ================= */
+input, select, textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: white;
+  color: var(--text);
+  font-size: 14px;
+}
+
+/* ================= BUTTONS ================= */
+button {
+  cursor: pointer;
+  border: none;
+  border-radius: 4px;
+  padding: 10px 16px;
+  font-weight: 500;
+}
+
+/* PRIMARY BUTTON */
+.btn-primary,
+.auth-btn,
+.action-btn,
+.logout-btn {
+  background: var(--primary);
+  color: white;
+}
+
+/* SECONDARY BUTTON */
+.btn-outline {
+  background: white;
+  border: 1px solid var(--primary);
+  color: var(--primary);
+}
+
+/* ================= LINKS ================= */
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* ================= SCROLLBAR ================= */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-thumb {
+  background: #ccc;
+  border-radius: 3px;
+}

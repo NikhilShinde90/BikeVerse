@@ -1,0 +1,138 @@
+.bike-details {
+  display: flex;
+  gap: 40px;
+  padding: 40px;
+}
+
+/* IMAGE */
+.bike-left {
+  flex: 1;
+}
+
+.bike-image {
+  width: 100%;
+  max-width: 400px;
+  height: 250px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* INFO */
+.bike-info {
+  flex: 1;
+}
+
+.bike-info h1 {
+  margin-bottom: 10px;
+}
+
+/* PRICE */
+.price {
+  font-size: 22px;
+  color: green;
+  font-weight: bold;
+}
+
+/* DESCRIPTION */
+.description {
+  margin-top: 10px;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* SPEC TABLE */
+.spec-table {
+  margin-top: 10px;
+  border-collapse: collapse;
+  width: 100%;
+  max-width: 400px;
+}
+
+.spec-table td {
+  border-bottom: 1px solid #ddd;
+  padding: 8px;
+}
+
+.spec-key {
+  font-weight: bold;
+  color: #333;
+  width: 40%;
+}
+
+.spec-value {
+  color: #555;
+}
+
+/* BUTTONS LAYOUT */
+.action-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+/* COMMON BUTTON STYLE */
+.action-buttons button {
+  flex: 1;
+  height: 45px;
+  border: none;
+  border-radius: 6px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+/* BUTTON COLORS */
+.cart-btn {
+  background: #ffd814;
+}
+
+.cart-btn:hover {
+  background: #f7ca00;
+}
+
+.buy-btn {
+  background: #ff6a00;
+  color: white;
+}
+
+.buy-btn:hover {
+  background: #e55a00;
+}
+
+.back-btn {
+  background: #333;
+  color: white;
+}
+
+.notify-btn {
+  background: gray;
+  color: white;
+  cursor: not-allowed;
+}
+
+/* STATES */
+.loading,
+.error {
+  padding: 20px;
+  text-align: center;
+}
+
+.bike-image-container {
+  .bike-image {
+  width: 100%;
+  max-width: 650px;
+  height: 400px;
+  object-fit: contain;
+  background: #f5f5f5;
+  padding: 20px;
+  border-radius: 12px;
+}
+}
+
+.bike-image {
+  width: 100%;
+  max-width: 600px;
+  height: auto;
+  object-fit: contain;
+}
+

@@ -1,0 +1,64 @@
+.contact-container {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* LEFT */
+.contact-left {
+  flex: 1;
+  background: linear-gradient(135deg, #ff6b00, #ff8c42); /* 🔥 orange theme */
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 60px;
+}
+
+/* RIGHT */
+.contact-right {
+  flex: 1;
+  background: #f5f7fa; /* match your site */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* CARD */
+.contact-card {
+  width: 350px;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+}
+
+/* INPUT */
+.contact-card input,
+.contact-card textarea {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+}
+
+/* BUTTON */
+.contact-card button {
+  width: 100%;
+  padding: 10px;
+  background: #ff6b00; /* 🔥 match buttons */
+  border: none;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.contact-card button:hover {
+  background: #e55a00;
+}
+
+/* SUCCESS */
+.success-msg {
+  color: green;
+}

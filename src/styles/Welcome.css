@@ -1,0 +1,229 @@
+/* ========================= */
+/* GLOBAL */
+/* ========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+/* ========================= */
+/* NAVBAR */
+/* ========================= */
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px;
+  background: #081225;
+  color: white;
+  position: sticky;
+  top: 0;
+}
+
+.logo {
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.nav-links {
+  display: flex;
+  gap: 15px;
+}
+
+.nav-links span {
+  cursor: pointer;
+}
+
+.menu-icon {
+  display: none;
+}
+
+/* MOBILE NAV */
+@media (max-width: 768px) {
+  .menu-icon {
+    display: block;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background: #081225;
+    padding: 10px;
+    flex-direction: column;
+  }
+
+  .nav-links.active {
+    display: flex;
+  }
+}
+
+/* ========================= */
+/* HERO */
+/* ========================= */
+
+.hero {
+  height: 90vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: url("/Images/bg.jpg") no-repeat center center/cover;
+
+  position: relative;
+  color: white;
+  text-align: center;
+}
+
+.hero-buttons {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* ========================= */
+/* BUTTONS */
+/* ========================= */
+
+.button {
+  padding: 10px 15px;
+  background: #ff6b00;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.secondary-btn {
+  padding: 10px 15px;
+  border: 2px solid white;
+  background: transparent;
+  color: white;
+}
+
+/* ========================= */
+/* CAROUSEL */
+/* ========================= */
+
+.carousel-container {
+  padding: 20px;
+}
+
+.carousel-title {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: #111;
+  color: white;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.image {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.card-content {
+  padding: 10px;
+}
+
+.price {
+  color: #ff6b00;
+}
+
+/* ========================= */
+/* STATS */
+/* ========================= */
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  padding: 30px;
+  background: #081225;
+  color: white;
+}
+
+/* ========================= */
+/* FOOTER */
+/* ========================= */
+
+/* FOOTER */
+.footer {
+  background: #111;
+  color: #fff;
+  padding: 40px 20px;
+}
+
+/* ✅ DESKTOP = HORIZONTAL */
+.footer-container {
+  display: flex;
+  flex-direction: row;          /* horizontal */
+  justify-content: space-between;
+  gap: 30px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* SECTION */
+.footer-section {
+  flex: 1;
+}
+
+.footer-section h3,
+.footer-section h4 {
+  margin-bottom: 10px;
+}
+
+.footer-section p {
+  color: #ccc;
+  font-size: 14px;
+}
+
+/* LINKS */
+.footer-section ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-section ul li {
+  margin-bottom: 6px;
+  color: #ccc;
+  cursor: pointer;
+}
+
+.footer-section ul li:hover {
+  color: #fff;
+}
+
+/* BOTTOM */
+.footer-bottom {
+  border-top: 1px solid #333;
+  margin-top: 20px;
+  padding-top: 10px;
+  text-align: center;
+  color: #aaa;
+}
+
+/* ✅ MOBILE = VERTICAL */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;   /* vertical */
+    text-align: center;
+    gap: 20px;
+  }
+}
+
