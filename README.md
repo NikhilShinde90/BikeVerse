@@ -1,29 +1,260 @@
-# React + Vite
+# 🏍️ BikeVerse
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+BikeVerse is a modern full-stack web application for exploring, browsing, and managing motorcycles. It provides an engaging user experience with bike categories, featured bikes, authentication, dashboards, shopping cart functionality, and responsive design.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Features
 
-## React Compiler
+### 👤 User Features
+- User Registration & Login
+- Browse Bikes
+- Bike Details Page
+- Featured Bikes
+- Categories
+- Shopping Cart
+- Checkout
+- Order History
+- Responsive UI
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### 🛠️ Dealer Features
+- Dealer Login
+- Dealer Dashboard
+- Manage Bike Listings
 
-## Expanding the ESLint configuration
+### 🔐 Admin Features
+- Admin Login
+- Admin Dashboard
+- Manage Platform
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### 📄 Additional Features
+- Blog Section
+- Contact Page
+- Protected Routes
+- Authentication
+- Responsive Design
+- Clean User Interface
 
-## AutoVerse setup (frontend + backend)
+---
 
-1. Install dependencies for frontend:
-   `npm install`
-2. Install dependencies for backend:
-   `cd backend && npm install`
-3. Start backend server:
-   `npm run backend` (from root)
-4. Start frontend:
-   `npm run dev`
+# 📸 Screenshots
 
-Optional: run both with `npm run start:full` (requires `concurrently` installed in root).
+> Add screenshots of your application here.
+
+Example:
+
+```
+screenshots/
+├── home.png
+├── bikes.png
+├── bike-details.png
+├── cart.png
+├── admin-dashboard.png
+```
+
+---
+
+# 🏗️ Tech Stack
+
+## Frontend
+
+- React.js
+- React Router DOM
+- JavaScript (ES6+)
+- HTML5
+- CSS3
+- Vite
+
+## Backend
+
+- Node.js
+- Express.js
+
+## Tools
+
+- Git
+- GitHub
+- VS Code
+
+---
+
+# 📂 Project Structure
+
+```
+BikeVerse
+│
+├── backend/
+│
+├── public/
+│
+├── src/
+│   ├── assets/
+│   ├── components/
+│   ├── pages/
+│   ├── routes/
+│   ├── services/
+│   └── styles/
+│
+├── package.json
+├── vite.config.js
+└── README.md
+```
+
+---
+
+# ⚙️ Installation
+
+## Clone Repository
+
+```bash
+git clone https://github.com/NikhilShinde90/BikeVerse.git
+```
+
+## Navigate to Project
+
+```bash
+cd BikeVerse
+```
+
+## Install Dependencies
+
+### Frontend
+
+```bash
+npm install
+```
+
+### Backend
+
+```bash
+cd backend
+npm install
+```
+
+---
+
+# ▶️ Run the Project
+
+## Frontend
+
+```bash
+npm run dev
+```
+
+Runs on:
+
+```
+http://localhost:5173
+```
+
+## Backend
+
+```bash
+cd backend
+node index.js
+```
+
+---
+
+# 📌 Available Pages
+
+- Home
+- Bikes
+- Bike Details
+- Categories
+- Featured Bikes
+- Blog
+- Contact
+- Cart
+- Checkout
+- Orders
+- User Dashboard
+- Dealer Dashboard
+- Admin Dashboard
+- Login
+- Sign Up
+
+---
+
+# 🔒 Authentication
+
+- User Login
+- Dealer Login
+- Admin Login
+- Protected Routes
+
+---
+
+# 📈 Future Improvements
+
+- Payment Gateway Integration
+- Wishlist
+- Search & Filter
+- Reviews & Ratings
+- JWT Authentication
+- Email Verification
+- Image Upload
+- Cloud Database
+- Admin Analytics
+- Bike Comparison
+- AI Bike Recommendation
+
+---
+
+# 🤝 Contributing
+
+Contributions are welcome.
+
+1. Fork the repository
+2. Create your feature branch
+
+```bash
+git checkout -b feature-name
+```
+
+3. Commit changes
+
+```bash
+git commit -m "Add new feature"
+```
+
+4. Push
+
+```bash
+git push origin feature-name
+```
+
+5. Open a Pull Request
+
+---
+
+# 👨‍💻 Author
+
+**Nikhil Shinde**
+
+Java Full Stack Developer
+
+- Java
+- Spring Boot
+- React.js
+- Node.js
+- MySQL
+- Git & GitHub
+
+GitHub:
+https://github.com/NikhilShinde90
+
+LinkedIn:
+(Add your LinkedIn Profile)
+
+---
+
+# ⭐ Support
+
+If you like this project, consider giving it a ⭐ on GitHub.
+
+---
+
+## 📜 License
+
+This project is developed for learning and portfolio purposes.
