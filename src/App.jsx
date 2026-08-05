@@ -2,7 +2,13 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import "./App.css";
 
 import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
 import ProtectedRoute from "./routes/ProtectedRoute";
+
+import Profile from "./pages/Profile";
+
+import { ToastContainer } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 // Pages
 import Welcome from "./pages/Welcome";
@@ -17,6 +23,7 @@ import Contact from "./pages/Contact";
 
 import BikeList from "./pages/BikeList";
 import BikeDetails from "./pages/BikeDetails";
+import ErrorBoundary from "./components/ErrorBoundary";
 import PaymentSuccess from "./pages/PaymentSuccess";
 import Orders from "./pages/Orders";
 
@@ -24,6 +31,8 @@ import Cart from "./pages/Cart";
 import Checkout from "./pages/Checkout";
 
 import FeaturedPage from "./pages/FeaturedPage";
+import SearchResults from "./pages/SearchResults";
+import ResetPassword from "./pages/ResetPassword";
 
 // Dashboards
 import AdminDashboard from "./pages/AdminDashboard";
@@ -32,8 +41,9 @@ import UserDashboard from "./pages/UserDashboard";
 
 function App() {
   return (
-    <BrowserRouter>
-      <Navbar />
+    <ErrorBoundary>
+      <BrowserRouter>
+        <Navbar />
 
       <Routes>
         {/* HOME */}
@@ -46,17 +56,19 @@ function App() {
 
         {/* SIGNUP */}
         <Route path="/signup" element={<SignUp />} />
+        <Route path="/reset-password" element={<ResetPassword />} />
 
         {/* NAVIGATION */}
         <Route path="/categories" element={<Categories />} />
         <Route path="/featured" element={<FeaturedPage />} />
         <Route path="/about" element={<Blog />} />
         <Route path="/contact" element={<Contact />} />
+        <Route path="/search" element={<SearchResults />} />
 
         {/* BIKES */}
         <Route path="/bikes" element={<BikeList />} />
         <Route path="/bikes/:category" element={<BikeList />} />
-        <Route path="/bike/:id" element={<BikeDetails />} />
+        <Route path="/bike/:id" element={<ErrorBoundary><BikeDetails /></ErrorBoundary>} />
 
         {/* PAYMENT */}
         <Route path="/payment-success/:orderId" element={<PaymentSuccess />} />
@@ -96,8 +108,19 @@ function App() {
             </ProtectedRoute>
           }
         />
+        <Route
+          path="/profile"
+          element={
+            <ProtectedRoute role="USER">
+              <Profile />
+            </ProtectedRoute>
+          }
+        />
       </Routes>
-    </BrowserRouter>
+        <Footer />
+        <ToastContainer position="top-right" autoClose={3000} theme="colored" />
+      </BrowserRouter>
+    </ErrorBoundary>
   );
 }
 

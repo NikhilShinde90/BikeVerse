@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
+import ConfirmDialog from "../components/ConfirmDialog";
 import {
   getDealerBikes,
   addBike,
@@ -40,6 +42,12 @@ const DealerDashboard = () => {
   });
 
   const [preview, setPreview] = useState("");
+  const [confirmState, setConfirmState] = useState({
+    open: false,
+    title: "",
+    message: "",
+    onConfirm: null,
+  });
 
   useEffect(() => {
     if (!dealer) {
@@ -75,7 +83,7 @@ const DealerDashboard = () => {
   //  FIXED FUNCTION
   const handleSubmit = async () => {
     if (!bike.name || !bike.brand || !bike.price || !bike.category || !bike.imageUrl) {
-      alert("All fields required");
+      toast.warning("All fields are required");
       return;
     }
 
@@ -156,15 +164,48 @@ const DealerDashboard = () => {
     setActiveTab("bikes");
   };
 
-  const handleDelete = async (id) => {
-    if (!window.confirm("Delete this bike?")) return;
-    await deleteBike(id);
-    fetchBikes();
+  const handleDelete = (id) => {
+    setConfirmState({
+      open: true,
+      title: "Delete Bike",
+      message: "Are you sure you want to delete this bike? This action cannot be undone.",
+      onConfirm: async () => {
+        try {
+          await deleteBike(id);
+          toast.success("Bike deleted successfully");
+          fetchBikes();
+        } catch (error) {
+          console.error(error);
+          toast.error("Failed to delete bike");
+        }
+      },
+    });
   };
 
   const handleLogout = () => {
-    localStorage.removeItem("dealer");
-    navigate("/login/dealer");
+    setConfirmState({
+      open: true,
+      title: "Logout",
+      message: "Are you sure you want to logout?",
+      onConfirm: () => {
+        localStorage.removeItem("dealer");
+        navigate("/login/dealer");
+      },
+    });
+  };
+
+  const resolveImageUrl = (imageUrl) => {
+    if (!imageUrl) {
+      return "https://via.placeholder.com/300";
+    }
+
+    if (imageUrl.startsWith("http")) {
+      return imageUrl;
+    }
+
+    const serverBase = (import.meta.env.VITE_API_BASE_URL || "http://localhost:8080/api").replace(/\/api\/?$/, "");
+    const normalizedPath = imageUrl.startsWith("/") ? imageUrl : `/${imageUrl}`;
+    return `${serverBase}${normalizedPath}`;
   };
 
   return (
@@ -189,6 +230,15 @@ const DealerDashboard = () => {
 
         <button className="logout-btn" onClick={handleLogout}>Logout</button>
       </div>
+      <ConfirmDialog
+        open={confirmState.open}
+        title={confirmState.title}
+        message={confirmState.message}
+        confirmText="Confirm"
+        cancelText="Cancel"
+        onConfirm={confirmState.onConfirm}
+        onCancel={() => setConfirmState((prev) => ({ ...prev, open: false }))}
+      />
 
       {/* MAIN */}
       <div className="main">
@@ -268,11 +318,7 @@ const DealerDashboard = () => {
               {bikes.map((b) => (
                 <div key={b.id} className="bike-card">
                   <img
-                    src={
-                      b.imageUrl?.startsWith("http")
-                        ? b.imageUrl
-                        : `http://localhost:8080/uploads/${b.imageUrl}`
-                    }
+                    src={resolveImageUrl(b.imageUrl)}
                     alt={b.name}
                   />
                   <h3>{b.name}</h3>

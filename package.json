@@ -14,9 +14,14 @@
   "dependencies": {
     "@cashfreepayments/cashfree-js": "^1.0.7",
     "axios": "^1.13.6",
+    "framer-motion": "^12.43.0",
+    "lottie-react": "^2.4.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
+    "react-icons": "^5.7.0",
     "react-router-dom": "^7.13.0",
+    "react-toastify": "^11.1.0",
+    "sweetalert2": "^11.26.25",
     "swiper": "^12.1.3"
   },
   "devDependencies": {

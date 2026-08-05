@@ -1,229 +1,292 @@
-/* ========================= */
-/* GLOBAL */
-/* ========================= */
+/* ==================================================
+   GOOGLE FONT
+================================================== */
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-  font-family: Arial, sans-serif;
+/* ==================================================
+   RESET
+================================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
 }
 
-/* ========================= */
-/* NAVBAR */
-/* ========================= */
-
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  padding: 15px;
-  background: #081225;
-  color: white;
-  position: sticky;
-  top: 0;
+html,
+body,
+#root{
+    width:100%;
+    height:100%;
+    overflow-x:hidden;
 }
 
-.logo {
-  font-weight: bold;
-  cursor: pointer;
-}
+/* ==================================================
+   HERO
+================================================== */
 
-.nav-links {
-  display: flex;
-  gap: 15px;
-}
+.hero{
+    position: relative;
+    width: 100%;
+    height: calc(100vh - 70px);
 
-.nav-links span {
-  cursor: pointer;
-}
-
-.menu-icon {
-  display: none;
-}
-
-/* MOBILE NAV */
-@media (max-width: 768px) {
-  .menu-icon {
-    display: block;
-  }
-
-  .nav-links {
-    display: none;
-    position: absolute;
-    top: 60px;
-    right: 0;
-    background: #081225;
-    padding: 10px;
-    flex-direction: column;
-  }
-
-  .nav-links.active {
     display: flex;
-  }
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
 }
 
-/* ========================= */
-/* HERO */
-/* ========================= */
+/* ==================================================
+   VIDEO
+================================================== */
 
-.hero {
-  height: 90vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  background: url("/Images/bg.jpg") no-repeat center center/cover;
-
-  position: relative;
-  color: white;
-  text-align: center;
+.hero-video{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    z-index:0;
 }
 
-.hero-buttons {
-  margin-top: 20px;
-  display: flex;
-  gap: 10px;
-  justify-content: center;
+/* ==================================================
+   OVERLAY
+================================================== */
+
+.hero-overlay{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.55);
+    z-index:1;
 }
 
-/* ========================= */
-/* BUTTONS */
-/* ========================= */
+/* ==================================================
+   CONTENT
+================================================== */
 
-.button {
-  padding: 10px 15px;
-  background: #ff6b00;
-  color: white;
-  border: none;
-  cursor: pointer;
-}
-
-.secondary-btn {
-  padding: 10px 15px;
-  border: 2px solid white;
-  background: transparent;
-  color: white;
-}
-
-/* ========================= */
-/* CAROUSEL */
-/* ========================= */
-
-.carousel-container {
-  padding: 20px;
-}
-
-.carousel-title {
-  text-align: center;
-  margin-bottom: 20px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 20px;
-}
-
-.card {
-  background: #111;
-  color: white;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-.image {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
-}
-
-.card-content {
-  padding: 10px;
-}
-
-.price {
-  color: #ff6b00;
-}
-
-/* ========================= */
-/* STATS */
-/* ========================= */
-
-.stats {
-  display: flex;
-  justify-content: space-around;
-  padding: 30px;
-  background: #081225;
-  color: white;
-}
-
-/* ========================= */
-/* FOOTER */
-/* ========================= */
-
-/* FOOTER */
-.footer {
-  background: #111;
-  color: #fff;
-  padding: 40px 20px;
-}
-
-/* ✅ DESKTOP = HORIZONTAL */
-.footer-container {
-  display: flex;
-  flex-direction: row;          /* horizontal */
-  justify-content: space-between;
-  gap: 30px;
-  max-width: 1200px;
-  margin: auto;
-}
-
-/* SECTION */
-.footer-section {
-  flex: 1;
-}
-
-.footer-section h3,
-.footer-section h4 {
-  margin-bottom: 10px;
-}
-
-.footer-section p {
-  color: #ccc;
-  font-size: 14px;
-}
-
-/* LINKS */
-.footer-section ul {
-  list-style: none;
-  padding: 0;
-}
-
-.footer-section ul li {
-  margin-bottom: 6px;
-  color: #ccc;
-  cursor: pointer;
-}
-
-.footer-section ul li:hover {
-  color: #fff;
-}
-
-/* BOTTOM */
-.footer-bottom {
-  border-top: 1px solid #333;
-  margin-top: 20px;
-  padding-top: 10px;
-  text-align: center;
-  color: #aaa;
-}
-
-/* ✅ MOBILE = VERTICAL */
-@media (max-width: 768px) {
-  .footer-container {
-    flex-direction: column;   /* vertical */
+.hero-content{
+    position: relative;
+    z-index: 2;
     text-align: center;
-    gap: 20px;
-  }
+    width: 90%;
+    max-width: 900px;
 }
 
+.hero-content h1{
+    font-size:70px;
+    font-weight:700;
+    color:#ff6b00;
+    line-height:1.2;
+    margin-bottom:20px;
+}
+
+.hero-content p{
+    max-width:700px;
+    margin:0 auto 40px;
+
+    color:#f5f5f5;
+
+    font-size:22px;
+    line-height:1.8;
+}
+
+/* ==================================================
+   BUTTONS
+================================================== */
+
+.hero-buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.button{
+    padding:16px 38px;
+    border:none;
+    border-radius:50px;
+    background:#fb641b;
+    color:#fff;
+    cursor:pointer;
+    font-size:17px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.button:hover{
+    background:#ff7d34;
+    transform:translateY(-4px);
+}
+
+.secondary-btn{
+    padding:16px 38px;
+    border-radius:50px;
+    border:2px solid #fff;
+    background:transparent;
+    color:#fff;
+    cursor:pointer;
+    font-size:17px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.secondary-btn:hover{
+    background:#fff;
+    color:#111;
+    transform:translateY(-4px);
+}
+
+/* ==================================================
+   FEATURED SECTION
+================================================== */
+
+.carousel-container{
+    padding:80px 8%;
+    background:#ffffff;
+}
+
+.carousel-title{
+    font-size:40px;
+    text-align:center;
+    color:#222;
+    margin-bottom:40px;
+}
+
+/* ==================================================
+   STATS
+================================================== */
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:30px;
+    padding:80px 8%;
+    background:#081225;
+}
+
+.stat-card{
+    background:rgba(255,255,255,.05);
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:20px;
+    text-align:center;
+    padding:35px 20px;
+    transition:.3s;
+}
+
+.stat-card:hover{
+    transform:translateY(-8px);
+    border-color:#fb641b;
+    box-shadow:0 10px 30px rgba(251,100,27,.35);
+}
+
+.stat-card h2{
+    color:#fb641b;
+    font-size:42px;
+    margin-bottom:10px;
+}
+
+.stat-card p{
+    color:#ddd;
+    font-size:18px;
+}
+
+/* ==================================================
+   ANIMATION
+================================================== */
+
+@keyframes fadeUp{
+
+    from{
+        opacity:0;
+        transform:translateY(30px);
+    }
+
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+
+}
+
+.hero-content{
+    animation:fadeUp 1s ease;
+}
+
+/* ==================================================
+   RESPONSIVE
+================================================== */
+
+@media(max-width:992px){
+
+.hero-content h1{
+    font-size:54px;
+}
+
+.hero-content p{
+    font-size:20px;
+}
+
+.stats{
+    grid-template-columns:repeat(2,1fr);
+}
+
+}
+
+@media(max-width:768px){
+
+.hero{
+    height:90vh;
+}
+
+.hero-content h1{
+    font-size:42px;
+}
+
+.hero-content p{
+    font-size:17px;
+}
+
+.hero-buttons{
+    flex-direction:column;
+    align-items:center;
+}
+
+.button,
+.secondary-btn{
+    width:260px;
+}
+
+.stats{
+    grid-template-columns:1fr;
+}
+
+.carousel-title{
+    font-size:32px;
+}
+
+}
+
+@media(max-width:480px){
+
+.hero-content h1{
+    font-size:32px;
+}
+
+.hero-content p{
+    font-size:15px;
+}
+
+.button,
+.secondary-btn{
+    width:100%;
+    max-width:280px;
+}
+
+.carousel-container,
+.stats{
+    padding:50px 20px;
+}
+
+}

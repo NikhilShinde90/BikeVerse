@@ -1,177 +1,203 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { toast } from "react-toastify";
 import { signupUser } from "../services/authService";
 import "../styles/Auth.css";
 
-const SignUp = () => {
+function SignUp() {
   const navigate = useNavigate();
-  const [error, setError] = useState("");
 
-    const [form, setForm] = useState({
+  const [showPassword, setShowPassword] = useState(false);
+
+  const [form, setForm] = useState({
     name: "",
     email: "",
     password: "",
     role: "USER",
   });
 
-   const handleSubmit = async (e) => {
-  e.preventDefault();
-  setError("");
+  const handleChange = (e) => {
+    setForm({
+      ...form,
+      [e.target.name]: e.target.value,
+    });
+  };
 
-  // this is the Validation function
-  const validateForm = (form) => {
-    const { name, email, password } = form;
-
-    if (!name || !email || !password) {
-      return "Please fill in all fields.";
+  const validateForm = () => {
+    if (!form.name || !form.email || !form.password) {
+      toast.warning("Please fill all fields");
+      return false;
     }
 
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      return "Please enter a valid email address.";
+
+    if (!emailRegex.test(form.email)) {
+      toast.error("Enter a valid email address");
+      return false;
     }
 
     const passwordRegex =
       /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/;
 
-    if (!passwordRegex.test(password)) {
-      return "Password must be at least 8 characters long and include uppercase, lowercase, number, and special character.";
+    if (!passwordRegex.test(form.password)) {
+      toast.error(
+        "Password must contain uppercase, lowercase, number & special character."
+      );
+      return false;
     }
 
-    return null;
+    return true;
   };
 
-  //  CALL validation
-  const errorMessage = validateForm(form);
-  if (errorMessage) {
-    setError(errorMessage);
-    return;
-  }
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
-  try {
-    //  Call API
-    await signupUser(form);
+    if (!validateForm()) return;
 
-    alert("Registration successful");
+    try {
+      await signupUser(form);
 
-    //  Redirect AFTER success
-    if (form.role === "ADMIN") {
-      navigate("/login/admin");
-    } else if (form.role === "DEALER") {
-      navigate("/login/dealer");
-    } else {
-      navigate("/login/user");
+      toast.success("Registration Successful 🎉");
+
+      setTimeout(() => {
+        if (form.role === "ADMIN") {
+          navigate("/login/admin");
+        } else if (form.role === "DEALER") {
+          navigate("/login/dealer");
+        } else {
+          navigate("/login/user");
+        }
+      }, 1200);
+
+    } catch (err) {
+      console.error(err);
+
+      toast.error(
+        err.response?.data?.message ||
+          "Registration Failed"
+      );
     }
-
-  } catch (err) {
-    console.error("Signup failed:", err);
-
-    setError(
-      err.response?.data?.message ||
-      "Registration failed. Please try again."
-    );
-  }
-};
+  };
 
   return (
     <div className="auth-wrapper">
-      <div className="auth-card fade-in">
+
+      <div className="auth-card">
+
         <h2>
           CREATE <span>ACCOUNT</span>
         </h2>
 
-       
-
         <form onSubmit={handleSubmit}>
+
           <div className="input-group">
             <input
+              type="text"
               name="name"
-              placeholder="Name"
+              placeholder="Full Name"
               value={form.name}
-              onChange={(e) =>
-                setForm({
-                  ...form,
-                  name: e.target.value,
-                })
-              }
+              onChange={handleChange}
             />
           </div>
 
           <div className="input-group">
             <input
-              name="email"
               type="email"
-              placeholder="Email"
+              name="email"
+              placeholder="Email Address"
               value={form.email}
-              onChange={(e) =>
-                setForm({
-                  ...form,
-                  email: e.target.value,
-                })
-              }
+              onChange={handleChange}
             />
           </div>
 
           <div className="input-group">
             <input
+              type={showPassword ? "text" : "password"}
               name="password"
-              type="password"
               placeholder="Password"
               value={form.password}
-              onChange={(e) =>
-                setForm({
-                  ...form,
-                  password: e.target.value,
-                })
-              }
+              onChange={handleChange}
             />
           </div>
 
-          {/*  Role dropdown */}
-          <div className="input-group">
-            <select
-              style={{
-                width: "100%",
-                padding: "16px 20px",
-                borderRadius: "12px",
-                border: "1px solid var(--border-subtle)",
-                background: "rgba(0,0,0,0.4)",
-                color: "var(--text-primary)",
-                fontSize: "1rem",
-              }}
-              value={form.role}
-              onChange={(e) =>
-                setForm({
-                  ...form,
-                  role: e.target.value,
-                })
-              }
-            >
-              <option value="USER">User</option>
-              <option value="DEALER">Dealer</option>
-              <option value="ADMIN">Admin</option>
-            </select>
-          </div>
-
-           {error && (
-          <p
+          <div
             style={{
-              color: "#ff4d4d",
-              marginBottom: "16px",
-              fontSize: "0.9rem",
+              color: "#fff",
+              marginBottom: "20px",
+              fontSize: "14px",
             }}
           >
-            {error}
-          </p>
-        )}
+            <label>
+              <input
+                type="checkbox"
+                checked={showPassword}
+                onChange={() =>
+                  setShowPassword(!showPassword)
+                }
+                style={{
+                  marginRight: "8px",
+                }}
+              />
+              Show Password
+            </label>
+          </div>
 
-          <button type="submit" className="auth-btn">
-            Register
+          <div className="input-group">
+
+            <select
+              name="role"
+              value={form.role}
+              onChange={handleChange}
+            >
+              <option value="USER">
+                User
+              </option>
+
+              <option value="DEALER">
+                Dealer
+              </option>
+
+              <option value="ADMIN">
+                Admin
+              </option>
+
+            </select>
+
+          </div>
+
+          <button
+            type="submit"
+            className="auth-btn"
+          >
+            Create Account
           </button>
+
         </form>
+
+        <div className="auth-link">
+
+          Already have an account?
+
+          <span
+            onClick={() => {
+              if (form.role === "ADMIN") {
+                navigate("/login/admin");
+              } else if (form.role === "DEALER") {
+                navigate("/login/dealer");
+              } else {
+                navigate("/login/user");
+              }
+            }}
+          >
+            {" "}Login
+          </span>
+
+        </div>
+
       </div>
+
     </div>
   );
-};
+}
 
 export default SignUp;

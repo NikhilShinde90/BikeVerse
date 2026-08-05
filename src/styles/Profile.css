@@ -1,0 +1,225 @@
+/* =========================================
+   PROFILE PAGE
+========================================= */
+
+.profile-page {
+  min-height: calc(100vh - 140px);
+  background: #f8fafc;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 40px 20px;
+}
+
+/* =========================================
+   PROFILE CARD
+========================================= */
+
+.profile-card {
+  width: 100%;
+  max-width: 900px;
+  background: #ffffff;
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  overflow: hidden;
+  animation: fadeIn .4s ease;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.profile-header {
+  background: linear-gradient(135deg, #1e293b, #334155);
+  color: white;
+  padding: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+
+.profile-header h2 {
+  margin: 0;
+  font-size: 28px;
+}
+
+.role-badge {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 6px 14px;
+  border-radius: 50px;
+  background: rgba(255,255,255,.15);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* =========================================
+   AVATAR
+========================================= */
+
+.profile-avatar {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ff6b00, #ff8800);
+  color: #ffffff;
+  font-size: 34px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20px;
+  box-shadow: 0 5px 15px rgba(255, 107, 0, 0.3);
+}
+
+.profile-header > div {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* =========================================
+   EDIT BUTTON
+========================================= */
+
+.edit-btn {
+  border: none;
+  background: #ff6b00;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: .3s;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.edit-btn:hover {
+  background: #e05e00;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 14px rgba(255, 107, 0, 0.35);
+}
+
+/* =========================================
+   BODY
+========================================= */
+
+.profile-body {
+  padding: 35px;
+}
+
+/* =========================================
+   FORM FIELDS
+========================================= */
+
+.profile-field {
+  margin-bottom: 22px;
+}
+
+.profile-field label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+  color: #334155;
+  font-weight: 600;
+}
+
+.profile-field input,
+.profile-field textarea {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid #dbe2ea;
+  border-radius: 10px;
+  font-size: 15px;
+  transition: .3s;
+  background: #ffffff;
+  box-sizing: border-box;
+}
+
+.profile-field textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.profile-field input:focus,
+.profile-field textarea:focus {
+  border-color: #3b82f6;
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(59,130,246,.12);
+}
+
+.profile-field input:disabled,
+.profile-field textarea:disabled {
+  background: #f8fafc;
+  cursor: not-allowed;
+}
+
+/* =========================================
+   SAVE BUTTON
+========================================= */
+
+.save-btn {
+  width: 100%;
+  padding: 15px;
+  border: none;
+  border-radius: 10px;
+  background: #16a34a;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.save-btn:hover {
+  background: #15803d;
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+  .profile-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+  }
+
+  .profile-header > div {
+    flex-direction: column;
+  }
+
+  .profile-avatar {
+    margin-right: 0;
+  }
+
+  .profile-body {
+    padding: 25px;
+  }
+
+}
+
+/* =========================================
+   ANIMATION
+========================================= */
+
+@keyframes fadeIn {
+
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+}

@@ -1,0 +1,127 @@
+:root{
+  --primary:#081225;
+  --secondary:#0b0f19;
+
+  --card:#14213d;
+  --card-hover:#1a2b4d;
+
+  --orange:#ff6a00;
+  --orange-hover:#ff8124;
+
+  --green:#32d74b;
+
+  --white:#ffffff;
+  --gray:#cbd5e1;
+
+  --border:#223557;
+}
+
+/* Premium design tokens */
+:root{
+  --bg-grad: linear-gradient(180deg, #0b1020 0%, #081225 100%);
+  --surface: rgba(255,255,255,0.03);
+  --glass: rgba(255,255,255,0.04);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --shadow-soft: 0 6px 18px rgba(2,6,23,0.45);
+  --shadow-subtle: 0 4px 10px rgba(2,6,23,0.25);
+  --transition-fast: 180ms cubic-bezier(.2,.9,.2,1);
+  --transition-mid: 280ms cubic-bezier(.2,.9,.2,1);
+  --max-width: 1200px;
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@600;700&display=swap');
+
+/* Global base */
+html,body,#root{
+  height:100%;
+}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+  background: var(--bg-grad);
+  color: var(--white);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+  transition: background var(--transition-mid), color var(--transition-mid);
+}
+
+/* Container */
+.container{
+  width:100%;
+  max-width:var(--max-width);
+  margin:0 auto;
+  padding:0 20px;
+}
+
+/* Buttons */
+.btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:10px 16px;
+  border-radius:var(--radius-sm);
+  border:1px solid transparent;
+  cursor:pointer;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+  font-weight:600;
+}
+
+.btn-primary{
+  background: linear-gradient(90deg,var(--orange),var(--orange-hover));
+  color:var(--white);
+  box-shadow: var(--shadow-soft);
+}
+.btn-primary:hover{ transform: translateY(-2px); }
+
+.btn-ghost{
+  background: transparent;
+  color:var(--gray);
+  border-color: rgba(255,255,255,0.06);
+}
+
+/* Cards / panels */
+.card{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: var(--radius-md);
+  padding:16px;
+  box-shadow: var(--shadow-subtle);
+  border: 1px solid rgba(255,255,255,0.04);
+  transition: transform var(--transition-mid), box-shadow var(--transition-mid), background var(--transition-mid);
+}
+.card:hover{ transform: translateY(-6px); box-shadow: var(--shadow-soft); }
+
+.glass{
+  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
+  backdrop-filter: blur(6px) saturate(110%);
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+/* Images */
+.image-wrapper img{
+  width:100%;
+  height:auto;
+  border-radius: var(--radius-sm);
+  object-fit:cover;
+}
+
+/* Typography helpers */
+h1,h2,h3{ font-family: Poppins, Inter, sans-serif; margin:0 0 8px 0; }
+p{ margin:0 0 12px 0; color:var(--gray); }
+
+/* Utilities */
+.muted{ color:var(--gray); }
+.price-badge{ background: rgba(0,0,0,0.35); padding:6px 10px; border-radius:999px; font-weight:700; }
+
+/* Motion / accessibility */
+@media (prefers-reduced-motion: reduce){
+  *{ transition:none !important; animation:none !important; }
+}
+
+/* Small responsive tweaks */
+@media (max-width: 768px){
+  .container{ padding:0 12px; }
+  .bike-grid{ grid-template-columns: repeat(1,1fr); }
+}

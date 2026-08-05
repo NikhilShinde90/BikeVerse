@@ -52,4 +52,5 @@ const AdminProtectedRoute = ({ children, role }) => {
   return children;
 };
 
+
 export default ProtectedRoute;

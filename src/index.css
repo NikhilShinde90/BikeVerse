@@ -1,12 +1,15 @@
 /* ================= ROOT ================= */
 :root {
-  --primary: #2874f0;
-  --secondary: #fb641b;
-  --bg: #f1f3f6;
-  --card: #ffffff;
-  --text: #212121;
-  --muted: #878787;
-  --border: #e0e0e0;
+  --primary: #2563eb;
+  --secondary: #f97316;
+  --accent: #06b6d4;
+  --bg: #f5f7fb;
+  --surface: #ffffff;
+  --surface-alt: #eef4ff;
+  --text: #0f172a;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
 }
 
 /* RESET */
@@ -18,10 +21,11 @@
 
 /* BODY */
 body {
-  background: var(--bg);
+  background: linear-gradient(135deg, #f8fbff 0%, #eef4ff 100%);
   color: var(--text);
-  font-family: Arial, sans-serif;
+  font-family: "Inter", "Segoe UI", sans-serif;
   min-height: 100vh;
+  line-height: 1.5;
 }
 
 /* ROOT */
@@ -33,38 +37,52 @@ body {
 /* MAIN CONTENT */
 .main-content {
   margin-top: 70px;
-  padding: 0;
-  max-width: 100%;
+  min-height: calc(100vh - 70px);
+  padding: 24px;
+  max-width: 1400px;
   margin-left: auto;
   margin-right: auto;
 }
 
 /* ================= CARDS ================= */
-.card, .panel, section {
-  background: var(--card);
-  border-radius: 6px;
+.card,
+.panel {
+  background: var(--surface);
+  border-radius: 20px;
   border: 1px solid var(--border);
-  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+  box-shadow: var(--shadow);
 }
 
 /* ================= INPUTS ================= */
 input, select, textarea {
   width: 100%;
-  padding: 10px;
-  border-radius: 4px;
+  padding: 12px 14px;
+  border-radius: 12px;
   border: 1px solid var(--border);
   background: white;
   color: var(--text);
   font-size: 14px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
 }
 
 /* ================= BUTTONS ================= */
 button {
   cursor: pointer;
   border: none;
-  border-radius: 4px;
-  padding: 10px 16px;
-  font-weight: 500;
+  border-radius: 999px;
+  padding: 10px 18px;
+  font-weight: 600;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
 }
 
 /* PRIMARY BUTTON */
@@ -72,8 +90,16 @@ button {
 .auth-btn,
 .action-btn,
 .logout-btn {
-  background: var(--primary);
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
   color: white;
+  box-shadow: 0 10px 25px rgba(37, 99, 235, 0.2);
+}
+
+.btn-primary:hover,
+.auth-btn:hover,
+.action-btn:hover,
+.logout-btn:hover {
+  box-shadow: 0 12px 28px rgba(249, 115, 22, 0.22);
 }
 
 /* SECONDARY BUTTON */
@@ -91,9 +117,10 @@ a {
 
 /* ================= SCROLLBAR ================= */
 ::-webkit-scrollbar {
-  width: 6px;
+  width: 8px;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: #ccc;
-  border-radius: 3px;
+  background: linear-gradient(135deg, var(--primary), var(--secondary));
+  border-radius: 999px;
 }

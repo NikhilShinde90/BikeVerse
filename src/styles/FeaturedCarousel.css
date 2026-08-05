@@ -1,207 +1,486 @@
-/* ================== VARIABLES ================== */
-.carousel-section {
-  --neon-orange: #ff4500;
-  --dark-bg: #0d0d0d;
-  --glass-bg: rgba(20, 20, 20, 0.6);
-  --glass-border: rgba(255, 255, 255, 0.08);
+/* ======================================================
+   FEATURED BIKES
+====================================================== */
 
-  padding: 80px 5%;
-  background: transparent;
-  position: relative;
-  overflow: hidden;
-  font-family: 'Outfit', 'Inter', sans-serif;
-  color: white;
+:root{
+    --primary:#081225;
+    --footer:#0b0f19;
+
+    --card:#101b31;
+    --card-hover:#152442;
+
+    --border:#1b2948;
+
+    --orange:#ff6a00;
+    --orange-hover:#ff8124;
+
+    --green:#30c85a;
+
+    --white:#ffffff;
+    --muted:#a8b7d1;
 }
 
-/* ================== TITLE ================== */
-.carousel-title {
-  text-align: center;
-  margin-bottom: 50px;
-  font-size: 2.8rem;
-  font-weight: 800;
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  color: #ffffff;
+/* ======================================================
+   SECTION
+====================================================== */
+
+.carousel-section{
+    background:var(--primary);
+    padding:80px 5% 40px;
+    position:relative;
 }
 
-.carousel-title span {
-  color: var(--neon-orange);
-  text-shadow: 0 0 15px rgba(255, 69, 0, 0.4);
+.carousel-header{
+    text-align:center;
+    margin-bottom:50px;
+    
 }
 
-.carousel-empty {
-  text-align: center;
-  margin-bottom: 20px;
-  color: #aaaaaa;
+.carousel-title{
+    color:var(--orange);
+    font-size:2.6rem;
+    font-weight:700;
 }
 
-/* ================== SWIPER TWEAKS ================== */
-.featured-swiper {
-  padding: 20px !important;
+.carousel-title span{
+    color:var(--orange);
 }
 
-/* ================== GLASS CARD ================== */
-.carousel-glass-card {
-  background: var(--glass-bg);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid var(--glass-border);
-  border-radius: 16px;
-  padding: 15px;
-  text-align: left;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-  position: relative;
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-  cursor: pointer;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+.carousel-subtitle{
+    color:var(--muted);
+    margin-top:15px;
+    font-size:16px;
+    line-height:1.6;
 }
 
-.coming-soon-card {
-  cursor: default;
-  opacity: 0.85;
+.carousel-empty{
+    color:white;
+    text-align:center;
+    padding:60px;
 }
 
-/* Hover Effects */
-.carousel-glass-card:hover {
-  transform: translateY(-8px);
-  border-color: rgba(255, 69, 0, 0.4);
-  box-shadow: 0 15px 40px rgba(255, 69, 0, 0.15);
+/* ======================================================
+   SWIPER
+====================================================== */
+
+.featured-swiper{
+    padding:15px 5px 70px!important;
 }
 
-/* ================== BADGE ================== */
-.badge-coming-soon {
-  position: absolute;
-  top: 25px;
-  left: 25px;
-  background: var(--neon-orange);
-  color: white;
-  padding: 6px 12px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1px;
-  border-radius: 6px;
-  z-index: 10;
-  box-shadow: 0 4px 10px rgba(255, 69, 0, 0.4);
+/* ======================================================
+   CARD
+====================================================== */
+
+.carousel-glass-card{
+
+    background:var(--card);
+
+    border:1px solid var(--border);
+
+    border-radius:18px;
+
+    overflow:hidden;
+
+    display:flex;
+
+    flex-direction:column;
+
+    height:100%;
+
+    transition:.35s;
+
+    box-shadow:
+    0 12px 35px rgba(0,0,0,.30);
+
 }
 
-/* ================== IMAGE ================== */
-.image-wrapper {
-  position: relative;
-  border-radius: 12px;
-  overflow: hidden;
-  margin-bottom: 20px;
+.carousel-glass-card:hover{
+
+    transform:translateY(-10px);
+
+    background:var(--card-hover);
+
+    border-color:var(--orange);
+
+    box-shadow:
+    0 22px 45px rgba(0,0,0,.45);
+
 }
 
-.bike-image {
-  width: 100%;
-  height: 220px;
-  object-fit: cover;
-  transition: transform 0.6s ease;
-  display: block;
+.coming-soon-card{
+
+    opacity:.85;
+
 }
 
-.carousel-glass-card:hover .bike-image {
-  transform: scale(1.08);
+/* ======================================================
+   BADGE
+====================================================== */
+
+.badge-coming-soon{
+
+    position:absolute;
+
+    top:18px;
+
+    left:18px;
+
+    background:var(--orange);
+
+    color:white;
+
+    padding:7px 15px;
+
+    border-radius:30px;
+
+    font-size:12px;
+
+    font-weight:700;
+
+    z-index:10;
+
 }
 
-.image-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(to top, rgba(0,0,0,0.8) 0%, transparent 50%);
-  pointer-events: none;
+/* ======================================================
+   IMAGE
+====================================================== */
+
+.image-wrapper{
+
+    height:220px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:#16233d;
+
+    padding:20px;
+
 }
 
-/* ================== CARD INFO ================== */
-.card-info {
-  padding: 0 5px 10px;
+.bike-image{
+
+    width:100%;
+
+    height:180px;
+
+    object-fit:contain;
+
+    transition:.45s;
+
 }
 
-.card-info h3 {
-  color: #ffffff;
-  margin-bottom: 8px;
-  font-size: 1.4rem;
-  font-weight: 600;
-  letter-spacing: 0.5px;
+.carousel-glass-card:hover .bike-image{
+
+    transform:scale(1.08);
+
 }
 
-.card-info .price {
-  color: var(--neon-orange);
-  font-weight: 700;
-  font-size: 1.2rem;
-  letter-spacing: 1px;
+/* ======================================================
+   CONTENT
+====================================================== */
+
+.card-info{
+
+    padding:20px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    flex:1;
+
 }
 
-/* Glow strip at bottom */
-.carousel-glass-card::after {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 100%;
-  height: 3px;
-  background: linear-gradient(90deg, transparent, var(--neon-orange), transparent);
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 0.5s ease;
+.brand-name{
+
+    color:#8fa3c4;
+
+    font-size:13px;
+
+    text-transform:uppercase;
+
+    letter-spacing:1px;
+
+    margin-bottom:8px;
+
 }
 
-.carousel-glass-card:hover::after {
-  transform: scaleX(1);
+.card-info h3{
+
+    color:white;
+
+    font-size:22px;
+
+    margin-bottom:15px;
+
+    font-weight:700;
+
 }
 
-/* ================== FOOTER BUTTON ================== */
-.carousel-footer {
-  text-align: center;
-  margin-top: 40px;
+.price{
+
+    color:var(--green);
+
+    font-size:24px;
+
+    font-weight:700;
+
+    margin-bottom:22px;
+
 }
 
-.btn-view-all {
-  background: linear-gradient(90deg, #ff4500, #ff7a00);
-  padding: 12px 30px;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 1rem;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(255, 69, 0, 0.3);
+/* ======================================================
+   BUTTONS
+====================================================== */
+
+.card-buttons{
+
+    display:flex;
+
+    gap:10px;
+
+    margin-top:auto;
+
 }
 
-.btn-view-all:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 25px rgba(255, 69, 0, 0.5);
-  background: linear-gradient(90deg, #ff5500, #ff8c00);
+.btn-details,
+.btn-buy{
+
+    flex:1;
+
+    height:46px;
+
+    border-radius:10px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.3s;
+
 }
 
-/* ================== SWIPER NAVIGATION DOTS/ARROWS TWEAK ================== */
+.btn-details{
+
+    background:transparent;
+
+    border:1px solid var(--orange);
+
+    color:var(--orange);
+
+}
+
+.btn-details:hover{
+
+    background:var(--orange);
+
+    color:white;
+
+}
+
+.btn-buy{
+
+    background:var(--orange);
+
+    border:none;
+
+    color:white;
+
+}
+
+.btn-buy:hover{
+
+    background:var(--orange-hover);
+
+}
+
+.disabled-btn{
+
+    background:#555;
+
+    cursor:not-allowed;
+
+}
+
+/* ======================================================
+   VIEW ALL
+====================================================== */
+
+.carousel-footer{
+
+    text-align:center;
+
+    margin-top:45px;
+
+    margin-bottom:-20px;
+
+}
+
+.btn-view-all{
+
+    background:var(--orange);
+
+    color:white;
+
+    border:none;
+
+    padding:16px 48px;
+
+    border-radius:40px;
+
+    font-size:16px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+    box-shadow:
+    0 12px 25px rgba(255,106,0,.30);
+
+}
+
+.btn-view-all:hover{
+
+    background:var(--orange-hover);
+
+    transform:translateY(-4px);
+
+}
+
+/* ======================================================
+   SWIPER BUTTONS
+====================================================== */
+
 .swiper-button-next,
-.swiper-button-prev {
-  color: var(--neon-orange) !important;
-  background: rgba(0, 0, 0, 0.5);
-  width: 40px !important;
-  height: 40px !important;
-  border-radius: 50%;
-  backdrop-filter: blur(4px);
+.swiper-button-prev{
+
+    width:48px!important;
+
+    height:48px!important;
+
+    border-radius:50%;
+
+    background:#16233d;
+
+    color:white!important;
+
+    border:1px solid var(--border);
+
+}
+
+.swiper-button-next:hover,
+.swiper-button-prev:hover{
+
+    background:var(--orange);
+
 }
 
 .swiper-button-next::after,
-.swiper-button-prev::after {
-  font-size: 18px !important;
+.swiper-button-prev::after{
+
+    font-size:18px!important;
+
+    font-weight:bold;
+
 }
 
-/* Mobile adjustments */
-@media (max-width: 768px) {
-  .carousel-section { padding: 50px 20px; }
-  .carousel-title { font-size: 2.2rem; }
-  .bike-image { height: 180px; }
+/* ======================================================
+   PAGINATION
+====================================================== */
+
+.swiper-pagination-bullet{
+
+    background:#5c6d89!important;
+
+    opacity:1;
+
+}
+
+.swiper-pagination-bullet-active{
+
+    background:var(--orange)!important;
+
+}
+
+/* ======================================================
+   RESPONSIVE
+====================================================== */
+
+@media(max-width:1200px){
+
+.image-wrapper{
+
+height:200px;
+
+}
+
+.bike-image{
+
+height:165px;
+
+}
+
+}
+
+@media(max-width:768px){
+
+.carousel-section{
+
+padding:60px 20px;
+
+}
+
+.carousel-title{
+
+font-size:2rem;
+
+}
+
+.carousel-subtitle{
+
+font-size:14px;
+
+}
+
+.card-buttons{
+
+flex-direction:column;
+
+}
+
+.swiper-button-next,
+.swiper-button-prev{
+
+display:none!important;
+
+}
+
+}
+
+@media(max-width:480px){
+
+.carousel-title{
+
+font-size:1.7rem;
+
+}
+
+.card-info h3{
+
+font-size:18px;
+
+}
+
+.price{
+
+font-size:20px;
+
+}
+
 }

@@ -6,7 +6,6 @@ import "../styles/Welcome.css";
 const Welcome = () => {
   const navigate = useNavigate();
 
-  // ✅ Dummy bike data (IMPORTANT)
   const [bikes] = useState([
     {
       id: 1,
@@ -31,21 +30,36 @@ const Welcome = () => {
     },
     {
       id: 4,
-      name: "Ninja 300",
-      price: 350000,
+      name: "Kawasaki Ninja H2",
+      price: 3500000,
       imageUrl: "/Images/Ninja H2.png",
-       isComingSoon: false,
+      isComingSoon: false,
     },
   ]);
 
   return (
-    <div>
-
+    <>
       {/* HERO */}
       <section className="hero">
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="hero-video"
+        >
+          <source src="/videos/hero.mp4" type="video/mp4" />
+        </video>
+
+        <div className="hero-overlay"></div>
+
         <div className="hero-content">
-          <h1>Find Your Perfect Bike</h1>
-          <p>Explore top bikes from trusted dealers</p>
+          <h1>Ride Beyond Limits</h1>
+
+          <p>
+            Explore Premium Sports, Adventure, Cruiser and Electric Bikes
+            from trusted dealers across India.
+          </p>
 
           <div className="hero-buttons">
             <button
@@ -65,60 +79,32 @@ const Welcome = () => {
         </div>
       </section>
 
-      {/* ✅ FEATURED CAROUSEL (FIXED) */}
+      {/* FEATURED */}
       <FeaturedCarousel bikes={bikes} />
 
       {/* STATS */}
       <section className="stats">
-        <div>
+        <div className="stat-card">
           <h2>{bikes.length}+</h2>
-          <p>Bikes Listed</p>
+          <p>Premium Bikes</p>
         </div>
 
-        <div>
+        <div className="stat-card">
           <h2>50+</h2>
-          <p>Dealers</p>
+          <p>Verified Dealers</p>
         </div>
 
-        <div>
+        <div className="stat-card">
           <h2>10K+</h2>
-          <p>Users</p>
+          <p>Happy Customers</p>
+        </div>
+
+        <div className="stat-card">
+          <h2>100%</h2>
+          <p>Trusted Platform</p>
         </div>
       </section>
-
-      {/* FOOTER */}
-      <footer className="footer">
-  <div className="footer-container">
-
-    <div className="footer-section">
-      <h3>BikeVerse</h3>
-      <p>Your one-stop platform to explore and buy amazing bikes.</p>
-    </div>
-
-    <div className="footer-section">
-      <h4>Quick Links</h4>
-      <ul>
-        <li>Home</li>
-        <li>Categories</li>
-        <li>Featured</li>
-        <li>Contact</li>
-      </ul>
-    </div>
-
-    <div className="footer-section">
-      <h4>Contact</h4>
-      <p>Email: support@bikeverse.com</p>
-      <p>Phone: +91 9876543210</p>
-    </div>
-
-  </div>
-
-  <div className="footer-bottom">
-    <p>© 2026 BikeVerse. All Rights Reserved.</p>
-  </div>
-</footer>   
-
- </div>
+    </>
   );
 };
 
