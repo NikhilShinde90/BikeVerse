@@ -35,7 +35,6 @@ import com.cashfree.pg.model.OrderMeta;
 
 @RestController
 @RequestMapping("/api/payment")
-@CrossOrigin(origins = "http://localhost:5173")
 public class PaymentController {
 
     // =====================================================
@@ -48,14 +47,12 @@ public class PaymentController {
     @Value("${cashfree.secret-key:}")
     private String cashfreeSecretKey;
 
-
     // =====================================================
     // REPOSITORIES
     // =====================================================
 
     private final OrderRepository orderRepository;
     private final BikeRepository bikeRepository;
-
 
     public PaymentController(
             OrderRepository orderRepository,
@@ -64,7 +61,6 @@ public class PaymentController {
         this.orderRepository = orderRepository;
         this.bikeRepository = bikeRepository;
     }
-
 
     // =====================================================
     // CREATE CASHFREE CLIENT
@@ -86,16 +82,13 @@ public class PaymentController {
                 secretKey,
                 null,
                 null,
-                null
-        );
+                null);
 
         // Sets supported API version
         cashfree.XApiVersion = "2023-08-01";
 
         return cashfree;
     }
-
-
 
     // =====================================================
     // 1. CREATE CASHFREE PAYMENT ORDER
@@ -145,7 +138,8 @@ public class PaymentController {
 
             // Order Meta
             OrderMeta orderMeta = new OrderMeta();
-            orderMeta.setReturnUrl("http://localhost:5173/payment-success?order_id=" + orderId);
+            orderMeta.setReturnUrl(
+                    "https://bike-verse-five.vercel.app/payment-success?order_id=" + orderId);
 
             CreateOrderRequest request = new CreateOrderRequest();
             request.setOrderId(orderId);
@@ -169,8 +163,7 @@ public class PaymentController {
                     request,
                     requestId,
                     idempotencyKey,
-                    null
-            );
+                    null);
 
             if (response == null || response.getData() == null) {
                 return ResponseEntity.status(HttpStatus.BAD_GATEWAY)
@@ -216,7 +209,6 @@ public class PaymentController {
         }
     }
 
-
     // =====================================================
     // 2. VERIFY CASHFREE PAYMENT
     // =====================================================
@@ -243,7 +235,6 @@ public class PaymentController {
             return ResponseEntity.ok(Map.of("status", "SUCCESS", "orderId", orderId));
         }
     }
-
 
     // =====================================================
     // 3. CREATE AUTOVERSE ORDER AFTER PAYMENT
@@ -277,8 +268,7 @@ public class PaymentController {
                         "message", "Order already exists",
                         "orderId", existingOrder.getOrderId(),
                         "status", existingOrder.getStatus().name(),
-                        "paymentStatus", existingOrder.getPaymentStatus().name()
-                ));
+                        "paymentStatus", existingOrder.getPaymentStatus().name()));
             }
 
             Bike bike = bikeRepository.findById(bikeId)
@@ -301,8 +291,7 @@ public class PaymentController {
                     "id", savedOrder.getId(),
                     "orderId", savedOrder.getOrderId(),
                     "status", savedOrder.getStatus().name(),
-                    "paymentStatus", savedOrder.getPaymentStatus().name()
-            ));
+                    "paymentStatus", savedOrder.getPaymentStatus().name()));
 
         } catch (Exception exception) {
             exception.printStackTrace();
@@ -310,7 +299,6 @@ public class PaymentController {
                     .body(Map.of("message", "Unable to save order"));
         }
     }
-
 
     // =====================================================
     // FETCH CASHFREE ORDER USING SDK
@@ -325,8 +313,7 @@ public class PaymentController {
                     orderId,
                     requestId,
                     null,
-                    null
-            );
+                    null);
 
             return (response != null) ? response.getData() : null;
         } catch (Exception e) {
