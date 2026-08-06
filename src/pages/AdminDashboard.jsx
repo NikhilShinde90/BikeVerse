@@ -8,7 +8,6 @@ import PromptDialog from "../components/PromptDialog";
 import "../styles/AdminDashboard.css";
 
 import api, { adminApi, addBike } from "../services/api";
-import { getImageUrl } from "../utils/urlHelpers";
 
 const AdminDashboard = () => {
   const navigate = useNavigate();
@@ -148,6 +147,17 @@ const AdminDashboard = () => {
       ORDER_STATUS_LABELS[status.toUpperCase()] ||
       status.replaceAll("_", " ")
     );
+  };
+
+  // =========================================================
+  // IMAGE ERROR HANDLER
+  // =========================================================
+
+  const handleImageError = (e) => {
+    e.currentTarget.onerror = null;
+
+    e.currentTarget.src =
+      "https://images.pexels.com/photos/6332594/pexels-photo-6332594.jpeg";
   };
 
   // =========================================================
@@ -650,13 +660,6 @@ const AdminDashboard = () => {
 
     try {
       setUpdatingOrderId(orderId);
-
-      /*
-       * Backend:
-       *
-       * PUT /api/orders/{orderId}/status
-       * ?status=PROCESSING
-       */
 
       const response = await api.put(
         `/orders/${orderId}/status`,
@@ -1307,13 +1310,15 @@ const AdminDashboard = () => {
                             <div className="admin-bike-cell">
 
                               <img
-                                src={getImageUrl(
-                                  order.bike?.imageUrl
-                                )}
+                                src={
+                                  order.bike?.imageUrl ||
+                                  "/bikes/default-bike.jpg"
+                                }
                                 alt={
                                   order.bike?.name ||
                                   "Bike"
                                 }
+                                onError={handleImageError}
                               />
 
                               <div>
@@ -1632,11 +1637,13 @@ const AdminDashboard = () => {
                   >
 
                     <img
-                      src={getImageUrl(
-                        bike.imageUrl
-                      )}
+                      src={
+                        bike.imageUrl ||
+                        "/bikes/default-bike.jpg"
+                      }
                       className="bike-image"
-                      alt={bike.name}
+                      alt={bike.name || "Bike"}
+                      onError={handleImageError}
                     />
 
                     <h2>{bike.name}</h2>
@@ -1995,14 +2002,16 @@ const AdminDashboard = () => {
             <h2>Order Details</h2>
 
             <img
-              src={getImageUrl(
-                selectedOrder.bike?.imageUrl
-              )}
+              src={
+                selectedOrder.bike?.imageUrl ||
+                "/bikes/default-bike.jpg"
+              }
               alt={
                 selectedOrder.bike?.name ||
                 "Bike"
               }
               className="order-details-image"
+              onError={handleImageError}
             />
 
             <div className="order-detail-row">
