@@ -19,16 +19,16 @@ public class EmailServiceImpl implements EmailService {
 
     private final RestClient restClient;
 
-    @Value("${resend.api.key}")
-    private String resendApiKey;
+    @Value("${brevo.api.key}")
+    private String brevoApiKey;
 
-    @Value("${resend.from.email}")
+    @Value("${brevo.from.email}")
     private String fromEmail;
 
     public EmailServiceImpl(RestClient.Builder builder) {
 
         this.restClient = builder
-                .baseUrl("https://api.resend.com")
+                .baseUrl("https://api.brevo.com/v3")
                 .build();
     }
 
@@ -58,49 +58,42 @@ public class EmailServiceImpl implements EmailService {
                 + "Regards,\n"
                 + "AutoVerse Team";
 
+        Map<String, Object> sender = new HashMap<>();
+        sender.put("name", "AutoVerse");
+        sender.put("email", fromEmail);
+
+        Map<String, Object> recipient = new HashMap<>();
+        recipient.put("email", toEmail);
+        recipient.put("name", name);
+
         Map<String, Object> requestBody = new HashMap<>();
 
-        requestBody.put(
-                "from",
-                "AutoVerse <" + fromEmail + ">"
-        );
-
-        requestBody.put(
-                "to",
-                List.of(toEmail)
-        );
-
+        requestBody.put("sender", sender);
+        requestBody.put("to", List.of(recipient));
         requestBody.put(
                 "subject",
                 "AutoVerse - Password Reset Verification"
         );
-
-        requestBody.put(
-                "text",
-                emailBody
-        );
+        requestBody.put("textContent", emailBody);
 
         try {
 
             restClient.post()
-                    .uri("/emails")
-                    .header(
-                            "Authorization",
-                            "Bearer " + resendApiKey
-                    )
+                    .uri("/smtp/email")
+                    .header("api-key", brevoApiKey)
                     .contentType(MediaType.APPLICATION_JSON)
                     .body(requestBody)
                     .retrieve()
                     .toBodilessEntity();
 
             log.info(
-                    "Password reset email dispatched successfully"
+                    "Password reset email dispatched successfully via Brevo"
             );
 
         } catch (Exception exception) {
 
             log.error(
-                    "Failed to dispatch password reset email",
+                    "Failed to dispatch password reset email via Brevo",
                     exception
             );
 
