@@ -1,27 +1,40 @@
-# Build stage
+# ============================================================
+# BUILD STAGE
+# ============================================================
+
 FROM maven:3.9.9-eclipse-temurin-17 AS build
 
 WORKDIR /app
 
-# Prevent Maven OOM error on Render free tier (512MB RAM)
+# Reduce Maven memory usage for Render
 ENV MAVEN_OPTS="-Xmx384m -XX:+UseSerialGC"
 
+# Copy Maven configuration first
 COPY pom.xml .
 
+# Download dependencies
 RUN mvn dependency:go-offline -B
 
+# Copy source code
 COPY src ./src
 
+# Build Spring Boot application
 RUN mvn clean package -DskipTests
 
 
-# Runtime stage
+# ============================================================
+# RUNTIME STAGE
+# ============================================================
+
 FROM eclipse-temurin:17-jre
 
 WORKDIR /app
 
+# Copy built JAR
 COPY --from=build /app/target/*.jar app.jar
 
-EXPOSE 8080
+# Render normally assigns port 10000
+EXPOSE 10000
 
-ENTRYPOINT ["java", "-Xms128m", "-Xmx384m", "-jar", "app.jar"]
+# Start Spring Boot with memory settings suitable for Render
+ENTRYPOINT ["java", "-Xms64m", "-Xmx320m", "-XX:+UseSerialGC", "-jar", "app.jar"]
