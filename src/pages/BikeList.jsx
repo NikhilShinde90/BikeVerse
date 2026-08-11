@@ -15,6 +15,7 @@ import {
 } from "react-icons/fi";
 
 import "../styles/BikeList.css";
+const BACKEND_URL = "https://bikeverse-backend.onrender.com";
 
 // ======================================================
 // DEFAULT BACKUP DATA FOR EACH CATEGORY
@@ -438,15 +439,14 @@ const BikeList = () => {
             return (
               <button
                 key={chip.slug}
-                className={`filter-chip-btn ${
-                  isActive ? "active" : ""
-                }`}
+                className={`filter-chip-btn ${isActive ? "active" : ""
+                  }`}
                 onClick={() =>
                   navigate(
                     chip.slug
                       ? `/bikes/${encodeURIComponent(
-                          chip.slug
-                        )}`
+                        chip.slug
+                      )}`
                       : "/bikes"
                   )
                 }
@@ -545,8 +545,14 @@ const BikeList = () => {
 
                   <img
                     src={
-                      bike.imageUrl ||
-                      "/bikes/default-bike.jpg"
+                      bike.imageUrl
+                        ? bike.imageUrl.startsWith("http")
+                          ? bike.imageUrl.replace(
+                            "http://localhost:8080",
+                            BACKEND_URL
+                          )
+                          : `${BACKEND_URL}${bike.imageUrl}`
+                        : "/bikes/default-bike.jpg"
                     }
                     alt={bike.name || "Bike"}
                     onError={handleImageError}
@@ -710,10 +716,10 @@ const BikeList = () => {
                               prev.map((item) =>
                                 item.id === bike.id
                                   ? {
-                                      ...item,
-                                      name: newName,
-                                      price: newPrice,
-                                    }
+                                    ...item,
+                                    name: newName,
+                                    price: newPrice,
+                                  }
                                   : item
                               )
                             );
