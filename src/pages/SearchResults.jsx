@@ -19,7 +19,7 @@ const SearchResults = () => {
   }, [location.search]);
 
   useEffect(() => {
-    const fetchAndFilter = async () => {
+    const fetchSearchResults = async () => {
       setLoading(true);
       setError(false);
 
@@ -30,19 +30,11 @@ const SearchResults = () => {
       }
 
       try {
-        const res = await api.get("/bikes");
-        const all = res.data || [];
-        const q = query.toLowerCase();
+        const response = await api.get(
+          `/bikes/search?keyword=${encodeURIComponent(query)}`
+        );
 
-        const filtered = all.filter((b) => {
-          return (
-            (b.name || "").toLowerCase().includes(q) ||
-            (b.category || "").toLowerCase().includes(q) ||
-            (b.description || "").toLowerCase().includes(q)
-          );
-        });
-
-        setBikes(filtered);
+        setBikes(response.data || []);
       } catch (err) {
         console.error("Search error:", err);
         setError(true);
@@ -51,23 +43,30 @@ const SearchResults = () => {
       }
     };
 
-    fetchAndFilter();
+    fetchSearchResults();
   }, [query]);
 
   return (
     <div className="bike-list-container">
       <div className="bikes-header">
         <h1>
-          Search Results <span>{query ? `for "${query}"` : ""}</span>
+          Search Results {query && <span>for "{query}"</span>}
         </h1>
         <p>Results matching your search query.</p>
       </div>
 
       {loading && <p className="msg">Searching...</p>}
-      {error && <p className="error">Failed to perform search.</p>}
 
-      {!loading && !error && query && bikes.length === 0 && (
-        <p className="msg">No results found.</p>
+      {error && (
+        <p className="error">
+          Failed to perform search.
+        </p>
+      )}
+
+      {!loading && !error && bikes.length === 0 && (
+        <p className="msg">
+          No bikes found.
+        </p>
       )}
 
       <div className="bike-grid">
@@ -79,15 +78,32 @@ const SearchResults = () => {
           >
             <div className="image-wrapper">
               <img
-                  src={getImageUrl(bike.imageUrl)}
+                src={getImageUrl(bike.imageUrl)}
+                alt={bike.name}
+                loading="lazy"
+                onError={(e) => {
+                  e.currentTarget.src =
+                    "https://bikeverse-backend.onrender.com/bikes/ktm.jpg";
+                }}
               />
 
-              <span className="price-badge">₹ {bike.price}</span>
+              <span className="price-badge">
+                ₹ {Number(bike.price).toLocaleString("en-IN")}
+              </span>
             </div>
 
             <div className="bike-info">
               <h3>{bike.name}</h3>
-              <p style={{ fontSize: "13px", color: "#666" }}>{bike.description || "No description"}</p>
+
+              <p
+                style={{
+                  fontSize: "13px",
+                  color: "#666",
+                }}
+              >
+                {bike.description || "No description"}
+              </p>
+
               <button
                 type="button"
                 onClick={(e) => {

@@ -1,22 +1,28 @@
-export const getApiBaseUrl = () => {
-  return import.meta.env.VITE_API_BASE_URL || "http://localhost:8081/api";
-};
-
-export const getServerBaseUrl = () => {
-  const base = getApiBaseUrl();
-  return base.replace(/\/api\/?$/, "");
-};
-
 export const getImageUrl = (imageUrl) => {
+  const serverBase = "https://bikeverse-backend.onrender.com";
+
   if (!imageUrl) {
     return "https://via.placeholder.com/300";
   }
 
+  // Already a localhost URL from old database
+  if (imageUrl.startsWith("http://localhost:8080")) {
+    return imageUrl.replace(
+      "http://localhost:8080",
+      serverBase
+    );
+  }
+
+  // Already a production URL
   if (imageUrl.startsWith("http")) {
     return imageUrl;
   }
 
-  const serverBase = getServerBaseUrl();
-  const normalizedPath = imageUrl.startsWith("/") ? imageUrl : `/${imageUrl}`;
-  return `${serverBase}${normalizedPath}`;
+  // Relative path like /bikes/ktm.jpg
+  if (imageUrl.startsWith("/")) {
+    return `${serverBase}${imageUrl}`;
+  }
+
+  // Only filename like ktm.jpg
+  return `${serverBase}/bikes/${imageUrl}`;
 };

@@ -3,6 +3,7 @@ import { useParams, useNavigate, Link } from "react-router-dom";
 import { toast } from "react-toastify";
 import api from "../services/api";
 import ConfirmDialog from "../components/ConfirmDialog";
+import { getImageUrl } from "../utils/urlHelpers";
 
 import {
   FiZap,
@@ -19,137 +20,7 @@ const BACKEND_URL = "https://bikeverse-backend.onrender.com";
 
 // ======================================================
 // DEFAULT BACKUP DATA FOR EACH CATEGORY
-// ======================================================
-
-const CATEGORY_DEFAULT_BIKES = {
-  sport: [
-    {
-      id: 1,
-      name: "Kawasaki Ninja H2",
-      brand: "Kawasaki",
-      price: 3500000,
-      imageUrl: "/Images/Ninja H2.png",
-      category: "sport",
-      description:
-        "998cc supercharged in-line four hypersport weapon with aerodynamic wings.",
-      specs:
-        "Engine: 998cc Supercharged, Power: 228 HP, Top Speed: 299 km/h",
-      rating: 4.9,
-    },
-    {
-      id: 2,
-      name: "BMW S1000RR",
-      brand: "BMW",
-      price: 2200000,
-      imageUrl: "/Images/bmw.jpg",
-      category: "sport",
-      description:
-        "German-engineered superbike with ShiftCam technology and DDC electronic suspension.",
-      specs: "Engine: 999cc, Power: 207 HP, Weight: 197 kg",
-      rating: 4.9,
-    },
-    {
-      id: 5,
-      name: "Yamaha R15 V4",
-      brand: "Yamaha",
-      price: 170000,
-      imageUrl: "/Images/rs.jpg",
-      category: "sport",
-      description:
-        "Class-leading entry supersport featuring Variable Valve Actuation (VVA).",
-      specs:
-        "Engine: 155cc VVA, Power: 18.4 HP, Transmission: 6 Speed",
-      rating: 4.8,
-    },
-  ],
-
-  cruiser: [
-    {
-      id: 14,
-      name: "Meteor 350",
-      brand: "Royal Enfield",
-      price: 205000,
-      imageUrl: "/Images/meteor350.jpg",
-      category: "cruiser",
-      description:
-        "Modern highway cruiser with ultra-smooth J-series engine and Tripper navigation.",
-      specs:
-        "Engine: 349cc Air-Oil Cooled, Power: 20.2 HP, Mileage: 35 kmpl",
-      rating: 4.8,
-    },
-    {
-      id: 15,
-      name: "Jawa 42",
-      brand: "Jawa",
-      price: 172000,
-      imageUrl: "/Images/rs.jpg",
-      category: "cruiser",
-      description:
-        "Retro-styled roadster with punchy liquid-cooled DOHC single cylinder performance.",
-      specs:
-        "Engine: 293cc DOHC, Power: 27.3 HP, Fuel Tank: 14 Litres",
-      rating: 4.7,
-    },
-  ],
-
-  electric: [
-    {
-      id: 4,
-      name: "Tork Kratos R",
-      brand: "Tork",
-      price: 1870000,
-      imageUrl: "/Images/EE.jpg",
-      category: "electric",
-      description:
-        "High-performance axial flux motor electric motorcycle built for urban acceleration.",
-      specs:
-        "Motor: 9 kW Peak, Top Speed: 105 km/h, Battery: 4 kWh, Range: 180 km",
-      rating: 4.6,
-    },
-    {
-      id: 16,
-      name: "Revolt RV400",
-      brand: "Revolt",
-      price: 135000,
-      imageUrl: "/Images/RV400.jpg",
-      category: "electric",
-      description:
-        "AI-enabled electric bike with swappable battery ecosystem and custom exhaust sounds.",
-      specs:
-        "Motor: 3 kW, Top Speed: 85 km/h, Range: 150 km",
-      rating: 4.5,
-    },
-  ],
-
-  adventure: [
-    {
-      id: 17,
-      name: "Himalayan 450",
-      brand: "Royal Enfield",
-      price: 285000,
-      imageUrl: "/Images/bmw.jpg",
-      category: "adventure",
-      description:
-        "All-terrain adventure tourer powered by liquid-cooled Sherpa 450 engine.",
-      specs:
-        "Engine: 452cc DOHC, Power: 40 HP, Ground Clearance: 230 mm",
-      rating: 4.8,
-    },
-    {
-      id: 3,
-      name: "KTM Duke 200",
-      brand: "KTM",
-      price: 320000,
-      imageUrl: "/Images/ktm.jpg",
-      category: "adventure",
-      description:
-        "Agile streetfighter with trellis chassis and race-tuned suspension.",
-      specs:
-        "Engine: 199.5cc, Power: 25 HP, Weight: 159 kg",
-      rating: 4.7,
-    },
-  ],
-};
+// ====================================================== 
 
 // ======================================================
 // CATEGORY FILTERS
@@ -544,19 +415,22 @@ const BikeList = () => {
                 <div className="bikelist-image-box">
 
                   <img
-                    src={
-                      bike.imageUrl
-                        ? bike.imageUrl.startsWith("http")
-                          ? bike.imageUrl.replace(
-                            "http://localhost:8080",
-                            BACKEND_URL
-                          )
-                          : `${BACKEND_URL}${bike.imageUrl}`
-                        : "/bikes/default-bike.jpg"
-                    }
-                    alt={bike.name || "Bike"}
-                    onError={handleImageError}
-                  />
+  src={getImageUrl(bike.imageUrl)}
+  alt={bike.name}
+  style={{
+    width: "100%",
+    height: "220px",
+    objectFit: "cover",
+    display: "block",
+    border: "2px solid red"
+  }}
+  onLoad={() => console.log("Loaded:", getImageUrl(bike.imageUrl))}
+  onError={(e) => {
+    console.log("Failed:", getImageUrl(bike.imageUrl));
+    e.currentTarget.src =
+      "https://bikeverse-backend.onrender.com/bikes/ktm.jpg";
+  }}
+/>
 
                   <span className="bikelist-price-tag">
 
