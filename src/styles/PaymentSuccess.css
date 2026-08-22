@@ -1,60 +1,610 @@
+/* =========================================================
+   BIKEVERSE - PAYMENT SUCCESS
+   PREMIUM LIGHT / GLASSMORPHISM
+========================================================= */
+
 .success-container {
+  min-height: calc(100vh - 70px);
+
+  padding: 60px 20px 80px;
+
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 80vh;
-  background: #f5f7fa;
+
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(124, 58, 237, 0.14),
+      transparent 35%
+    ),
+    radial-gradient(
+      circle at 85% 25%,
+      rgba(236, 72, 153, 0.12),
+      transparent 35%
+    ),
+    linear-gradient(
+      135deg,
+      #f8f7fc 0%,
+      #ffffff 50%,
+      #fdf4ff 100%
+    );
+
+  position: relative;
+
+  overflow: hidden;
 }
+
+
+/* =========================================================
+   SUCCESS CARD
+========================================================= */
 
 .success-card {
-  background: white;
-  padding: 30px;
-  border-radius: 12px;
+  width: min(100%, 720px);
+
+  background: rgba(255, 255, 255, 0.88);
+
+  border: 1px solid rgba(255, 255, 255, 0.9);
+
+  border-radius: 28px;
+
+  padding: 45px 50px;
+
   text-align: center;
-  width: 400px;
-  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+
+  box-shadow:
+    0 25px 70px rgba(76, 29, 149, 0.12),
+    0 8px 30px rgba(0, 0, 0, 0.05);
+
+  backdrop-filter: blur(20px);
+
+  -webkit-backdrop-filter: blur(20px);
+
+  position: relative;
+
+  overflow: hidden;
 }
+
+
+/* =========================================================
+   TOP GRADIENT LINE
+========================================================= */
+
+.success-card::before {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  left: 0;
+
+  width: 100%;
+
+  height: 5px;
+
+  background:
+    linear-gradient(
+      90deg,
+      #7c3aed,
+      #ec4899,
+      #3b82f6
+    );
+}
+
+
+/* =========================================================
+   SUCCESS ICON
+========================================================= */
+
+.success-card > div:first-child {
+  width: 82px;
+
+  height: 82px;
+
+  margin: 0 auto 22px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background:
+    linear-gradient(
+      135deg,
+      #7c3aed,
+      #ec4899
+    );
+
+  color: #ffffff;
+
+  font-size: 42px !important;
+
+  box-shadow:
+    0 12px 30px rgba(124, 58, 237, 0.28);
+
+  animation: successPop 0.5s ease-out;
+}
+
+
+/* =========================================================
+   TITLE
+========================================================= */
 
 .success-title {
-  color: #28a745;
-  margin-bottom: 10px;
+  margin: 0 0 12px;
+
+  font-size: clamp(28px, 4vw, 40px);
+
+  font-weight: 800;
+
+  color: #111827;
+
+  letter-spacing: -1px;
 }
 
-.order-id {
-  font-size: 14px;
-  color: gray;
-  margin-bottom: 20px;
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.success-card > p {
+  margin: 0 auto 24px;
+
+  max-width: 560px;
+
+  color: #64748b;
+
+  font-size: 15px;
+
+  line-height: 1.7;
 }
+
+
+/* =========================================================
+   ORDER ID
+========================================================= */
+
+.order-id {
+  display: inline-block;
+
+  max-width: 100%;
+
+  margin-bottom: 28px;
+
+  padding: 10px 18px;
+
+  border-radius: 12px;
+
+  background: #f5f3ff;
+
+  border: 1px solid #ede9fe;
+
+  color: #64748b;
+
+  font-size: 13px;
+
+  word-break: break-all;
+}
+
+.order-id strong {
+  color: #7c3aed;
+}
+
+
+/* =========================================================
+   ORDER DETAILS
+========================================================= */
+
+.order-details {
+  margin-top: 10px;
+
+  padding: 25px;
+
+  border-radius: 20px;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(124, 58, 237, 0.045),
+      rgba(236, 72, 153, 0.045)
+    );
+
+  border: 1px solid #eee9fa;
+}
+
+
+/* =========================================================
+   BIKE IMAGE
+========================================================= */
 
 .order-details img {
   width: 100%;
-  border-radius: 8px;
-  margin-bottom: 10px;
+
+  max-width: 430px;
+
+  height: 250px;
+
+  object-fit: contain;
+
+  display: block;
+
+  margin: 0 auto 22px;
+
+  border-radius: 16px;
+
+  background: #ffffff;
+
+  padding: 10px;
+
+  box-shadow:
+    0 10px 30px rgba(76, 29, 149, 0.08);
+
+  transition:
+    transform 0.3s ease;
 }
+
+.order-details img:hover {
+  transform: scale(1.02);
+}
+
+
+/* =========================================================
+   BIKE NAME
+========================================================= */
 
 .order-details h2 {
-  margin: 10px 0;
+  margin: 8px 0;
+
+  color: #111827;
+
+  font-size: 25px;
+
+  font-weight: 800;
 }
+
+
+/* =========================================================
+   AMOUNT
+========================================================= */
+
+.order-details p {
+  margin: 10px 0;
+
+  color: #64748b;
+
+  font-size: 15px;
+}
+
+.order-details p strong {
+  color: #7c3aed;
+}
+
+
+/* =========================================================
+   STATUS
+========================================================= */
 
 .status {
-  color: green;
-  font-weight: bold;
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  margin-top: 12px;
+
+  padding: 9px 18px;
+
+  border-radius: 50px;
+
+  background: #ecfdf5;
+
+  border: 1px solid #bbf7d0;
+
+  color: #16a34a;
+
+  font-size: 13px;
+
+  font-weight: 800;
+
+  text-transform: uppercase;
 }
 
-.btn-group {
-  margin-top: 20px;
+
+/* =========================================================
+   BUTTON GROUP
+========================================================= */
+
+.success-card .btn-group {
+  display: flex !important;
+
+  justify-content: center !important;
+
+  align-items: center !important;
+
+  gap: 14px !important;
+
+  flex-wrap: wrap !important;
+
+  margin-top: 32px !important;
 }
 
-.btn-group button {
-  margin: 5px;
-  padding: 10px 15px;
-  border: none;
-  background: #007bff;
-  color: white;
-  border-radius: 6px;
-  cursor: pointer;
+
+/* =========================================================
+   ALL SUCCESS PAGE BUTTONS
+========================================================= */
+
+.success-card .btn-group button {
+  min-width: 180px !important;
+
+  padding: 13px 24px !important;
+
+  border-radius: 12px !important;
+
+  font-family: inherit !important;
+
+  font-size: 14px !important;
+
+  font-weight: 700 !important;
+
+  line-height: 1.2 !important;
+
+  cursor: pointer !important;
+
+  outline: none !important;
+
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease,
+    border-color 0.25s ease !important;
 }
 
-.btn-group button:hover {
-  background: #0056b3;
+
+/* =========================================================
+   PRIMARY
+   VIEW MY ORDERS
+========================================================= */
+
+.success-card .btn-group button:not(.secondary) {
+  background:
+    linear-gradient(
+      135deg,
+      #7c3aed,
+      #ec4899
+    ) !important;
+
+  color: #ffffff !important;
+
+  border: 1px solid transparent !important;
+
+  box-shadow:
+    0 8px 22px rgba(124, 58, 237, 0.24) !important;
+}
+
+
+.success-card .btn-group button:not(.secondary):hover {
+  background:
+    linear-gradient(
+      135deg,
+      #6d28d9,
+      #db2777
+    ) !important;
+
+  color: #ffffff !important;
+
+  transform: translateY(-2px) !important;
+
+  box-shadow:
+    0 13px 30px rgba(124, 58, 237, 0.32) !important;
+}
+
+
+/* =========================================================
+   SECONDARY
+   CONTINUE SHOPPING
+========================================================= */
+
+.success-card .btn-group button.secondary {
+  background: #ffffff !important;
+
+  color: #7c3aed !important;
+
+  border: 1px solid #c4b5fd !important;
+
+  box-shadow:
+    0 5px 15px rgba(124, 58, 237, 0.08) !important;
+}
+
+
+.success-card .btn-group button.secondary:hover {
+  background: #f5f3ff !important;
+
+  color: #6d28d9 !important;
+
+  border-color: #a78bfa !important;
+
+  transform: translateY(-2px) !important;
+
+  box-shadow:
+    0 8px 20px rgba(124, 58, 237, 0.14) !important;
+}
+
+
+/* =========================================================
+   BUTTON ACTIVE
+========================================================= */
+
+.success-card .btn-group button:active {
+  transform: translateY(0) scale(0.98) !important;
+}
+
+
+/* =========================================================
+   SUCCESS ANIMATION
+========================================================= */
+
+@keyframes successPop {
+
+  0% {
+    transform: scale(0.5);
+
+    opacity: 0;
+  }
+
+  70% {
+    transform: scale(1.08);
+  }
+
+  100% {
+    transform: scale(1);
+
+    opacity: 1;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 768px) {
+
+  .success-container {
+    min-height: auto;
+
+    padding: 35px 15px 60px;
+
+    align-items: flex-start;
+  }
+
+
+  .success-card {
+    width: 100%;
+
+    padding: 35px 20px;
+
+    border-radius: 22px;
+  }
+
+
+  .success-title {
+    font-size: 30px;
+  }
+
+
+  .success-card > p {
+    font-size: 14px;
+  }
+
+
+  .order-details {
+    padding: 18px;
+  }
+
+
+  .order-details img {
+    height: 210px;
+  }
+
+
+  .order-details h2 {
+    font-size: 22px;
+  }
+
+
+  .success-card .btn-group {
+    flex-direction: column !important;
+
+    gap: 10px !important;
+  }
+
+
+  .success-card .btn-group button {
+    width: 100% !important;
+
+    min-width: 0 !important;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .success-container {
+    padding: 25px 10px 45px;
+  }
+
+
+  .success-card {
+    padding: 30px 15px;
+
+    border-radius: 20px;
+  }
+
+
+  .success-card > div:first-child {
+    width: 70px;
+
+    height: 70px;
+
+    font-size: 34px !important;
+  }
+
+
+  .success-title {
+    font-size: 26px;
+  }
+
+
+  .success-card > p {
+    font-size: 13px;
+  }
+
+
+  .order-id {
+    width: 100%;
+
+    box-sizing: border-box;
+
+    font-size: 11px;
+
+    padding: 9px 12px;
+  }
+
+
+  .order-details {
+    padding: 15px;
+  }
+
+
+  .order-details img {
+    height: 180px;
+
+    padding: 7px;
+  }
+
+
+  .order-details h2 {
+    font-size: 21px;
+  }
+
+
+  .order-details p {
+    font-size: 14px;
+  }
+
+
+  .status {
+    font-size: 11px;
+
+    padding: 8px 14px;
+  }
 }
