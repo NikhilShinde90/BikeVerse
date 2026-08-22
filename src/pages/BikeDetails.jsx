@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { toast } from "react-toastify";
 import { load } from "@cashfreepayments/cashfree-js";
 import api from "../services/api";
+import { getImageUrl } from "../utils/urlHelpers";
 import "../styles/BikeDetails.css";
 
 const BikeDetails = () => {
@@ -353,10 +354,7 @@ const BikeDetails = () => {
 
             <img
               className="bike-details-img"
-              src={
-                bike.imageUrl ||
-                "/bikes/default-bike.jpg"
-              }
+              src={getImageUrl(bike.imageUrl)}
               alt={bike.name || "Bike"}
               onError={handleImageError}
             />

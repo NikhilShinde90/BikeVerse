@@ -3,23 +3,27 @@ import axios from "axios";
 // ======================================================
 // BACKEND URL
 // ======================================================
-//
-// Local development:
-//   http://localhost:8081
-//
-// Vercel production:
-//   VITE_API_BASE_URL=https://bikeverse-backend.onrender.com
-//
-// ======================================================
+
+const LOCAL_BACKEND_URL = "http://localhost:8081";
+
+const PRODUCTION_BACKEND_URL =
+  "https://bikeverse-backend.onrender.com";
 
 const SERVER_BASE_URL =
   import.meta.env.VITE_API_BASE_URL ||
-  "http://localhost:8081";
+  (import.meta.env.PROD
+    ? PRODUCTION_BACKEND_URL
+    : LOCAL_BACKEND_URL);
 
 const API_BASE_URL = `${SERVER_BASE_URL}/api`;
 
+console.log("=================================");
+console.log("BikeVerse API Configuration");
+console.log("Environment:", import.meta.env.MODE);
+console.log("Production:", import.meta.env.PROD);
 console.log("Backend Server:", SERVER_BASE_URL);
 console.log("API Base URL:", API_BASE_URL);
+console.log("=================================");
 
 // ======================================================
 // NORMAL API
@@ -32,7 +36,6 @@ const api = axios.create({
     "Content-Type": "application/json",
   },
 
-  // Render free service may need time to wake up.
   timeout: 120000,
 });
 
@@ -62,6 +65,8 @@ const attachAuthToken = (config) => {
       const user = JSON.parse(storedUser);
 
       if (user?.token) {
+        config.headers = config.headers || {};
+
         config.headers.Authorization =
           `Bearer ${user.token}`;
       }
@@ -108,7 +113,7 @@ export const addBike = async (bike) => {
 // ======================================================
 
 export {
-  adminApi
+  adminApi,
 };
 
 export default api;

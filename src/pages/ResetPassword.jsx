@@ -23,18 +23,14 @@ import {
 
 import "../styles/Auth.css";
 
-
 const loginPaths = {
   admin: "/login/admin",
   dealer: "/login/dealer",
   user: "/login/user",
 };
 
-
 function ResetPassword() {
-
   const navigate = useNavigate();
-
   const [searchParams] = useSearchParams();
 
   const role = searchParams.get("role") || "user";
@@ -42,10 +38,9 @@ function ResetPassword() {
   const loginPath =
     loginPaths[role] || loginPaths.user;
 
-
-  /* =====================================================
-     STATE
-  ===================================================== */
+  // =====================================================
+  // STATE
+  // =====================================================
 
   const [step, setStep] = useState("email");
 
@@ -53,8 +48,7 @@ function ResetPassword() {
 
   const [otp, setOtp] = useState("");
 
-  const [newPassword, setNewPassword] =
-    useState("");
+  const [newPassword, setNewPassword] = useState("");
 
   const [confirmPassword, setConfirmPassword] =
     useState("");
@@ -65,41 +59,31 @@ function ResetPassword() {
   const [showPassword, setShowPassword] =
     useState(false);
 
-  const [otpTimer, setOtpTimer] =
-    useState(0);
+  const [otpTimer, setOtpTimer] = useState(0);
 
-
-  /* =====================================================
-     OTP TIMER
-  ===================================================== */
+  // =====================================================
+  // OTP TIMER
+  // =====================================================
 
   useEffect(() => {
-
     let interval;
 
     if (otpTimer > 0) {
-
       interval = setInterval(() => {
-
         setOtpTimer((timer) => timer - 1);
-
       }, 1000);
     }
 
     return () => {
-
       if (interval) {
         clearInterval(interval);
       }
-
     };
-
   }, [otpTimer]);
 
-
-  /* =====================================================
-     STEP
-  ===================================================== */
+  // =====================================================
+  // STEP NUMBER
+  // =====================================================
 
   const stepNumber =
     step === "email"
@@ -108,176 +92,117 @@ function ResetPassword() {
       ? "2"
       : "3";
 
-
-  /* =====================================================
-     REQUEST OTP
-  ===================================================== */
+  // =====================================================
+  // REQUEST OTP
+  // =====================================================
 
   const handleRequestOTP = async (event) => {
-
     event.preventDefault();
 
     if (!email.trim()) {
-
-      toast.warning(
-        "Please enter your email"
-      );
-
+      toast.warning("Please enter your email");
       return;
     }
 
-
     try {
-
       setSubmitting(true);
-
 
       const response =
         await requestPasswordResetOTP(
           email.trim()
         );
 
-
       toast.success(
         response.data?.message ||
-        "OTP generated successfully. Check your email."
+          "OTP generated successfully. Check your email."
       );
 
-
       setStep("otp");
-
       setOtpTimer(300);
-
     } catch (error) {
-
       const message =
         error.response?.data?.message;
 
-
       toast.error(
         message ||
-        "Cannot reach the BikeVerse backend."
+          "Cannot reach the BikeVerse backend."
       );
-
     } finally {
-
       setSubmitting(false);
-
     }
   };
 
-
-  /* =====================================================
-     VERIFY OTP
-  ===================================================== */
+  // =====================================================
+  // VERIFY OTP
+  // =====================================================
 
   const handleVerifyOTP = async (event) => {
-
     event.preventDefault();
 
-
     if (!otp) {
-
-      toast.warning(
-        "Please enter the OTP"
-      );
-
+      toast.warning("Please enter the OTP");
       return;
     }
-
 
     if (otp.length !== 6) {
-
-      toast.warning(
-        "OTP must be 6 digits"
-      );
-
+      toast.warning("OTP must be 6 digits");
       return;
     }
 
-
     try {
-
       setSubmitting(true);
-
 
       await verifyPasswordResetOTP(
         email,
         otp
       );
 
-
       toast.success(
         "OTP verified successfully!"
       );
 
-
       setStep("password");
-
     } catch (error) {
-
       toast.error(
         error.response?.data?.message ||
-        "Invalid OTP. Please try again."
+          "Invalid OTP. Please try again."
       );
-
     } finally {
-
       setSubmitting(false);
-
     }
   };
 
-
-  /* =====================================================
-     RESET PASSWORD
-  ===================================================== */
+  // =====================================================
+  // RESET PASSWORD
+  // =====================================================
 
   const handleResetPassword = async (event) => {
-
     event.preventDefault();
 
-
-    if (
-      !newPassword ||
-      !confirmPassword
-    ) {
-
+    if (!newPassword || !confirmPassword) {
       toast.warning(
         "Please enter your new password"
       );
-
       return;
     }
 
-
-    if (newPassword.length < 6) {
-
+    // BACKEND REQUIRES MINIMUM 8 CHARACTERS
+    if (newPassword.length < 8) {
       toast.warning(
-        "Password must be at least 6 characters"
+        "Password must be at least 8 characters"
       );
-
       return;
     }
 
-
-    if (
-      newPassword !==
-      confirmPassword
-    ) {
-
+    if (newPassword !== confirmPassword) {
       toast.error(
         "Passwords do not match"
       );
-
       return;
     }
 
-
     try {
-
       setSubmitting(true);
-
 
       await resetPasswordWithOTP(
         email,
@@ -285,76 +210,53 @@ function ResetPassword() {
         newPassword
       );
 
-
       toast.success(
         "Password reset successfully! Redirecting..."
       );
 
-
       setTimeout(() => {
-
         navigate(loginPath);
-
       }, 1500);
-
     } catch (error) {
-
       toast.error(
         error.response?.data?.message ||
-        "Failed to reset password"
+          "Failed to reset password"
       );
-
     } finally {
-
       setSubmitting(false);
-
     }
   };
 
-
-  /* =====================================================
-     RESEND OTP
-  ===================================================== */
+  // =====================================================
+  // RESEND OTP
+  // =====================================================
 
   const handleResendOTP = async () => {
-
     try {
-
       setSubmitting(true);
 
-
-      await requestPasswordResetOTP(
-        email
-      );
-
+      await requestPasswordResetOTP(email);
 
       toast.success(
         "OTP resent successfully!"
       );
 
-
       setOtpTimer(300);
-
     } catch (error) {
-
       toast.error(
-        "Failed to resend OTP"
+        error.response?.data?.message ||
+          "Failed to resend OTP"
       );
-
     } finally {
-
       setSubmitting(false);
-
     }
   };
 
-
-  /* =====================================================
-     START OVER
-  ===================================================== */
+  // =====================================================
+  // START OVER
+  // =====================================================
 
   const handleStartOver = () => {
-
     setStep("email");
 
     setOtp("");
@@ -364,16 +266,13 @@ function ResetPassword() {
     setConfirmPassword("");
 
     setOtpTimer(0);
-
   };
 
-
-  /* =====================================================
-     FORMAT TIMER
-  ===================================================== */
+  // =====================================================
+  // FORMAT TIMER
+  // =====================================================
 
   const formatTimer = () => {
-
     const minutes =
       Math.floor(otpTimer / 60);
 
@@ -385,15 +284,12 @@ function ResetPassword() {
     return `${minutes}:${seconds}`;
   };
 
-
-  /* =====================================================
-     RENDER
-  ===================================================== */
+  // =====================================================
+  // RENDER
+  // =====================================================
 
   return (
-
     <main className="auth-page">
-
 
       {/* =================================================
           BACKGROUND
@@ -409,20 +305,17 @@ function ResetPassword() {
 
       </div>
 
-
       {/* =================================================
           LAYOUT
       ================================================= */}
 
       <div className="auth-layout">
 
-
         {/* =================================================
             LEFT INTRO
         ================================================= */}
 
         <section className="auth-intro">
-
 
           {/* BRAND */}
 
@@ -438,38 +331,26 @@ function ResetPassword() {
 
           </div>
 
-
           <div className="auth-intro-content">
 
-
             <span className="auth-eyebrow">
-
               ACCOUNT SECURITY
-
             </span>
 
-
             <h1>
-
               Secure your
               <br />
               account.
               <br />
-
             </h1>
 
-
             <p>
-
               Reset your BikeVerse password
               securely and get back to
               discovering your next ride.
-
             </p>
 
-
             <div className="auth-benefits">
-
 
               <div>
 
@@ -483,7 +364,6 @@ function ResetPassword() {
 
               </div>
 
-
               <div>
 
                 <span className="benefit-check">
@@ -495,7 +375,6 @@ function ResetPassword() {
                 </span>
 
               </div>
-
 
               <div>
 
@@ -509,13 +388,11 @@ function ResetPassword() {
 
               </div>
 
-
             </div>
 
           </div>
 
         </section>
-
 
         {/* =================================================
             RESET CARD
@@ -523,11 +400,9 @@ function ResetPassword() {
 
         <section className="auth-card">
 
-
           {/* HEADER */}
 
           <div className="auth-card-header">
-
 
             <div className="auth-icon">
 
@@ -545,26 +420,19 @@ function ResetPassword() {
 
             </div>
 
-
             <div>
 
               <span className="auth-card-label">
-
                 STEP {stepNumber} OF 3
-
               </span>
 
-
               <h2>
-
                 Reset <span>Password</span>
-
               </h2>
 
             </div>
 
           </div>
-
 
           {/* DESCRIPTION */}
 
@@ -581,24 +449,19 @@ function ResetPassword() {
 
           </p>
 
-
           {/* =================================================
               STEP 1
           ================================================= */}
 
           {step === "email" && (
 
-            <form
-              onSubmit={handleRequestOTP}
-            >
-
+            <form onSubmit={handleRequestOTP}>
 
               <div className="auth-field">
 
                 <label htmlFor="reset-email">
                   Account Email
                 </label>
-
 
                 <div className="auth-input">
 
@@ -620,7 +483,6 @@ function ResetPassword() {
 
               </div>
 
-
               <button
                 className="auth-btn"
                 type="submit"
@@ -637,11 +499,9 @@ function ResetPassword() {
 
               </button>
 
-
             </form>
 
           )}
-
 
           {/* =================================================
               STEP 2
@@ -649,10 +509,7 @@ function ResetPassword() {
 
           {step === "otp" && (
 
-            <form
-              onSubmit={handleVerifyOTP}
-            >
-
+            <form onSubmit={handleVerifyOTP}>
 
               <p className="step-description">
 
@@ -664,13 +521,11 @@ function ResetPassword() {
 
               </p>
 
-
               <div className="auth-field">
 
                 <label htmlFor="reset-otp">
                   Verification Code
                 </label>
-
 
                 <div className="auth-input">
 
@@ -700,17 +555,13 @@ function ResetPassword() {
 
               </div>
 
-
               <div className="otp-timer">
 
                 {otpTimer > 0
-
                   ? `OTP expires in ${formatTimer()}`
-
                   : "OTP expired"}
 
               </div>
-
 
               <button
                 className="auth-btn"
@@ -731,7 +582,6 @@ function ResetPassword() {
 
               </button>
 
-
               <button
                 type="button"
                 className="resend-btn"
@@ -745,11 +595,12 @@ function ResetPassword() {
                 <FiRefreshCw />
 
                 {otpTimer > 240
-                  ? `Resend OTP in ${otpTimer - 240}s`
+                  ? `Resend OTP in ${
+                      otpTimer - 240
+                    }s`
                   : "Resend OTP"}
 
               </button>
-
 
               <div className="auth-link">
 
@@ -768,11 +619,9 @@ function ResetPassword() {
 
               </div>
 
-
             </form>
 
           )}
-
 
           {/* =================================================
               STEP 3
@@ -780,10 +629,7 @@ function ResetPassword() {
 
           {step === "password" && (
 
-            <form
-              onSubmit={handleResetPassword}
-            >
-
+            <form onSubmit={handleResetPassword}>
 
               <p className="step-description">
 
@@ -792,7 +638,6 @@ function ResetPassword() {
 
               </p>
 
-
               {/* NEW PASSWORD */}
 
               <div className="auth-field">
@@ -800,7 +645,6 @@ function ResetPassword() {
                 <label htmlFor="new-password">
                   New Password
                 </label>
-
 
                 <div className="auth-input">
 
@@ -823,7 +667,6 @@ function ResetPassword() {
                       )
                     }
                   />
-
 
                   <button
                     type="button"
@@ -850,15 +693,11 @@ function ResetPassword() {
 
                 </div>
 
-
                 <small className="field-hint">
-
-                  Minimum 6 characters
-
+                  Minimum 8 characters
                 </small>
 
               </div>
-
 
               {/* CONFIRM PASSWORD */}
 
@@ -867,7 +706,6 @@ function ResetPassword() {
                 <label htmlFor="confirm-password">
                   Confirm Password
                 </label>
-
 
                 <div className="auth-input">
 
@@ -895,7 +733,6 @@ function ResetPassword() {
 
               </div>
 
-
               <button
                 className="auth-btn"
                 type="submit"
@@ -912,14 +749,11 @@ function ResetPassword() {
 
               </button>
 
-
               <div className="auth-link">
 
                 <button
                   type="button"
-                  onClick={
-                    handleStartOver
-                  }
+                  onClick={handleStartOver}
                 >
 
                   <FiArrowLeft />
@@ -930,11 +764,9 @@ function ResetPassword() {
 
               </div>
 
-
             </form>
 
           )}
-
 
           {/* =================================================
               BACK TO LOGIN
@@ -945,7 +777,6 @@ function ResetPassword() {
             <span>
               Back to login?
             </span>
-
 
             <button
               type="button"
@@ -960,7 +791,6 @@ function ResetPassword() {
 
           </div>
 
-
           {/* =================================================
               SECURITY NOTICE
           ================================================= */}
@@ -970,14 +800,11 @@ function ResetPassword() {
             <FiShield />
 
             <span>
-
               Your password recovery process
               is securely protected.
-
             </span>
 
           </div>
-
 
         </section>
 
@@ -986,6 +813,5 @@ function ResetPassword() {
     </main>
   );
 }
-
 
 export default ResetPassword;
