@@ -1,10 +1,21 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import FeaturedCarousel from "../components/FeaturedCarousel";
-import "./Home.css";
 import { getAllBikes } from "../services/bikeService";
 
+import {
+  FiArrowRight,
+  FiCheckCircle,
+  FiShield,
+  FiZap,
+  FiTruck,
+} from "react-icons/fi";
+
+import "./Home.css";
+
 const Home = () => {
+  const navigate = useNavigate();
+
   const [bikes, setBikes] = useState([]);
   const [loading, setLoading] = useState(true);
 
@@ -24,73 +35,352 @@ const Home = () => {
   }, []);
 
   if (loading) {
-    return <h2 className="loading">Loading bikes...</h2>;
+    return (
+      <main className="home-loading">
+        <div className="home-loader"></div>
+        <p>Preparing your riding experience...</p>
+      </main>
+    );
   }
 
-  const navigate = useNavigate();
-
   return (
-    <div className="home-container">
-      <section className="hero">
-        <div>
-          <span className="hero-badge">New Season • Premium Rides</span>
-          <h1>Ride Beyond</h1>
-          <p>Discover performance, comfort, and style in one seamless bike marketplace.</p>
+    <main className="home-container">
+
+      {/* =====================================================
+          HERO
+      ===================================================== */}
+
+      <section className="home-hero">
+
+        {/* Background decorations */}
+
+        <div className="hero-glow hero-glow-purple"></div>
+        <div className="hero-glow hero-glow-pink"></div>
+        <div className="hero-glow hero-glow-blue"></div>
+
+        <div className="hero-grid-pattern"></div>
+
+
+        {/* =================================================
+            HERO CONTENT
+        ================================================= */}
+
+        <div className="hero-content">
+
+          <span className="hero-badge">
+            <span className="badge-dot"></span>
+            NEW SEASON • PREMIUM RIDES
+          </span>
+
+
+          <h1>
+            Ride Beyond
+            <br />
+
+            <span className="hero-gradient-text">
+              Ordinary.
+            </span>
+          </h1>
+
+
+          <p className="hero-description">
+            Discover premium motorcycles designed for
+            performance, comfort and unforgettable journeys.
+            Find your perfect ride with BikeVerse.
+          </p>
+
+
           <div className="hero-actions">
-            <button className="btn-primary" onClick={() => navigate("/bikes")}>
+
+            <button
+              className="home-primary-btn"
+              onClick={() => navigate("/bikes")}
+            >
               Explore Bikes
+              <FiArrowRight />
             </button>
-            <button className="btn-outline hero-btn-secondary" onClick={() => navigate("/categories")}>
+
+
+            <button
+              className="home-secondary-btn"
+              onClick={() => navigate("/categories")}
+            >
               Browse Categories
             </button>
+
           </div>
-          <div className="stats-grid">
-            <div className="stat-card">
-              <strong>120+</strong>
-              <span>Premium bikes</span>
+
+
+          {/* =================================================
+              TRUST ITEMS
+          ================================================= */}
+
+          <div className="hero-trust">
+
+            <div className="hero-trust-item">
+
+              <div className="trust-icon">
+                <FiShield />
+              </div>
+
+              <div>
+                <strong>Verified</strong>
+                <span>Dealers</span>
+              </div>
+
             </div>
-            <div className="stat-card">
-              <strong>4.9/5</strong>
-              <span>Happy riders</span>
+
+
+            <div className="trust-divider"></div>
+
+
+            <div className="hero-trust-item">
+
+              <div className="trust-icon">
+                <FiCheckCircle />
+              </div>
+
+              <div>
+                <strong>Secure</strong>
+                <span>Payments</span>
+              </div>
+
             </div>
-            <div className="stat-card">
-              <strong>24/7</strong>
-              <span>Support</span>
+
+
+            <div className="trust-divider"></div>
+
+
+            <div className="hero-trust-item">
+
+              <div className="trust-icon">
+                <FiTruck />
+              </div>
+
+              <div>
+                <strong>Doorstep</strong>
+                <span>Delivery</span>
+              </div>
+
             </div>
+
           </div>
+
         </div>
+
+
+        {/* =================================================
+            HERO VISUAL
+        ================================================= */}
 
         <div className="hero-visual">
-          <div className="hero-card">
-            <h3>Why riders love AutoVerse</h3>
-            <p>Curated collections, smooth checkout, and trusted support for every journey.</p>
-            <button className="btn-outline" onClick={() => navigate("/contact")}>
-              Contact Us
-            </button>
+
+          <div className="hero-ring hero-ring-one"></div>
+          <div className="hero-ring hero-ring-two"></div>
+
+
+          <div className="hero-bike-placeholder">
+
+            <div className="hero-bike-glow"></div>
+
+            <div className="hero-bike-icon">
+              🏍️
+            </div>
+
+            <span className="hero-floating-label">
+              PREMIUM
+            </span>
+
           </div>
+
+
+          {/* Floating specification card */}
+
+          <div className="floating-card floating-card-top">
+
+            <div className="floating-card-icon">
+              <FiZap />
+            </div>
+
+            <div>
+              <strong>High Performance</strong>
+              <span>Engineered to thrill</span>
+            </div>
+
+          </div>
+
+
+          <div className="floating-card floating-card-bottom">
+
+            <div className="mini-stat">
+              <strong>120+</strong>
+              <span>Bikes</span>
+            </div>
+
+            <div className="mini-stat">
+              <strong>50+</strong>
+              <span>Dealers</span>
+            </div>
+
+            <div className="mini-stat">
+              <strong>4.9</strong>
+              <span>Rating</span>
+            </div>
+
+          </div>
+
         </div>
+
       </section>
 
-      <div className="highlights">
-        <div className="highlight-card">
-          <h3>Fast discovery</h3>
-          <p>Browse bikes by category, budget, and performance in a few clicks.</p>
+
+      {/* =====================================================
+          HIGHLIGHTS
+      ===================================================== */}
+
+      <section className="home-highlights">
+
+        <div className="highlight-heading">
+
+          <span>
+            WHY BIKEVERSE
+          </span>
+
+          <h2>
+            Everything you need
+            <br />
+            <span>before your next ride.</span>
+          </h2>
+
         </div>
-        <div className="highlight-card">
-          <h3>Trusted experience</h3>
-          <p>Secure checkout and transparent order tracking for a confident purchase.</p>
+
+
+        <div className="highlights-grid">
+
+          <article className="highlight-card">
+
+            <div className="highlight-icon purple">
+              <FiZap />
+            </div>
+
+            <h3>
+              Fast Discovery
+            </h3>
+
+            <p>
+              Find motorcycles by category,
+              budget, brand and performance
+              without the hassle.
+            </p>
+
+            <button
+              onClick={() => navigate("/categories")}
+            >
+              Explore
+              <FiArrowRight />
+            </button>
+
+          </article>
+
+
+          <article className="highlight-card">
+
+            <div className="highlight-icon pink">
+              <FiShield />
+            </div>
+
+            <h3>
+              Trusted Experience
+            </h3>
+
+            <p>
+              Shop confidently with verified
+              dealers, secure checkout and
+              transparent orders.
+            </p>
+
+            <button
+              onClick={() => navigate("/about")}
+            >
+              Learn More
+              <FiArrowRight />
+            </button>
+
+          </article>
+
+
+          <article className="highlight-card">
+
+            <div className="highlight-icon blue">
+              <FiTruck />
+            </div>
+
+            <h3>
+              Smooth Ownership
+            </h3>
+
+            <p>
+              From purchase to delivery,
+              BikeVerse keeps your motorcycle
+              journey simple.
+            </p>
+
+            <button
+              onClick={() => navigate("/contact")}
+            >
+              Contact Us
+              <FiArrowRight />
+            </button>
+
+          </article>
+
         </div>
-        <div className="highlight-card">
-          <h3>Built for comfort</h3>
-          <p>Every detail is designed to feel intuitive, modern, and enjoyable.</p>
-        </div>
-      </div>
+
+      </section>
+
+
+      {/* =====================================================
+          FEATURED BIKES
+      ===================================================== */}
 
       <section className="featured-section">
-        <h2>Featured Bikes</h2>
+
+        <div className="featured-heading">
+
+          <div>
+
+            <span className="section-eyebrow">
+              CURATED FOR YOU
+            </span>
+
+            <h2>
+              Featured Bikes
+            </h2>
+
+            <p>
+              Explore some of the most exciting
+              motorcycles available on BikeVerse.
+            </p>
+
+          </div>
+
+
+          <button
+            className="view-all-btn"
+            onClick={() => navigate("/featured")}
+          >
+            View All
+            <FiArrowRight />
+          </button>
+
+        </div>
+
+
         <FeaturedCarousel bikes={bikes} />
+
       </section>
-    </div>
+
+    </main>
   );
 };
 

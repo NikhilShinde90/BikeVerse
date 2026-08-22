@@ -586,8 +586,7 @@
 
   .bike-details {
     grid-template-columns:
-      minmax(0, 0.9fr)
-      minmax(0, 1.1fr);
+      minmax(0, 0.9fr) minmax(0, 1.1fr);
 
     gap: 22px;
 

@@ -1,84 +1,784 @@
+/* =========================================================
+   BIKEVERSE - BIKES CATEGORY PAGE
+   Purple / Pink / Blue Theme
+========================================================= */
+
+
+/* =========================================================
+   PAGE
+========================================================= */
+
 .bikes-page {
-  padding: 140px 8% 80px;
   min-height: 100vh;
-  text-align: center;
+
+  background:
+    radial-gradient(
+      circle at 10% 10%,
+      rgba(124, 58, 237, 0.08),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 90% 25%,
+      rgba(236, 72, 153, 0.07),
+      transparent 30%
+    ),
+    #f8f9ff;
+
+  color: #171c30;
+
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
 }
 
-.bikes-page h1 {
-  font-size: 3.5rem;
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.bikes-hero {
+  position: relative;
+
+  min-height: 330px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 70px 20px 65px;
+
+  overflow: hidden;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #f7f2ff 45%,
+      #fff5fb 100%
+    );
+
+  border-bottom:
+    1px solid #ece8f6;
+}
+
+
+/* =========================================================
+   HERO GLOW
+========================================================= */
+
+.bikes-hero-glow {
+  position: absolute;
+
+  width: 600px;
+  height: 600px;
+
+  top: -280px;
+  right: -120px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(168, 85, 247, 0.20),
+      transparent 65%
+    );
+
+  pointer-events: none;
+}
+
+.bikes-hero::after {
+  content: "";
+
+  position: absolute;
+
+  width: 450px;
+  height: 450px;
+
+  bottom: -300px;
+  left: -120px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(59, 130, 246, 0.12),
+      transparent 68%
+    );
+}
+
+
+/* =========================================================
+   HERO CONTENT
+========================================================= */
+
+.bikes-hero-content {
+  position: relative;
+
+  z-index: 2;
+
+  width: 100%;
+
+  max-width: 780px;
+
+  text-align: center;
+
+  margin: 0 auto;
+}
+
+
+/* =========================================================
+   BADGE
+========================================================= */
+
+.bikes-hero-badge {
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 7px 17px;
+
+  margin-bottom: 18px;
+
+  border-radius: 999px;
+
+  color: #7c3aed;
+
+  background:
+    linear-gradient(
+      135deg,
+      #f1eafe,
+      #fce7f3
+    );
+
+  border:
+    1px solid #ddd6fe;
+
+  font-size: 11px;
+
   font-weight: 900;
+
   text-transform: uppercase;
-  margin-bottom: 60px;
-  background: linear-gradient(135deg, #fff, #888);
+
+  letter-spacing: 1px;
+}
+
+
+/* =========================================================
+   HERO TITLE
+========================================================= */
+
+.bikes-hero-content h1 {
+  margin: 0 0 16px;
+
+  color: #151a2e;
+
+  font-size:
+    clamp(
+      2.3rem,
+      5vw,
+      4rem
+    );
+
+  font-weight: 950;
+
+  line-height: 1.05;
+
+  letter-spacing: -1.8px;
+}
+
+.bikes-hero-content h1 span {
+  background:
+    linear-gradient(
+      90deg,
+      #7c3aed,
+      #d946ef,
+      #3b82f6
+    );
+
   -webkit-background-clip: text;
   background-clip: text;
+
   -webkit-text-fill-color: transparent;
-  letter-spacing: -1px;
+
+  color: transparent;
 }
+
+
+/* =========================================================
+   HERO DESCRIPTION
+========================================================= */
+
+.bikes-hero-content p {
+  max-width: 650px;
+
+  margin: 0 auto;
+
+  color: #64748b;
+
+  font-size: 15px;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.bikes-main {
+  width: 100%;
+
+  max-width: 1250px;
+
+  margin: 0 auto;
+
+  padding:
+    50px
+    20px
+    80px;
+}
+
+
+/* =========================================================
+   SECTION HEADER
+========================================================= */
+
+.bikes-section-header {
+  display: flex;
+
+  align-items: flex-end;
+
+  justify-content: space-between;
+
+  gap: 25px;
+
+  margin-bottom: 28px;
+}
+
+.section-eyebrow {
+  display: block;
+
+  margin-bottom: 7px;
+
+  color: #8b5cf6;
+
+  font-size: 11px;
+
+  font-weight: 900;
+
+  text-transform: uppercase;
+
+  letter-spacing: 1px;
+}
+
+.bikes-section-header h2 {
+  margin: 0 0 8px;
+
+  color: #171c30;
+
+  font-size: 27px;
+
+  font-weight: 900;
+
+  letter-spacing: -0.6px;
+}
+
+.bikes-section-header p {
+  margin: 0;
+
+  color: #94a3b8;
+
+  font-size: 13px;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================================
+   CATEGORY COUNT
+========================================================= */
+
+.category-count {
+  flex-shrink: 0;
+
+  padding: 7px 14px;
+
+  border-radius: 999px;
+
+  color: #7c3aed;
+
+  background: #f4efff;
+
+  border:
+    1px solid #e2d8ff;
+
+  font-size: 11px;
+
+  font-weight: 800;
+}
+
+
+/* =========================================================
+   GRID
+========================================================= */
 
 .category-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-  gap: 40px;
+
+  grid-template-columns:
+    repeat(
+      4,
+      minmax(0, 1fr)
+    );
+
+  gap: 20px;
 }
+
+
+/* =========================================================
+   CATEGORY CARD
+========================================================= */
 
 .category-card {
   position: relative;
-  border-radius: 20px;
-  overflow: hidden;
-  height: 400px;
-  cursor: pointer;
-  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  border: 1px solid var(--border-subtle);
-  display: block;
-}
 
-.category-card img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  filter: brightness(0.6);
-}
-
-.category-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, transparent 30%, rgba(255, 60, 0, 0.95));
   display: flex;
-  align-items: flex-end;
-  padding: 40px 30px;
-  opacity: 0.8;
-  transition: all 0.4s ease;
+
+  flex-direction: column;
+
+  min-width: 0;
+
+  overflow: hidden;
+
+  text-decoration: none;
+
+  background: #ffffff;
+
+  border:
+    1px solid #ebe7f5;
+
+  border-radius: 20px;
+
+  box-shadow:
+    0 10px 30px
+    rgba(30, 41, 59, 0.055);
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .category-card:hover {
-  transform: translateY(-15px);
-  border-color: #FF3C00;
-  box-shadow: 0 20px 50px rgba(255, 60, 0, 0.3);
+  transform: translateY(-8px);
+
+  border-color: #d8c8ff;
+
+  box-shadow:
+    0 20px 45px
+    rgba(91, 58, 150, 0.13);
 }
 
-.category-card:hover img {
-  transform: scale(1.1);
-  filter: brightness(0.9);
+
+/* =========================================================
+   IMAGE
+========================================================= */
+
+.category-image {
+  position: relative;
+
+  height: 255px;
+
+  overflow: hidden;
+
+  background: #f3f1fa;
 }
 
-.category-card:hover .category-overlay {
-  opacity: 1;
+.category-image img {
+  width: 100%;
+  height: 100%;
+
+  display: block;
+
+  object-fit: cover;
+
+  transition:
+    transform 0.55s ease;
 }
 
-.category-overlay h3 {
-  color: white;
-  font-size: 2rem;
-  font-weight: 800;
+.category-card:hover .category-image img {
+  transform: scale(1.07);
+}
+
+
+/* =========================================================
+   IMAGE OVERLAY
+========================================================= */
+
+.category-image-overlay {
+  position: absolute;
+
+  inset: 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(20, 20, 40, 0.02) 30%,
+      rgba(20, 20, 40, 0.40) 100%
+    );
+
+  pointer-events: none;
+}
+
+
+/* =========================================================
+   CATEGORY BADGE
+========================================================= */
+
+.category-badge {
+  position: absolute;
+
+  top: 14px;
+  left: 14px;
+
+  padding: 6px 10px;
+
+  border-radius: 8px;
+
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      135deg,
+      #7c3aed,
+      #d946ef
+    );
+
+  font-size: 10px;
+
+  font-weight: 900;
+
   text-transform: uppercase;
-  text-shadow: 0 4px 15px rgba(0,0,0,0.8);
-  transform: translateY(15px);
-  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-  margin: 0;
+
+  letter-spacing: 0.5px;
+
+  box-shadow:
+    0 5px 15px
+    rgba(124, 58, 237, 0.25);
 }
 
-.category-card:hover .category-overlay h3 {
-  transform: translateY(0);
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.category-content {
+  position: relative;
+
+  display: flex;
+
+  flex-direction: column;
+
+  flex: 1;
+
+  padding: 21px;
+}
+
+
+/* =========================================================
+   NUMBER
+========================================================= */
+
+.category-number {
+  position: absolute;
+
+  top: 17px;
+  right: 20px;
+
+  color: #eeeaf7;
+
+  font-size: 34px;
+
+  font-weight: 950;
+
+  line-height: 1;
+}
+
+
+/* =========================================================
+   TITLE ROW
+========================================================= */
+
+.category-title-row {
+  position: relative;
+
+  z-index: 2;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 10px;
+
+  margin-bottom: 11px;
+}
+
+.category-short-name {
+  display: block;
+
+  margin-bottom: 3px;
+
+  color: #8b5cf6;
+
+  font-size: 9px;
+
+  font-weight: 900;
+
+  letter-spacing: 1px;
+}
+
+.category-content h3 {
+  margin: 0;
+
+  color: #171c30;
+
+  font-size: 18px;
+
+  font-weight: 900;
+
+  line-height: 1.2;
+}
+
+
+/* =========================================================
+   ARROW
+========================================================= */
+
+.category-arrow {
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  border-radius: 50%;
+
+  color: #7c3aed;
+
+  background: #f5f1ff;
+
+  border:
+    1px solid #e7ddff;
+
+  font-size: 19px;
+
+  transition:
+    all 0.25s ease;
+}
+
+.category-card:hover .category-arrow {
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      135deg,
+      #7c3aed,
+      #d946ef
+    );
+
+  border-color: transparent;
+
+  transform:
+    translateX(3px)
+    rotate(-5deg);
+}
+
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
+.category-content p {
+  margin: 0 0 18px;
+
+  color: #64748b;
+
+  font-size: 12px;
+
+  line-height: 1.65;
+}
+
+
+/* =========================================================
+   EXPLORE LINK
+========================================================= */
+
+.category-link {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 8px;
+
+  margin-top: auto;
+
+  padding-top: 14px;
+
+  border-top:
+    1px solid #f0edf6;
+
+  color: #7c3aed;
+
+  font-size: 12px;
+
+  font-weight: 900;
+
+  transition:
+    color 0.2s ease;
+}
+
+.category-link span {
+  font-size: 16px;
+
+  transition:
+    transform 0.2s ease;
+}
+
+.category-card:hover .category-link {
+  color: #d946ef;
+}
+
+.category-card:hover .category-link span {
+  transform:
+    translate(3px, -3px);
+}
+
+
+/* =========================================================
+   LARGE TABLET
+========================================================= */
+
+@media (max-width: 1050px) {
+
+  .category-grid {
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
+  }
+
+  .category-image {
+    height: 270px;
+  }
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 700px) {
+
+  .bikes-hero {
+    min-height: 290px;
+
+    padding:
+      55px
+      18px;
+  }
+
+  .bikes-hero-content h1 {
+    font-size: 2.4rem;
+  }
+
+  .bikes-main {
+    padding:
+      38px
+      15px
+      60px;
+  }
+
+  .bikes-section-header {
+    align-items: flex-start;
+
+    flex-direction: column;
+
+    margin-bottom: 22px;
+  }
+
+  .category-count {
+    align-self: flex-start;
+  }
+
+  .category-grid {
+    grid-template-columns: 1fr;
+
+    gap: 18px;
+  }
+
+  .category-image {
+    height: 250px;
+  }
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+  .bikes-hero {
+    min-height: 270px;
+
+    padding:
+      45px
+      15px;
+  }
+
+  .bikes-hero-content h1 {
+    font-size: 2rem;
+
+    letter-spacing: -1px;
+  }
+
+  .bikes-hero-content p {
+    font-size: 13px;
+  }
+
+  .bikes-main {
+    padding:
+      32px
+      12px
+      50px;
+  }
+
+  .bikes-section-header h2 {
+    font-size: 23px;
+  }
+
+  .category-image {
+    height: 220px;
+  }
+
+  .category-content {
+    padding: 18px;
+  }
 }

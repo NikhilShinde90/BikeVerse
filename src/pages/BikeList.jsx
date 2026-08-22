@@ -415,22 +415,22 @@ const BikeList = () => {
                 <div className="bikelist-image-box">
 
                   <img
-  src={getImageUrl(bike.imageUrl)}
-  alt={bike.name}
-  style={{
-    width: "100%",
-    height: "220px",
-    objectFit: "cover",
-    display: "block",
-    border: "2px solid red"
-  }}
-  onLoad={() => console.log("Loaded:", getImageUrl(bike.imageUrl))}
-  onError={(e) => {
-    console.log("Failed:", getImageUrl(bike.imageUrl));
-    e.currentTarget.src =
-      "https://bikeverse-backend.onrender.com/bikes/ktm.jpg";
-  }}
-/>
+                    src={getImageUrl(bike.imageUrl)}
+                    alt={bike.name}
+                    style={{
+                      width: "100%",
+                      height: "220px",
+                      objectFit: "cover",
+                      display: "block",
+                      border: "2px solid red"
+                    }}
+                    onLoad={() => console.log("Loaded:", getImageUrl(bike.imageUrl))}
+                    onError={(e) => {
+                      console.log("Failed:", getImageUrl(bike.imageUrl));
+                      e.currentTarget.src =
+                        "https://bikeverse-backend.onrender.com/bikes/ktm.jpg";
+                    }}
+                  />
 
                   <span className="bikelist-price-tag">
 

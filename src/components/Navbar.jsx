@@ -93,21 +93,21 @@ const Navbar = () => {
     return () => document.removeEventListener("click", handleClickOutside);
   }, []);
 
- const handleLogout = () => {
-  localStorage.removeItem("user");
-  localStorage.removeItem("dealer");
-  localStorage.removeItem("admin");
+  const handleLogout = () => {
+    localStorage.removeItem("user");
+    localStorage.removeItem("dealer");
+    localStorage.removeItem("admin");
 
-  window.dispatchEvent(new Event("userChanged"));
+    window.dispatchEvent(new Event("userChanged"));
 
-  setOpen(false);
+    setOpen(false);
 
-  toast.success("Logged out successfully 👋");
+    toast.success("Logged out successfully 👋");
 
-  setTimeout(() => {
-    navigate("/");
-  }, 1000);
-};
+    setTimeout(() => {
+      navigate("/");
+    }, 1000);
+  };
 
   // ===========================
   // SEARCH SUBMIT LOGIC

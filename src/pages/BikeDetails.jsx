@@ -426,38 +426,38 @@ const BikeDetails = () => {
           {bike.category?.toLowerCase() ===
             "electric" && (
 
-            <div className="category-specs">
+              <div className="category-specs">
 
-              {bike.rangeKm && (
-                <p>
-                  Range: {bike.rangeKm} km
-                </p>
-              )}
+                {bike.rangeKm && (
+                  <p>
+                    Range: {bike.rangeKm} km
+                  </p>
+                )}
 
-              {bike.batteryCapacity && (
-                <p>
-                  Battery:{" "}
-                  {bike.batteryCapacity}
-                </p>
-              )}
+                {bike.batteryCapacity && (
+                  <p>
+                    Battery:{" "}
+                    {bike.batteryCapacity}
+                  </p>
+                )}
 
-              {bike.chargingTime && (
-                <p>
-                  Charging:{" "}
-                  {bike.chargingTime}
-                </p>
-              )}
+                {bike.chargingTime && (
+                  <p>
+                    Charging:{" "}
+                    {bike.chargingTime}
+                  </p>
+                )}
 
-              {bike.topSpeed && (
-                <p>
-                  Top Speed:{" "}
-                  {bike.topSpeed} km/h
-                </p>
-              )}
+                {bike.topSpeed && (
+                  <p>
+                    Top Speed:{" "}
+                    {bike.topSpeed} km/h
+                  </p>
+                )}
 
-            </div>
+              </div>
 
-          )}
+            )}
 
           {/* ==================================================
               ADVENTURE BIKE SPECS
@@ -466,32 +466,32 @@ const BikeDetails = () => {
           {bike.category?.toLowerCase() ===
             "adventure" && (
 
-            <div className="category-specs">
+              <div className="category-specs">
 
-              {bike.groundClearance && (
-                <p>
-                  Ground Clearance:{" "}
-                  {bike.groundClearance} mm
-                </p>
-              )}
+                {bike.groundClearance && (
+                  <p>
+                    Ground Clearance:{" "}
+                    {bike.groundClearance} mm
+                  </p>
+                )}
 
-              {bike.fuelCapacity && (
-                <p>
-                  Fuel Capacity:{" "}
-                  {bike.fuelCapacity} L
-                </p>
-              )}
+                {bike.fuelCapacity && (
+                  <p>
+                    Fuel Capacity:{" "}
+                    {bike.fuelCapacity} L
+                  </p>
+                )}
 
-              {bike.weight && (
-                <p>
-                  Weight:{" "}
-                  {bike.weight} kg
-                </p>
-              )}
+                {bike.weight && (
+                  <p>
+                    Weight:{" "}
+                    {bike.weight} kg
+                  </p>
+                )}
 
-            </div>
+              </div>
 
-          )}
+            )}
 
           {/* ==================================================
               GENERAL SPECIFICATIONS TABLE

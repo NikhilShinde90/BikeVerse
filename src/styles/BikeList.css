@@ -1,90 +1,226 @@
-/* =========================================
-   BIKE LIST PAGE CORE
-========================================= */
+/* =========================================================
+   BIKEVERSE - BIKE LIST PAGE
+   Light Purple / Pink / Blue Theme
+========================================================= */
+
 .bikelist-page-wrapper {
-  background: #0b0f19;
   min-height: 100vh;
-  padding-bottom: 60px;
-  color: #ffffff;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  background:
+    radial-gradient(
+      circle at 5% 5%,
+      rgba(124, 58, 237, 0.07),
+      transparent 28%
+    ),
+    radial-gradient(
+      circle at 95% 15%,
+      rgba(236, 72, 153, 0.07),
+      transparent 30%
+    ),
+    #f8f9ff;
+
+  color: #171c30;
+
+  padding-bottom: 70px;
+
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
 }
 
-/* =========================================
-   HERO & BREADCRUMBS
-========================================= */
+
+/* =========================================================
+   HERO
+========================================================= */
+
 .bikelist-hero {
-  background: linear-gradient(135deg, #0b0f19 0%, #151c2c 100%);
-  padding: 40px 20px 30px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+
+  overflow: hidden;
+
+  padding: 38px 20px 42px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #ffffff 0%,
+      #f7f2ff 48%,
+      #fff5fb 100%
+    );
+
+  border-bottom: 1px solid #ebe7f5;
+}
+
+.bikelist-hero::before {
+  content: "";
+
+  position: absolute;
+
+  width: 480px;
+  height: 480px;
+
+  top: -280px;
+  right: -80px;
+
+  border-radius: 50%;
+
+  background:
+    radial-gradient(
+      circle,
+      rgba(168, 85, 247, 0.16),
+      transparent 68%
+    );
+
+  pointer-events: none;
 }
 
 .bikelist-hero-content {
+  position: relative;
+
+  z-index: 2;
+
   max-width: 1200px;
+
   margin: 0 auto;
 }
 
+
+/* =========================================================
+   BREADCRUMBS
+========================================================= */
+
 .bikelist-breadcrumbs {
   display: flex;
+
   align-items: center;
-  gap: 8px;
-  font-size: 13px;
+
+  flex-wrap: wrap;
+
+  gap: 7px;
+
+  margin-bottom: 17px;
+
   color: #94a3b8;
-  margin-bottom: 16px;
+
+  font-size: 12px;
+
+  font-weight: 600;
+}
+
+.bikelist-breadcrumbs svg {
+  font-size: 13px;
+
+  color: #c4b5fd;
 }
 
 .bikelist-breadcrumbs a {
-  color: #94a3b8;
+  color: #64748b;
+
   text-decoration: none;
+
   transition: color 0.2s ease;
 }
 
 .bikelist-breadcrumbs a:hover {
-  color: #ff6b00;
+  color: #7c3aed;
 }
 
 .bikelist-breadcrumbs span {
-  color: #ff6b00;
-  font-weight: 700;
+  color: #7c3aed;
+
+  font-weight: 800;
 }
 
+
+/* =========================================================
+   HERO TITLE
+========================================================= */
+
 .bikelist-hero h1 {
-  font-size: 34px;
-  font-weight: 800;
-  color: #ffffff;
-  margin-bottom: 10px;
-  letter-spacing: -0.5px;
+  margin: 0 0 10px;
+
+  color: #171c30;
+
+  font-size:
+    clamp(
+      2rem,
+      4vw,
+      2.8rem
+    );
+
+  font-weight: 950;
+
+  line-height: 1.1;
+
+  letter-spacing: -1.2px;
 }
 
 .bikelist-hero h1 span {
-  color: #ff6b00;
+  background:
+    linear-gradient(
+      90deg,
+      #7c3aed,
+      #d946ef,
+      #3b82f6
+    );
+
+  -webkit-background-clip: text;
+  background-clip: text;
+
+  -webkit-text-fill-color: transparent;
+
+  color: transparent;
 }
 
 .bikelist-hero p {
-  font-size: 15px;
-  color: #94a3b8;
-  margin: 0;
   max-width: 650px;
-  line-height: 1.6;
+
+  margin: 0;
+
+  color: #64748b;
+
+  font-size: 14px;
+
+  line-height: 1.65;
 }
 
-/* =========================================
-   CATEGORY FILTER CHIPS BAR
-========================================= */
+
+/* =========================================================
+   CATEGORY FILTER NAV
+========================================================= */
+
 .category-chips-nav {
-  background: #151c2c;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 14px 20px;
   position: sticky;
+
   top: 70px;
-  z-index: 100;
+
+  z-index: 50;
+
+  padding: 13px 20px;
+
+  background:
+    rgba(255, 255, 255, 0.94);
+
+  border-bottom: 1px solid #ebe7f5;
+
+  backdrop-filter: blur(14px);
 }
 
 .chips-scroll-container {
   max-width: 1200px;
+
   margin: 0 auto;
+
   display: flex;
-  gap: 12px;
+
+  gap: 9px;
+
   overflow-x: auto;
+
   scrollbar-width: none;
 }
 
@@ -92,326 +228,854 @@
   display: none;
 }
 
+
+/* =========================================================
+   FILTER CHIP
+========================================================= */
+
 .filter-chip-btn {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #cbd5e1;
-  padding: 8px 22px;
+  flex-shrink: 0;
+
+  padding: 8px 18px;
+
   border-radius: 999px;
-  font-size: 14px;
-  font-weight: 700;
+
+  background: #ffffff;
+
+  border: 1px solid #e4e0ee;
+
+  color: #64748b;
+
+  font-size: 12px;
+
+  font-weight: 800;
+
   cursor: pointer;
-  white-space: nowrap;
-  transition: all 0.25s ease;
+
+  transition:
+    all 0.25s ease;
 }
 
 .filter-chip-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
+  color: #7c3aed;
+
+  border-color: #c4b5fd;
+
+  background: #faf8ff;
+
+  transform: translateY(-1px);
 }
 
 .filter-chip-btn.active {
-  background: #ff6b00;
   color: #ffffff;
-  border-color: #ff6b00;
-  box-shadow: 0 4px 14px rgba(255, 107, 0, 0.35);
+
+  background:
+    linear-gradient(
+      135deg,
+      #7c3aed,
+      #d946ef
+    );
+
+  border-color: transparent;
+
+  box-shadow:
+    0 6px 18px
+    rgba(124, 58, 237, 0.24);
 }
 
-/* =========================================
-   MAIN CONTAINER & GRID
-========================================= */
+
+/* =========================================================
+   MAIN CONTAINER
+========================================================= */
+
 .bikelist-main-container {
   max-width: 1200px;
-  margin: 36px auto 0;
+
+  margin: 38px auto 0;
+
   padding: 0 20px;
 }
 
+
+/* =========================================================
+   STATUS BAR
+========================================================= */
+
 .bikelist-status-bar {
   display: flex;
+
   align-items: center;
+
   justify-content: space-between;
-  margin-bottom: 26px;
+
+  gap: 15px;
+
+  margin-bottom: 24px;
 }
 
 .bikelist-status-bar h3 {
-  font-size: 20px;
-  font-weight: 800;
-  color: #ffffff;
   display: flex;
+
   align-items: center;
-  gap: 12px;
+
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin: 0;
+
+  color: #171c30;
+
+  font-size: 19px;
+
+  font-weight: 900;
+
+  letter-spacing: -0.3px;
 }
 
 .results-count-badge {
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  color: #94a3b8;
-  font-size: 12px;
-  font-weight: 700;
-  padding: 4px 12px;
+  padding: 5px 11px;
+
   border-radius: 999px;
+
+  color: #7c3aed;
+
+  background: #f3edff;
+
+  border: 1px solid #e2d8ff;
+
+  font-size: 10px;
+
+  font-weight: 800;
 }
 
-/* LOADING & EMPTY */
-.bikelist-loading-box,
-.bikelist-empty-box {
-  background: #151c2c;
-  border-radius: 20px;
-  padding: 60px 20px;
+
+/* =========================================================
+   LOADING
+========================================================= */
+
+.bikelist-loading-box {
+  padding: 70px 20px;
+
   text-align: center;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+
+  background: #ffffff;
+
+  border: 1px solid #ebe7f5;
+
+  border-radius: 20px;
+
+  box-shadow:
+    0 10px 30px
+    rgba(30, 41, 59, 0.05);
+}
+
+.bikelist-loading-box p {
+  margin: 0;
+
+  color: #64748b;
+
+  font-size: 13px;
 }
 
 .bikelist-spinner {
   width: 42px;
   height: 42px;
-  border: 4px solid rgba(255, 255, 255, 0.1);
-  border-top: 4px solid #ff6b00;
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
+
   margin: 0 auto 16px;
+
+  border: 4px solid #eee8ff;
+
+  border-top-color: #8b5cf6;
+
+  border-right-color: #d946ef;
+
+  border-radius: 50%;
+
+  animation:
+    bikelistSpin 0.8s linear infinite;
+}
+
+@keyframes bikelistSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+
+/* =========================================================
+   EMPTY STATE
+========================================================= */
+
+.bikelist-empty-box {
+  padding: 75px 20px;
+
+  text-align: center;
+
+  background: #ffffff;
+
+  border:
+    1px solid #ebe7f5;
+
+  border-radius: 22px;
+
+  box-shadow:
+    0 10px 35px
+    rgba(30, 41, 59, 0.055);
 }
 
 .info-icon {
-  font-size: 40px;
+  display: block;
+
+  margin: 0 auto 16px;
+
+  color: #a78bfa;
+
+  font-size: 42px;
+}
+
+.bikelist-empty-box h4 {
+  margin: 0 0 9px;
+
+  color: #171c30;
+
+  font-size: 18px;
+
+  font-weight: 900;
+}
+
+.bikelist-empty-box p {
+  margin: 0;
+
   color: #94a3b8;
-  margin-bottom: 12px;
+
+  font-size: 13px;
 }
 
 .bikelist-reset-btn {
-  background: #ff6b00;
-  color: #ffffff;
+  margin-top: 20px;
+
+  padding: 11px 22px;
+
   border: none;
-  padding: 10px 22px;
-  border-radius: 10px;
-  font-weight: 700;
-  margin-top: 16px;
+
+  border-radius: 11px;
+
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      135deg,
+      #7c3aed,
+      #d946ef
+    );
+
+  font-size: 12px;
+
+  font-weight: 800;
+
   cursor: pointer;
+
+  transition:
+    all 0.25s ease;
 }
 
-/* CARDS GRID */
+.bikelist-reset-btn:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 8px 20px
+    rgba(124, 58, 237, 0.25);
+}
+
+
+/* =========================================================
+   BIKE GRID
+========================================================= */
+
 .bikelist-cards-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
-  gap: 28px;
+
+  grid-template-columns:
+    repeat(
+      3,
+      minmax(0, 1fr)
+    );
+
+  gap: 22px;
 }
 
+
+/* =========================================================
+   BIKE CARD
+========================================================= */
+
 .bikelist-card {
-  background: #151c2c;
-  border-radius: 20px;
-  overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-  cursor: pointer;
   display: flex;
+
   flex-direction: column;
-  transition: transform 0.35s cubic-bezier(0.165, 0.84, 0.44, 1), box-shadow 0.35s cubic-bezier(0.165, 0.84, 0.44, 1), border-color 0.35s ease;
+
+  min-width: 0;
+
+  overflow: hidden;
+
+  background: #ffffff;
+
+  border:
+    1px solid #ebe7f5;
+
+  border-radius: 20px;
+
+  box-shadow:
+    0 10px 30px
+    rgba(30, 41, 59, 0.055);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
 }
 
 .bikelist-card:hover {
-  transform: translateY(-8px);
-  border-color: #ff6b00;
-  box-shadow: 0 16px 40px rgba(255, 107, 0, 0.2);
+  transform: translateY(-7px);
+
+  border-color: #d8c8ff;
+
+  box-shadow:
+    0 20px 45px
+    rgba(91, 58, 150, 0.13);
 }
+
+
+/* =========================================================
+   IMAGE
+========================================================= */
 
 .bikelist-image-box {
   position: relative;
+
   height: 220px;
+
   overflow: hidden;
-  background: #0b0f19;
+
+  background:
+    linear-gradient(
+      135deg,
+      #f5f2fb,
+      #f0f5ff
+    );
 }
 
 .bikelist-image-box img {
   width: 100%;
+
   height: 100%;
+
+  display: block;
+
   object-fit: cover;
-  transition: transform 0.4s ease;
+
+  transition:
+    transform 0.45s ease;
 }
 
-.bikelist-card:hover .bikelist-image-box img {
+.bikelist-card:hover
+.bikelist-image-box img {
   transform: scale(1.06);
 }
 
+
+/* =========================================================
+   PRICE
+========================================================= */
+
 .bikelist-price-tag {
   position: absolute;
-  top: 14px;
-  left: 14px;
-  background: #ff6b00;
+
+  top: 13px;
+  left: 13px;
+
+  padding: 6px 11px;
+
+  border-radius: 8px;
+
   color: #ffffff;
-  font-size: 13px;
-  font-weight: 800;
-  padding: 4px 12px;
-  border-radius: 6px;
-  box-shadow: 0 4px 10px rgba(255, 107, 0, 0.4);
+
+  background:
+    linear-gradient(
+      135deg,
+      #7c3aed,
+      #d946ef
+    );
+
+  font-size: 12px;
+
+  font-weight: 900;
+
+  box-shadow:
+    0 6px 15px
+    rgba(124, 58, 237, 0.25);
 }
+
+
+/* =========================================================
+   RATING
+========================================================= */
 
 .bikelist-rating-tag {
   position: absolute;
-  top: 14px;
-  right: 14px;
-  background: rgba(11, 15, 25, 0.85);
-  backdrop-filter: blur(8px);
-  color: #fcc419;
-  font-size: 12px;
-  font-weight: 700;
-  padding: 4px 10px;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+
+  top: 13px;
+  right: 13px;
+
   display: flex;
+
   align-items: center;
+
   gap: 4px;
+
+  padding: 6px 10px;
+
+  border-radius: 999px;
+
+  color: #a16207;
+
+  background:
+    rgba(255, 255, 255, 0.92);
+
+  border:
+    1px solid rgba(255, 255, 255, 0.8);
+
+  backdrop-filter: blur(10px);
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  box-shadow:
+    0 5px 15px
+    rgba(30, 41, 59, 0.08);
 }
+
+.bikelist-rating-tag svg {
+  color: #f59e0b;
+
+  fill: #f59e0b;
+}
+
+
+/* =========================================================
+   CARD BODY
+========================================================= */
 
 .bikelist-card-body {
-  padding: 22px;
   display: flex;
+
   flex-direction: column;
+
   flex: 1;
+
+  padding: 20px;
 }
+
+
+/* =========================================================
+   BRAND
+========================================================= */
 
 .bikelist-brand {
-  font-size: 11px;
-  font-weight: 800;
-  color: #ff6b00;
+  margin-bottom: 5px;
+
+  color: #8b5cf6;
+
+  font-size: 10px;
+
+  font-weight: 900;
+
   text-transform: uppercase;
-  letter-spacing: 0.5px;
-  margin-bottom: 4px;
+
+  letter-spacing: 0.8px;
 }
+
+
+/* =========================================================
+   TITLE
+========================================================= */
 
 .bikelist-title {
-  font-size: 20px;
-  font-weight: 800;
-  color: #ffffff;
-  margin-bottom: 6px;
+  margin: 0 0 7px;
+
+  color: #171c30;
+
+  font-size: 19px;
+
+  font-weight: 900;
+
+  line-height: 1.2;
 }
 
+
+/* =========================================================
+   DESCRIPTION
+========================================================= */
+
 .bikelist-desc {
-  font-size: 13px;
-  color: #94a3b8;
-  line-height: 1.5;
-  margin-bottom: 16px;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
+
   overflow: hidden;
+
+  margin: 0 0 17px;
+
+  color: #64748b;
+
+  font-size: 12px;
+
+  line-height: 1.6;
+
+  -webkit-line-clamp: 2;
+
+  -webkit-box-orient: vertical;
 }
+
+
+/* =========================================================
+   SPECS
+========================================================= */
 
 .bikelist-specs-container {
   display: flex;
+
   flex-wrap: wrap;
+
   gap: 6px;
-  margin-bottom: 20px;
+
   margin-top: auto;
+
+  margin-bottom: 19px;
 }
 
 .bikelist-spec-badge {
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #cbd5e1;
-  font-size: 11px;
-  font-weight: 600;
-  padding: 3px 8px;
-  border-radius: 4px;
+  padding: 5px 8px;
+
+  border-radius: 7px;
+
+  color: #64748b;
+
+  background: #f7f5fb;
+
+  border:
+    1px solid #ebe7f5;
+
+  font-size: 10px;
+
+  font-weight: 700;
 }
+
+
+/* =========================================================
+   ACTIONS
+========================================================= */
 
 .bikelist-card-actions {
-  display: flex;
-  gap: 8px;
+  display: grid;
+
+  grid-template-columns:
+    1fr auto auto;
+
+  gap: 7px;
 }
 
+
+/* =========================================================
+   DETAILS BUTTON
+========================================================= */
+
 .bikelist-btn-details {
-  flex: 1;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  color: #ffffff;
-  padding: 9px 12px;
-  border-radius: 10px;
-  font-weight: 700;
-  font-size: 13px;
+  min-width: 0;
+
+  padding: 9px 10px;
+
+  border-radius: 9px;
+
+  background: #f7f5fb;
+
+  border:
+    1px solid #e6e1f0;
+
+  color: #475569;
+
+  font-size: 11px;
+
+  font-weight: 800;
+
   cursor: pointer;
-  transition: all 0.2s ease;
+
+  transition:
+    all 0.2s ease;
 }
 
 .bikelist-btn-details:hover {
-  background: rgba(255, 255, 255, 0.16);
+  color: #7c3aed;
+
+  background: #f1eaff;
+
+  border-color: #d8c8ff;
 }
 
+
+/* =========================================================
+   CART BUTTON
+========================================================= */
+
 .bikelist-btn-cart {
-  background: rgba(255, 107, 0, 0.15);
-  border: 1px solid rgba(255, 107, 0, 0.4);
-  color: #ff6b00;
-  padding: 9px 14px;
-  border-radius: 10px;
-  font-weight: 700;
-  font-size: 13px;
   display: flex;
+
   align-items: center;
-  gap: 6px;
+
+  justify-content: center;
+
+  gap: 5px;
+
+  padding: 9px 11px;
+
+  border-radius: 9px;
+
+  color: #7c3aed;
+
+  background: #f4efff;
+
+  border:
+    1px solid #ded2ff;
+
+  font-size: 11px;
+
+  font-weight: 800;
+
   cursor: pointer;
-  transition: all 0.2s ease;
+
+  transition:
+    all 0.2s ease;
 }
 
 .bikelist-btn-cart:hover {
-  background: #ff6b00;
   color: #ffffff;
-  box-shadow: 0 4px 12px rgba(255, 107, 0, 0.3);
+
+  background:
+    linear-gradient(
+      135deg,
+      #7c3aed,
+      #d946ef
+    );
+
+  border-color: transparent;
 }
 
+
+/* =========================================================
+   BUY BUTTON
+========================================================= */
+
 .bikelist-btn-buy {
-  background: #ff6b00;
-  color: #ffffff;
-  border: none;
-  padding: 9px 14px;
-  border-radius: 10px;
-  font-weight: 700;
-  font-size: 13px;
   display: flex;
+
   align-items: center;
+
+  justify-content: center;
+
   gap: 4px;
+
+  padding: 9px 12px;
+
+  border: none;
+
+  border-radius: 9px;
+
+  color: #ffffff;
+
+  background:
+    linear-gradient(
+      135deg,
+      #7c3aed,
+      #d946ef
+    );
+
+  font-size: 11px;
+
+  font-weight: 800;
+
   cursor: pointer;
-  transition: all 0.2s ease;
+
+  transition:
+    all 0.2s ease;
 }
 
 .bikelist-btn-buy:hover {
-  background: #e05e00;
-  box-shadow: 0 4px 12px rgba(255, 107, 0, 0.35);
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 7px 16px
+    rgba(124, 58, 237, 0.25);
 }
+
+
+/* =========================================================
+   ADMIN CONTROLS
+========================================================= */
 
 .bikelist-admin-controls {
   display: flex;
+
   gap: 8px;
+
   margin-top: 12px;
+
   padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+  border-top:
+    1px solid #eeeaf5;
 }
 
 .admin-edit-btn,
 .admin-delete-btn {
   flex: 1;
-  padding: 8px;
-  border-radius: 8px;
-  font-weight: 700;
-  font-size: 12px;
+
   display: flex;
+
   align-items: center;
+
   justify-content: center;
+
   gap: 5px;
-  cursor: pointer;
+
+  padding: 8px;
+
   border: none;
+
+  border-radius: 8px;
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  cursor: pointer;
 }
 
 .admin-edit-btn {
-  background: #3b82f6;
   color: #ffffff;
+
+  background: #3b82f6;
 }
 
 .admin-delete-btn {
-  background: #ef4444;
   color: #ffffff;
+
+  background: #ef4444;
 }
 
-@media (max-width: 768px) {
+.admin-edit-btn:hover,
+.admin-delete-btn:hover {
+  opacity: 0.88;
+
+  transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   TABLET
+========================================================= */
+
+@media (max-width: 1000px) {
+
   .bikelist-cards-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns:
+      repeat(2, minmax(0, 1fr));
   }
 }
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media (max-width: 700px) {
+
+  .bikelist-hero {
+    padding:
+      30px
+      16px
+      35px;
+  }
+
+  .bikelist-hero h1 {
+    font-size: 2rem;
+  }
+
+  .bikelist-main-container {
+    margin-top: 28px;
+
+    padding:
+      0
+      15px;
+  }
+
+  .bikelist-status-bar {
+    align-items: flex-start;
+
+    flex-direction: column;
+  }
+
+  .bikelist-cards-grid {
+    grid-template-columns: 1fr;
+
+    gap: 18px;
+  }
+
+  .bikelist-image-box {
+    height: 230px;
+  }
+}
+
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 450px) {
+
+  .bikelist-hero h1 {
+    font-size: 1.7rem;
+  }
+
+  .bikelist-hero p {
+    font-size: 12px;
+  }
+
+  .category-chips-nav {
+    padding:
+      11px
+      12px;
+  }
+
+  .filter-chip-btn {
+    padding:
+      7px
+      14px;
+
+    font-size: 11px;
+  }
+
+  .bikelist-card-actions {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .bikelist-btn-details {
+    grid-column: span 2;
+  }
+
+  .bikelist-btn-cart,
+  .bikelist-btn-buy {
+    width: 100%;
+  }
+}                     

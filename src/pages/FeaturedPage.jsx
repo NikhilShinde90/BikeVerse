@@ -1,20 +1,27 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { toast } from "react-toastify";
+
 import api from "../services/api";
 import { getImageUrl } from "../utils/urlHelpers";
+
 import {
   FiStar,
   FiZap,
   FiShoppingCart,
   FiArrowRight,
   FiFilter,
-  FiInfo,
   FiShield,
   FiTruck,
   FiCheckCircle,
+  FiGrid,
 } from "react-icons/fi";
+
 import "../styles/FeaturedPage.css";
+
+/* =========================================================
+   DEFAULT FEATURED BIKES
+========================================================= */
 
 const DEFAULT_FEATURED = [
   {
@@ -79,22 +86,78 @@ const DEFAULT_FEATURED = [
   },
 ];
 
+/* =========================================================
+   BIKE-SPECIFIC FALLBACK IMAGES
+========================================================= */
+
+const FEATURED_FALLBACK_IMAGES = {
+  "Meteor 350": "/Images/meteor350.jpg",
+  "Kawasaki Ninja H2": "/Images/Ninja H2.png",
+  "BMW S1000RR": "/Images/bmw.jpg",
+  "KTM Duke 200": "/Images/ktm.jpg",
+  "Tork Kratos R": "/Images/EE.jpg",
+  "Yamaha R15 V4": "/Images/rs.jpg",
+};
+
+/* =========================================================
+   COMPONENT
+========================================================= */
+
 const FeaturedPage = () => {
-  const [bikes, setBikes] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [selectedBrand, setSelectedBrand] = useState("All");
-  const [sortBy, setSortBy] = useState("default");
   const navigate = useNavigate();
 
+  const [bikes, setBikes] = useState([]);
+  const [loading, setLoading] = useState(true);
+
+  const [selectedBrand, setSelectedBrand] = useState("All");
+  const [sortBy, setSortBy] = useState("default");
+
+  /* =======================================================
+     GET FALLBACK IMAGE
+  ======================================================= */
+
+  const getFallbackImage = (bike) => {
+    if (!bike) {
+      return "/Images/meteor350.jpg";
+    }
+
+    const bikeName = (bike.name || "").trim();
+
+    return (
+      FEATURED_FALLBACK_IMAGES[bikeName] ||
+      "/Images/meteor350.jpg"
+    );
+  };
+
+  /* =======================================================
+     IMAGE ERROR HANDLER
+  ======================================================= */
+
+  const handleImageError = (event, bike) => {
+    event.currentTarget.onerror = null;
+
+    event.currentTarget.src = getFallbackImage(bike);
+  };
+
+  /* =======================================================
+     FETCH BIKES
+  ======================================================= */
+
   useEffect(() => {
-    api
-      .get("/bikes")
-      .then((res) => {
+    const fetchBikes = async () => {
+      try {
+        const res = await api.get("/bikes");
+
         const data = res.data;
+
         let fetchedList = [];
-        if (Array.isArray(data) && data.length > 0) {
+
+        if (Array.isArray(data)) {
           fetchedList = data;
-        } else if (data && data.content && data.content.length > 0) {
+        } else if (
+          data &&
+          Array.isArray(data.content)
+        ) {
           fetchedList = data.content;
         }
 
@@ -103,224 +166,782 @@ const FeaturedPage = () => {
         } else {
           setBikes(DEFAULT_FEATURED);
         }
-      })
-      .catch((err) => {
-        console.warn("API notice (using default featured bikes):", err);
+      } catch (error) {
+        console.warn(
+          "API notice - using default featured bikes:",
+          error
+        );
+
         setBikes(DEFAULT_FEATURED);
-      })
-      .finally(() => setLoading(false));
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchBikes();
   }, []);
 
-  const handleAddToCart = async (e, bike) => {
-    e.stopPropagation();
+  /* =======================================================
+     HERO BIKE
+  ======================================================= */
+
+  const heroBike = useMemo(() => {
+    return (
+      bikes.find(
+        (bike) =>
+          (bike.brand || "").toLowerCase() === "bmw"
+      ) ||
+      bikes[0] ||
+      DEFAULT_FEATURED[2]
+    );
+  }, [bikes]);
+
+  /* =======================================================
+     ADD TO CART
+  ======================================================= */
+
+  const handleAddToCart = async (event, bike) => {
+    event.stopPropagation();
+
     if (!bike) return;
 
-    // 1. Update localStorage
-    let cart = JSON.parse(localStorage.getItem("cart")) || [];
-    const index = cart.findIndex(
-      (item) => String(item.id || item.bikeId) === String(bike.id)
-    );
+    try {
+      let cart =
+        JSON.parse(
+          localStorage.getItem("cart")
+        ) || [];
 
-    if (index !== -1) {
-      cart[index].quantity = (Number(cart[index].quantity) || 1) + 1;
-    } else {
-      cart.push({
-        id: bike.id,
-        bikeId: bike.id,
-        name: bike.name,
-        price: bike.price,
-        imageUrl: bike.imageUrl,
-        quantity: 1,
-      });
-    }
-    localStorage.setItem("cart", JSON.stringify(cart));
+      const existingIndex = cart.findIndex(
+        (item) =>
+          String(
+            item.id || item.bikeId
+          ) === String(bike.id)
+      );
 
-    // 2. Sync backend if logged in
-    const user = JSON.parse(localStorage.getItem("user"));
-    if (user && user.id) {
-      try {
-        await api.post("/cart", {
-          userId: user.id,
+      if (existingIndex !== -1) {
+        cart[existingIndex].quantity =
+          (Number(
+            cart[existingIndex].quantity
+          ) || 1) + 1;
+      } else {
+        cart.push({
+          id: bike.id,
           bikeId: bike.id,
+          name: bike.name,
+          price: bike.price,
+          imageUrl: bike.imageUrl,
           quantity: 1,
         });
-      } catch (err) {
-        console.warn("Backend cart sync notice:", err);
       }
-    }
 
-    // 3. Dispatch Navbar badge event
-    window.dispatchEvent(new Event("cartUpdated"));
-    toast.success(`${bike.name} added to cart 🛒`);
+      localStorage.setItem(
+        "cart",
+        JSON.stringify(cart)
+      );
+
+      /* Backend sync */
+
+      const user = JSON.parse(
+        localStorage.getItem("user")
+      );
+
+      if (user?.id) {
+        try {
+          await api.post("/cart", {
+            userId: user.id,
+            bikeId: bike.id,
+            quantity: 1,
+          });
+        } catch (error) {
+          console.warn(
+            "Backend cart sync failed:",
+            error
+          );
+        }
+      }
+
+      window.dispatchEvent(
+        new Event("cartUpdated")
+      );
+
+      toast.success(
+        `${bike.name} added to cart 🛒`
+      );
+    } catch (error) {
+      console.error(error);
+
+      toast.error(
+        "Unable to add bike to cart"
+      );
+    }
   };
 
-  // Filter bikes by brand
-  const brands = [
-    "All",
-    ...new Set(bikes.map((b) => b.brand).filter(Boolean)),
-  ];
+  /* =======================================================
+     BRANDS
+  ======================================================= */
 
-  let displayBikes = bikes.filter((bike) => {
-    if (selectedBrand === "All") return true;
-    return (bike.brand || "").toLowerCase() === selectedBrand.toLowerCase();
-  });
+  const brands = useMemo(() => {
+    const uniqueBrands = [
+      ...new Set(
+        bikes
+          .map((bike) => bike.brand)
+          .filter(Boolean)
+      ),
+    ];
 
-  if (sortBy === "lowToHigh") {
-    displayBikes.sort((a, b) => Number(a.price) - Number(b.price));
-  } else if (sortBy === "highToLow") {
-    displayBikes.sort((a, b) => Number(b.price) - Number(a.price));
-  }
+    return ["All", ...uniqueBrands];
+  }, [bikes]);
+
+  /* =======================================================
+     FILTER + SORT
+  ======================================================= */
+
+  const displayBikes = useMemo(() => {
+    let result = [...bikes];
+
+    if (selectedBrand !== "All") {
+      result = result.filter(
+        (bike) =>
+          (bike.brand || "").toLowerCase() ===
+          selectedBrand.toLowerCase()
+      );
+    }
+
+    if (sortBy === "lowToHigh") {
+      result.sort(
+        (a, b) =>
+          Number(a.price || 0) -
+          Number(b.price || 0)
+      );
+    }
+
+    if (sortBy === "highToLow") {
+      result.sort(
+        (a, b) =>
+          Number(b.price || 0) -
+          Number(a.price || 0)
+      );
+    }
+
+    if (sortBy === "rating") {
+      result.sort(
+        (a, b) =>
+          Number(b.rating || 0) -
+          Number(a.rating || 0)
+      );
+    }
+
+    return result;
+  }, [
+    bikes,
+    selectedBrand,
+    sortBy,
+  ]);
+
+  /* =======================================================
+     RENDER
+  ======================================================= */
 
   return (
     <div className="featured-page-wrapper">
-      {/* HERO BANNER */}
-      <section className="featured-hero">
-        <div className="featured-hero-badge">
-          <FiStar className="star-icon" /> FEATURED SUPERBIKES 2026
-        </div>
-        <h1>Flagship Performance Machines</h1>
-        <p>
-          Handpicked high-performance bikes engineered for explosive acceleration, high-speed stability, and premium highway cruising.
-        </p>
 
-        {/* STATS BAR */}
-        <div className="featured-stats-bar">
-          <div className="stat-item">
-            <FiShield /> <span>Cashfree Verified Orders</span>
+      {/* ===================================================
+          HERO
+      =================================================== */}
+
+      <section className="featured-hero">
+
+        {/* GLOWS */}
+
+        <div
+          className="
+            featured-glow
+            featured-glow-purple
+          "
+        />
+
+        <div
+          className="
+            featured-glow
+            featured-glow-pink
+          "
+        />
+
+        <div
+          className="
+            featured-glow
+            featured-glow-blue
+          "
+        />
+
+        {/* GRID BACKGROUND */}
+
+        <div className="featured-grid-bg" />
+
+        {/* =================================================
+            HERO CONTENT
+        ================================================= */}
+
+        <div className="featured-hero-content">
+
+          <span className="featured-hero-badge">
+            <FiStar />
+            FEATURED COLLECTION 2026
+          </span>
+
+          <h1>
+            Flagship
+            <br />
+            <span>
+              Performance Machines
+            </span>
+          </h1>
+
+          <p>
+            Handpicked motorcycles for riders
+            who expect more. Discover premium
+            machines engineered for explosive
+            performance, refined comfort and
+            unforgettable rides.
+          </p>
+
+          {/* BUTTONS */}
+
+          <div className="featured-hero-actions">
+
+            <button
+              className="featured-primary-btn"
+              onClick={() =>
+                navigate("/bikes")
+              }
+            >
+              Explore All Bikes
+              <FiArrowRight />
+            </button>
+
+            <button
+              className="featured-secondary-btn"
+              onClick={() =>
+                navigate("/categories")
+              }
+            >
+              Browse Categories
+            </button>
+
           </div>
-          <div className="stat-item">
-            <FiTruck /> <span>Doorstep Delivery</span>
+
+          {/* STATS */}
+
+          <div className="featured-stats-bar">
+
+            <div className="stat-item">
+
+              <FiShield />
+
+              <div>
+                <strong>
+                  Verified
+                </strong>
+
+                <span>
+                  Dealer Partners
+                </span>
+              </div>
+
+            </div>
+
+            <div className="stat-item">
+
+              <FiTruck />
+
+              <div>
+                <strong>
+                  Doorstep
+                </strong>
+
+                <span>
+                  Delivery
+                </span>
+              </div>
+
+            </div>
+
+            <div className="stat-item">
+
+              <FiCheckCircle />
+
+              <div>
+                <strong>
+                  Official
+                </strong>
+
+                <span>
+                  Warranty
+                </span>
+              </div>
+
+            </div>
+
           </div>
-          <div className="stat-item">
-            <FiCheckCircle /> <span>Official Dealer Warranty</span>
-          </div>
+
         </div>
+
+        {/* =================================================
+            HERO BIKE VISUAL
+        ================================================= */}
+
+        <div className="featured-hero-visual">
+
+          <div
+            className="
+              featured-orbit
+              orbit-large
+            "
+          />
+
+          <div
+            className="
+              featured-orbit
+              orbit-small
+            "
+          />
+
+          <div className="featured-bike-glass">
+
+            <div className="featured-bike-glow" />
+
+            <img
+              src={
+                heroBike?.imageUrl
+                  ? getImageUrl(
+                      heroBike.imageUrl
+                    )
+                  : getFallbackImage(
+                      heroBike
+                    )
+              }
+              alt={
+                heroBike?.name ||
+                "Featured motorcycle"
+              }
+              onError={(event) =>
+                handleImageError(
+                  event,
+                  heroBike
+                )
+              }
+            />
+
+          </div>
+
+          {/* RATING */}
+
+          <div className="featured-floating-rating">
+
+            <div className="floating-star">
+              <FiStar />
+            </div>
+
+            <div>
+
+              <strong>
+                {heroBike?.rating || 4.9}
+              </strong>
+
+              <span>
+                Rider Rating
+              </span>
+
+            </div>
+
+          </div>
+
+          {/* PERFORMANCE */}
+
+          <div className="featured-floating-performance">
+
+            <FiZap />
+
+            <div>
+
+              <span>
+                PERFORMANCE
+              </span>
+
+              <strong>
+                {heroBike?.specs
+                  ? heroBike.specs.split("•")[0]
+                  : "999 CC"}
+              </strong>
+
+            </div>
+
+          </div>
+
+        </div>
+
       </section>
 
-      {/* FILTER & SORT CONTROLS */}
-      <div className="featured-controls-bar">
-        <div className="brand-filters">
-          <span className="filter-label">
-            <FiFilter /> Brand:
-          </span>
-          {brands.map((brand) => (
-            <button
-              key={brand}
-              className={`brand-chip ${selectedBrand === brand ? "active" : ""}`}
-              onClick={() => setSelectedBrand(brand)}
-            >
-              {brand}
-            </button>
-          ))}
-        </div>
+      {/* ===================================================
+          FILTER SECTION
+      =================================================== */}
 
-        <div className="sort-box">
-          <label>Sort By:</label>
-          <select
-            value={sortBy}
-            onChange={(e) => setSortBy(e.target.value)}
-            className="sort-select"
-          >
-            <option value="default">Featured Rating</option>
-            <option value="lowToHigh">Price: Low to High</option>
-            <option value="highToLow">Price: High to Low</option>
-          </select>
-        </div>
-      </div>
+      <section className="featured-filter-section">
 
-      {/* MAIN CONTAINER */}
-      <main className="featured-container">
-        {loading ? (
-          <div className="featured-loading">
-            <div className="spinner"></div>
-            <p>Loading featured motorcycles...</p>
+        <div className="featured-filter-container">
+
+          {/* BRAND FILTER */}
+
+          <div className="brand-filters">
+
+            <span className="filter-label">
+
+              <FiFilter />
+
+              Brand
+
+            </span>
+
+            {brands.map((brand) => (
+
+              <button
+                key={brand}
+                type="button"
+                className={`
+                  brand-chip
+                  ${
+                    selectedBrand === brand
+                      ? "active"
+                      : ""
+                  }
+                `}
+                onClick={() =>
+                  setSelectedBrand(brand)
+                }
+              >
+                {brand}
+              </button>
+
+            ))}
+
           </div>
+
+          {/* SORT */}
+
+          <div className="sort-box">
+
+            <label htmlFor="featured-sort">
+              Sort By:
+            </label>
+
+            <select
+              id="featured-sort"
+              value={sortBy}
+              onChange={(event) =>
+                setSortBy(
+                  event.target.value
+                )
+              }
+              className="sort-select"
+            >
+
+              <option value="default">
+                Featured
+              </option>
+
+              <option value="rating">
+                Rating
+              </option>
+
+              <option value="lowToHigh">
+                Price: Low to High
+              </option>
+
+              <option value="highToLow">
+                Price: High to Low
+              </option>
+
+            </select>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* ===================================================
+          MAIN FEATURED BIKES
+      =================================================== */}
+
+      <main className="featured-container">
+
+        {/* SECTION HEADING */}
+
+        <div className="featured-section-heading">
+
+          <div>
+
+            <span>
+              CURATED FOR YOU
+            </span>
+
+            <h2>
+              Featured Bikes
+            </h2>
+
+            <p>
+              Premium motorcycles selected
+              for performance and style.
+            </p>
+
+          </div>
+
+          <div className="bike-count">
+
+            {displayBikes.length} Bikes
+
+          </div>
+
+        </div>
+
+        {/* =================================================
+            LOADING
+        ================================================= */}
+
+        {loading ? (
+
+          <div className="featured-loading">
+
+            <div className="spinner" />
+
+            <h3>
+              Loading Featured Bikes
+            </h3>
+
+            <p>
+              Finding the best motorcycles
+              for you...
+            </p>
+
+          </div>
+
         ) : displayBikes.length === 0 ? (
+
+          /* =================================================
+              EMPTY
+          ================================================= */
+
           <div className="featured-empty">
-            <FiInfo className="empty-icon" />
-            <h3>No bikes match the selected brand filter</h3>
+
+            <FiGrid className="empty-icon" />
+
+            <h3>
+              No bikes found
+            </h3>
+
+            <p>
+              No bikes are available for
+              the selected brand.
+            </p>
+
             <button
               className="reset-btn"
-              onClick={() => setSelectedBrand("All")}
+              onClick={() =>
+                setSelectedBrand("All")
+              }
             >
-              Show All Featured Bikes
+              Show All Bikes
             </button>
+
           </div>
+
         ) : (
+
+          /* =================================================
+              BIKE GRID
+          ================================================= */
+
           <div className="featured-grid">
+
             {displayBikes.map((bike) => (
-              <div
+
+              <article
                 key={bike.id}
                 className="featured-card"
-                onClick={() => navigate(`/bike/${bike.id}`)}
+                onClick={() =>
+                  navigate(
+                    `/bike/${bike.id}`
+                  )
+                }
               >
+
+                {/* IMAGE */}
+
                 <div className="card-image-box">
+
                   <img
-                    src={getImageUrl(bike.imageUrl)}
-                    alt={bike.name}
-                    onError={(e) => {
-                      e.target.onerror = null;
-                      e.target.src =
-                        "https://images.pexels.com/photos/6332594/pexels-photo-6332594.jpeg";
-                    }}
+                    src={
+                      bike?.imageUrl
+                        ? getImageUrl(
+                            bike.imageUrl
+                          )
+                        : getFallbackImage(
+                            bike
+                          )
+                    }
+                    alt={
+                      bike.name ||
+                      "Featured bike"
+                    }
+                    onError={(event) =>
+                      handleImageError(
+                        event,
+                        bike
+                      )
+                    }
                   />
-                  <span className="badge-featured">FEATURED</span>
-                  <span className="rating-badge">
-                    <FiStar /> {bike.rating || 4.8}
+
+                  <div className="image-gradient" />
+
+                  {/* FEATURED */}
+
+                  <span className="badge-featured">
+                    FEATURED
                   </span>
+
+                  {/* RATING */}
+
+                  <span className="rating-badge">
+
+                    <FiStar />
+
+                    {bike.rating || 4.8}
+
+                  </span>
+
+                  {/* CART */}
+
+                  <button
+                    type="button"
+                    className="image-cart-btn"
+                    title="Add to Cart"
+                    aria-label={`Add ${bike.name} to cart`}
+                    onClick={(event) =>
+                      handleAddToCart(
+                        event,
+                        bike
+                      )
+                    }
+                  >
+
+                    <FiShoppingCart />
+
+                  </button>
+
                 </div>
 
+                {/* =================================================
+                    CARD BODY
+                ================================================= */}
+
                 <div className="card-body">
-                  <span className="card-brand">{bike.brand}</span>
-                  <h3 className="card-title">{bike.name}</h3>
+
+                  <span className="card-brand">
+                    {bike.brand ||
+                      "BikeVerse"}
+                  </span>
+
+                  <h3 className="card-title">
+                    {bike.name}
+                  </h3>
 
                   <p className="card-specs">
-                    {bike.specs || `${bike.engine || "350cc"} • ${bike.category || "Sports"}`}
+
+                    {bike.specs ||
+                      `${bike.engine || "350cc"} • ${
+                        bike.category ||
+                        "Sports"
+                      }`}
+
                   </p>
 
+                  {/* PRICE */}
+
                   <div className="card-price-row">
+
                     <div>
-                      <span className="price-label">Starting at</span>
+
+                      <span className="price-label">
+                        Starting From
+                      </span>
+
                       <h4 className="card-price">
-                        ₹ {Number(bike.price).toLocaleString("en-IN")}
+
+                        ₹{" "}
+                        {Number(
+                          bike.price || 0
+                        ).toLocaleString(
+                          "en-IN"
+                        )}
+
                       </h4>
+
                     </div>
 
-                    <button
-                      className="add-cart-icon-btn"
-                      title="Add to Cart"
-                      onClick={(e) => handleAddToCart(e, bike)}
-                    >
-                      <FiShoppingCart />
-                    </button>
                   </div>
 
+                  {/* ACTIONS */}
+
                   <div className="card-actions">
+
                     <button
+                      type="button"
                       className="btn-details"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        navigate(`/bike/${bike.id}`);
+                      onClick={(event) => {
+
+                        event.stopPropagation();
+
+                        navigate(
+                          `/bike/${bike.id}`
+                        );
+
                       }}
                     >
                       View Details
                     </button>
+
                     <button
+                      type="button"
                       className="btn-buy"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        navigate(`/bike/${bike.id}`);
+                      onClick={(event) => {
+
+                        event.stopPropagation();
+
+                        navigate(
+                          `/bike/${bike.id}`
+                        );
+
                       }}
                     >
-                      Buy Now <FiZap />
+                      Buy Now
+                      <FiZap />
+
                     </button>
+
                   </div>
+
                 </div>
-              </div>
+
+              </article>
+
             ))}
+
           </div>
+
         )}
+
       </main>
+
     </div>
   );
 };

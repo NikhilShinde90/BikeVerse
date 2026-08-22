@@ -1,127 +1,186 @@
-:root{
-  --primary:#081225;
-  --secondary:#0b0f19;
+/* =========================================================
+   BIKEVERSE GLOBAL THEME
+   PREMIUM LIGHT / GLASSMORPHISM
+========================================================= */
 
-  --card:#14213d;
-  --card-hover:#1a2b4d;
+:root {
 
-  --orange:#ff6a00;
-  --orange-hover:#ff8124;
+  /* PRIMARY */
+  --primary: #7c3aed;
+  --primary-hover: #6d28d9;
+  --primary-light: #ede9fe;
 
-  --green:#32d74b;
+  /* SECONDARY */
+  --secondary: #ec4899;
+  --secondary-light: #fce7f3;
 
-  --white:#ffffff;
-  --gray:#cbd5e1;
+  /* ACCENT */
+  --accent: #3b82f6;
+  --accent-light: #dbeafe;
 
-  --border:#223557;
-}
+  /* BACKGROUNDS */
+  --bg: #f8f7fc;
+  --surface: #ffffff;
+  --surface-soft: #f5f3ff;
 
-/* Premium design tokens */
-:root{
-  --bg-grad: linear-gradient(180deg, #0b1020 0%, #081225 100%);
-  --surface: rgba(255,255,255,0.03);
-  --glass: rgba(255,255,255,0.04);
+  /* TEXT */
+  --text: #172033;
+  --text-dark: #111827;
+  --muted: #64748b;
+  --muted-light: #94a3b8;
+
+  /* BORDER */
+  --border: #e5e7eb;
+  --border-light: #eef0f4;
+
+  /* STATUS */
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+
+  /* GRADIENTS */
+  --gradient-primary:
+    linear-gradient(
+      135deg,
+      #7c3aed,
+      #ec4899
+    );
+
+  --gradient-blue:
+    linear-gradient(
+      135deg,
+      #7c3aed,
+      #3b82f6
+    );
+
+  /* SHADOWS */
+  --shadow:
+    0 10px 30px rgba(76, 29, 149, 0.07);
+
+  --shadow-hover:
+    0 20px 45px rgba(76, 29, 149, 0.13);
+
+  /* GLASS */
+  --glass:
+    rgba(255, 255, 255, 0.72);
+
+  --glass-border:
+    rgba(255, 255, 255, 0.65);
+
+  --glass-blur:
+    blur(18px);
+
+  /* RADIUS */
   --radius-sm: 8px;
   --radius-md: 12px;
-  --radius-lg: 16px;
-  --shadow-soft: 0 6px 18px rgba(2,6,23,0.45);
-  --shadow-subtle: 0 4px 10px rgba(2,6,23,0.25);
-  --transition-fast: 180ms cubic-bezier(.2,.9,.2,1);
-  --transition-mid: 280ms cubic-bezier(.2,.9,.2,1);
-  --max-width: 1200px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+
+  /* TRANSITION */
+  --transition:
+    0.25s ease;
 }
 
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Poppins:wght@600;700&display=swap');
 
-/* Global base */
-html,body,#root{
-  height:100%;
-}
-body{
-  margin:0;
-  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
-  background: var(--bg-grad);
-  color: var(--white);
-  -webkit-font-smoothing:antialiased;
-  -moz-osx-font-smoothing:grayscale;
-  line-height:1.45;
-  transition: background var(--transition-mid), color var(--transition-mid);
+/* =========================================================
+   GLOBAL RESET
+========================================================= */
+
+* {
+  box-sizing: border-box;
 }
 
-/* Container */
-.container{
-  width:100%;
-  max-width:var(--max-width);
-  margin:0 auto;
-  padding:0 20px;
+html {
+  scroll-behavior: smooth;
 }
 
-/* Buttons */
-.btn{
-  display:inline-flex;
-  align-items:center;
-  gap:8px;
-  padding:10px 16px;
-  border-radius:var(--radius-sm);
-  border:1px solid transparent;
-  cursor:pointer;
-  transition: transform var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
-  font-weight:600;
+body {
+  margin: 0;
+  padding: 0;
+
+  background: var(--bg);
+
+  color: var(--text);
+
+  font-family:
+    "Poppins",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
 }
 
-.btn-primary{
-  background: linear-gradient(90deg,var(--orange),var(--orange-hover));
-  color:var(--white);
-  box-shadow: var(--shadow-soft);
-}
-.btn-primary:hover{ transform: translateY(-2px); }
 
-.btn-ghost{
-  background: transparent;
-  color:var(--gray);
-  border-color: rgba(255,255,255,0.06);
-}
+/* =========================================================
+   BUTTON SYSTEM
+========================================================= */
 
-/* Cards / panels */
-.card{
-  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+.btn-primary {
+  border: none;
+
+  background: var(--gradient-primary);
+
+  color: #ffffff;
+
+  padding: 12px 22px;
+
   border-radius: var(--radius-md);
-  padding:16px;
-  box-shadow: var(--shadow-subtle);
-  border: 1px solid rgba(255,255,255,0.04);
-  transition: transform var(--transition-mid), box-shadow var(--transition-mid), background var(--transition-mid);
-}
-.card:hover{ transform: translateY(-6px); box-shadow: var(--shadow-soft); }
 
-.glass{
-  background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.02));
-  backdrop-filter: blur(6px) saturate(110%);
-  border: 1px solid rgba(255,255,255,0.06);
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: var(--transition);
 }
 
-/* Images */
-.image-wrapper img{
-  width:100%;
-  height:auto;
-  border-radius: var(--radius-sm);
-  object-fit:cover;
+.btn-primary:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 10px 25px rgba(124, 58, 237, 0.25);
 }
 
-/* Typography helpers */
-h1,h2,h3{ font-family: Poppins, Inter, sans-serif; margin:0 0 8px 0; }
-p{ margin:0 0 12px 0; color:var(--gray); }
 
-/* Utilities */
-.muted{ color:var(--gray); }
-.price-badge{ background: rgba(0,0,0,0.35); padding:6px 10px; border-radius:999px; font-weight:700; }
+.btn-outline {
+  background: #ffffff;
 
-/* Motion / accessibility */
-@media (prefers-reduced-motion: reduce){
-  *{ transition:none !important; animation:none !important; }
+  color: var(--primary);
+
+  border: 1px solid var(--border);
+
+  padding: 12px 22px;
+
+  border-radius: var(--radius-md);
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition: var(--transition);
 }
 
-/* Small responsive tweaks */
-@media (max-width: 768px){
-  .container{ padding:0 12px; }
-  .bike-grid{ grid-template-columns: repeat(1,1fr); }
+.btn-outline:hover {
+  border-color: var(--primary);
+
+  background: var(--primary-light);
+
+  transform: translateY(-2px);
+}
+
+
+/* =========================================================
+   GLASS CARD
+========================================================= */
+
+.glass-card {
+  background: var(--glass);
+
+  border: 1px solid var(--glass-border);
+
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+
+  box-shadow: var(--shadow);
+
+  border-radius: var(--radius-lg);
 }
