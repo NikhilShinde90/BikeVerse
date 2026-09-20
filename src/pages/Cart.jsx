@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+/* eslint-disable react-hooks/set-state-in-effect */
+import { useEffect, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../services/api";
 import { toast } from "react-toastify";
@@ -19,13 +20,14 @@ const Cart = () => {
   const [cart, setCart] = useState([]);
   const [loading, setLoading] = useState(true);
 
-  const user = JSON.parse(localStorage.getItem("user"));
+  const storedUserStr = localStorage.getItem("user");
+  const user = storedUserStr ? JSON.parse(storedUserStr) : null;
 
   // ===========================
   // LOAD CART FROM DATABASE
   // ===========================
 
-  const loadCart = async () => {
+  const loadCart = useCallback(async () => {
     let items = [];
 
     if (user && user.id) {
@@ -56,11 +58,11 @@ const Cart = () => {
 
     setCart(items);
     setLoading(false);
-  };
+  }, [user]);
 
   useEffect(() => {
     loadCart();
-  }, []);
+  }, [loadCart]);
 
   // ===========================
   // UPDATE QUANTITY

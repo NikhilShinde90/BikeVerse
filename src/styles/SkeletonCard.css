@@ -1,0 +1,192 @@
+/* =========================================================
+   LIGHT THEME SKELETON SHIMMER LOADING ANIMATION
+========================================================= */
+
+@keyframes skeletonShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.skeleton-pulse {
+  background: linear-gradient(
+    90deg,
+    #f1f5f9 20%,
+    #cbd5e1 50%,
+    #f1f5f9 80%
+  );
+  background-size: 300% 100%;
+  animation: skeletonShimmer 0.75s linear infinite;
+  border-radius: 8px;
+}
+
+/* Light Theme Card matching BikeVerse design system */
+.skeleton-card {
+  background: #ffffff;
+  border: 1px solid rgba(147, 51, 234, 0.12);
+  border-radius: 24px;
+  overflow: hidden;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: 0 12px 30px rgba(147, 51, 234, 0.06);
+}
+
+.skeleton-image {
+  width: 100%;
+  height: 220px;
+  border-radius: 16px;
+}
+
+.skeleton-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.skeleton-title {
+  width: 70%;
+  height: 26px;
+  border-radius: 6px;
+}
+
+.skeleton-badge {
+  width: 60px;
+  height: 24px;
+  border-radius: 12px;
+}
+
+.skeleton-subtitle {
+  width: 45%;
+  height: 16px;
+  border-radius: 4px;
+}
+
+.skeleton-price {
+  width: 40%;
+  height: 28px;
+  border-radius: 8px;
+}
+
+.skeleton-text {
+  width: 90%;
+  height: 14px;
+  border-radius: 4px;
+}
+
+.skeleton-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 12px;
+  gap: 12px;
+}
+
+.skeleton-btn-full {
+  flex: 1;
+  height: 44px;
+  border-radius: 22px;
+}
+
+/* Grid layout matching BikeList & FeaturedPage */
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 28px;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 0;
+}
+
+/* =========================================================
+   BIKE DETAILS PAGE SKELETON
+========================================================= */
+
+.bike-details-skeleton-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 32px;
+  background: #ffffff;
+  border-radius: 28px;
+  border: 1px solid rgba(147, 51, 234, 0.12);
+  box-shadow: 0 16px 40px rgba(147, 51, 234, 0.08);
+}
+
+.bike-details-skeleton-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+@media (max-width: 868px) {
+  .bike-details-skeleton-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.skeleton-details-image {
+  width: 100%;
+  height: 380px;
+  border-radius: 20px;
+}
+
+.skeleton-details-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.skeleton-details-title {
+  width: 80%;
+  height: 36px;
+  border-radius: 8px;
+}
+
+.skeleton-details-price {
+  width: 35%;
+  height: 38px;
+  border-radius: 12px;
+}
+
+.skeleton-details-section {
+  width: 40%;
+  height: 22px;
+  border-radius: 6px;
+  margin-top: 8px;
+}
+
+.skeleton-details-desc {
+  width: 100%;
+  height: 60px;
+  border-radius: 8px;
+}
+
+.skeleton-details-table {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+}
+
+.skeleton-table-row {
+  width: 100%;
+  height: 28px;
+  border-radius: 6px;
+}
+
+.skeleton-details-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.skeleton-action-btn {
+  flex: 1;
+  height: 50px;
+  border-radius: 25px;
+}

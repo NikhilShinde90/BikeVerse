@@ -1,9 +1,13 @@
+/* eslint-disable no-unused-vars */
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useEffect, useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { toast } from "react-toastify";
-import { FiSearch, FiShoppingCart, FiUser, FiMenu, FiX } from "react-icons/fi";
-import api from "../services/api";
+import { FiSearch, FiShoppingCart, FiUser, FiMenu, FiX, FiSun, FiMoon, FiCpu } from "react-icons/fi";
+import { useAuth } from "../context/AuthContext";
+import { useCart } from "../context/CartContext";
+import { useTheme } from "../context/ThemeContext";
+import BikeRecommendationWizard from "./BikeRecommendationWizard";
 import "../styles/Navbar.css";
 
 const Navbar = () => {
@@ -11,77 +15,23 @@ const Navbar = () => {
   const location = useLocation();
   const dropdownRef = useRef();
 
-  const getUser = () => {
-    const data = localStorage.getItem("user");
-    if (!data) return null;
+  const { user: authUser, logout } = useAuth();
+  const { cartCount } = useCart();
+  const { isDark, toggleTheme } = useTheme();
 
-    try {
-      return JSON.parse(data);
-    } catch {
-      // A stale value must not prevent the application from rendering.
-      localStorage.removeItem("user");
-      return null;
-    }
-  };
-
-  const [user, setUser] = useState(getUser());
   const [open, setOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [cartCount, setCartCount] = useState(0);
+  const [wizardOpen, setWizardOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
-  // ===========================
-  // REAL E-COMMERCE CART SYNC
-  // ===========================
-  const getLocalCartCount = () => {
+  const user = authUser || (() => {
     try {
-      const localCart = JSON.parse(localStorage.getItem("cart") || "[]");
-      return localCart.reduce((sum, item) => sum + (Number(item.quantity) || 1), 0);
+      const data = localStorage.getItem("user");
+      return data ? JSON.parse(data) : null;
     } catch {
-      return 0;
+      return null;
     }
-  };
-
-  const syncCartAndUser = async () => {
-    const currentUser = getUser();
-    setUser(currentUser);
-
-    let count = 0;
-
-    if (currentUser && currentUser.id) {
-      try {
-        const url = `/cart/count/${currentUser.id}`;
-        const res = await api.get(url);
-        const apiCount =
-          typeof res.data === "object" && res.data !== null && "count" in res.data
-            ? Number(res.data.count) || 0
-            : Number(res.data) || 0;
-
-        count = apiCount;
-      } catch (error) {
-        console.warn("Cart count API notice:", error);
-      }
-    }
-
-    if (count === 0) {
-      count = getLocalCartCount();
-    }
-
-    setCartCount(count);
-  };
-  useEffect(() => {
-    syncCartAndUser();
-
-    window.addEventListener("storage", syncCartAndUser);
-    window.addEventListener("cartUpdated", syncCartAndUser);
-    window.addEventListener("userChanged", syncCartAndUser);
-
-    return () => {
-      window.removeEventListener("storage", syncCartAndUser);
-      window.removeEventListener("cartUpdated", syncCartAndUser);
-      window.removeEventListener("userChanged", syncCartAndUser);
-    };
-  }, []);
+  })();
 
   useEffect(() => {
     const handleClickOutside = (e) => {
@@ -94,19 +44,14 @@ const Navbar = () => {
   }, []);
 
   const handleLogout = () => {
-    localStorage.removeItem("user");
-    localStorage.removeItem("dealer");
-    localStorage.removeItem("admin");
-
-    window.dispatchEvent(new Event("userChanged"));
-
+    logout();
     setOpen(false);
 
     toast.success("Logged out successfully 👋");
 
     setTimeout(() => {
       navigate("/");
-    }, 1000);
+    }, 500);
   };
 
   // ===========================
@@ -217,6 +162,24 @@ const Navbar = () => {
         </ul>
 
         <div className="nav-icons">
+          <div
+            className="nav-cart-btn theme-toggle-btn"
+            onClick={toggleTheme}
+            title={`Switch to ${isDark ? "Light" : "Dark"} Mode`}
+            style={{ cursor: "pointer", fontSize: "18px", display: "flex", alignItems: "center" }}
+          >
+            {isDark ? <FiSun style={{ color: "#facc15" }} /> : <FiMoon style={{ color: "#9333ea" }} />}
+          </div>
+
+          <div
+            className="nav-cart-btn ai-finder-btn"
+            onClick={() => setWizardOpen(true)}
+            title="AI Bike Finder Wizard"
+            style={{ cursor: "pointer", fontSize: "18px", display: "flex", alignItems: "center", color: "#9333ea" }}
+          >
+            <FiCpu />
+          </div>
+
           <div
             className="nav-cart-btn"
             onClick={() => {
@@ -329,6 +292,8 @@ const Navbar = () => {
       >
         {mobileMenuOpen ? <FiX /> : <FiMenu />}
       </div>
+
+      <BikeRecommendationWizard open={wizardOpen} onClose={() => setWizardOpen(false)} />
     </nav>
   );
 };

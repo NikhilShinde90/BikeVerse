@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate, Link } from "react-router-dom";
 import { toast } from "react-toastify";
+
 import api from "../services/api";
 import ConfirmDialog from "../components/ConfirmDialog";
-import { getImageUrl } from "../utils/urlHelpers";
+import { SkeletonGrid } from "../components/SkeletonCard";
 
 import {
   FiZap,
@@ -16,22 +17,69 @@ import {
 } from "react-icons/fi";
 
 import "../styles/BikeList.css";
-const BACKEND_URL = "https://bikeverse-backend.onrender.com";
 
 // ======================================================
-// DEFAULT BACKUP DATA FOR EACH CATEGORY
-// ====================================================== 
+// BACKEND URL
+// ======================================================
+
+const getBackendUrl = () => {
+  const apiUrl =
+    api.defaults.baseURL || "http://localhost:8081/api";
+
+  return apiUrl.replace(/\/api\/?$/, "");
+};
+
+// ======================================================
+// IMAGE URL
+// ======================================================
+
+const getBikeImageUrl = (imageUrl) => {
+  if (!imageUrl) {
+    return "";
+  }
+
+  // Already complete URL
+  if (
+    imageUrl.startsWith("http://") ||
+    imageUrl.startsWith("https://")
+  ) {
+    return imageUrl;
+  }
+
+  const backendUrl = getBackendUrl();
+
+  const cleanPath = imageUrl.startsWith("/")
+    ? imageUrl
+    : `/${imageUrl}`;
+
+  return `${backendUrl}${cleanPath}`;
+};
 
 // ======================================================
 // CATEGORY FILTERS
 // ======================================================
 
 const ALL_CATEGORY_CHIPS = [
-  { slug: "", label: "All Bikes" },
-  { slug: "sport", label: "Sport" },
-  { slug: "cruiser", label: "Cruiser" },
-  { slug: "electric", label: "Electric" },
-  { slug: "adventure", label: "Adventure" },
+  {
+    slug: "",
+    label: "All Bikes",
+  },
+  {
+    slug: "sport",
+    label: "Sport",
+  },
+  {
+    slug: "cruiser",
+    label: "Cruiser",
+  },
+  {
+    slug: "electric",
+    label: "Electric",
+  },
+  {
+    slug: "adventure",
+    label: "Adventure",
+  },
 ];
 
 // ======================================================
@@ -40,9 +88,11 @@ const ALL_CATEGORY_CHIPS = [
 
 const BikeList = () => {
   const { category } = useParams();
+
   const navigate = useNavigate();
 
   const [bikes, setBikes] = useState([]);
+
   const [loading, setLoading] = useState(true);
 
   const [confirmState, setConfirmState] = useState({
@@ -52,9 +102,16 @@ const BikeList = () => {
     onConfirm: null,
   });
 
-  const user = JSON.parse(localStorage.getItem("user"));
+  // ======================================================
+  // USER
+  // ======================================================
 
-  const activeCategoryKey = (category || "").toLowerCase();
+  const user = JSON.parse(
+    localStorage.getItem("user") || "null"
+  );
+
+  const activeCategoryKey =
+    (category || "").toLowerCase();
 
   // ======================================================
   // FETCH BIKES
@@ -65,55 +122,156 @@ const BikeList = () => {
       setLoading(true);
 
       try {
-        const url = activeCategoryKey
-          ? `/bikes/category/${activeCategoryKey}`
-          : `/bikes`;
+        let url = "/bikes";
+
+        if (activeCategoryKey) {
+          url =
+            `/bikes/category/${encodeURIComponent(
+              activeCategoryKey
+            )}`;
+        }
+
+        console.log("Fetching bikes:", url);
 
         const res = await api.get(url);
+
+        console.log(
+          "Bike API response:",
+          res.data
+        );
 
         const fetchedData = res.data;
 
         let list = [];
 
-        if (Array.isArray(fetchedData) && fetchedData.length > 0) {
+        if (Array.isArray(fetchedData)) {
           list = fetchedData;
         } else if (
           fetchedData &&
-          fetchedData.content &&
-          fetchedData.content.length > 0
+          Array.isArray(fetchedData.content)
         ) {
           list = fetchedData.content;
         }
 
-        if (list.length > 0) {
-          setBikes(list);
-        } else {
-          // Use backup bikes only when backend returns no data
+        // ==================================================
+        // DEBUG
+        // ==================================================
 
-          const fallbackList =
-            CATEGORY_DEFAULT_BIKES[activeCategoryKey] ||
-            Object.values(CATEGORY_DEFAULT_BIKES).flat();
+        list.forEach((bike) => {
+          console.log(
+            "--------------------------------"
+          );
 
-          setBikes(fallbackList);
-        }
-      } catch (err) {
-        console.warn(
-          "Backend bikes fetch notice (using backup data):",
-          err
+          console.log(
+            "Bike:",
+            bike.name
+          );
+
+          console.log(
+            "Stock Quantity:",
+            bike.stockQuantity
+          );
+
+          console.log(
+            "Stock Status:",
+            bike.stockStatus
+          );
+
+          console.log(
+            "In Stock:",
+            bike.inStock
+          );
+
+          console.log(
+            "Low Stock:",
+            bike.lowStock
+          );
+
+          console.log(
+            "Image:",
+            bike.imageUrl
+          );
+        });
+
+        setBikes(list);
+
+      } catch (error) {
+        console.error(
+          "Error fetching bikes:",
+          error
         );
 
-        const fallbackList =
-          CATEGORY_DEFAULT_BIKES[activeCategoryKey] ||
-          Object.values(CATEGORY_DEFAULT_BIKES).flat();
+        toast.error(
+          "Unable to load motorcycles"
+        );
 
-        setBikes(fallbackList);
+        setBikes([]);
+
       } finally {
         setLoading(false);
       }
     };
 
     fetchBikes();
+
   }, [activeCategoryKey]);
+
+  // ======================================================
+  // STOCK HELPER
+  // ======================================================
+
+  const getBikeStock = (bike) => {
+    if (!bike) {
+      return 0;
+    }
+
+    const quantity =
+      Number(bike.stockQuantity);
+
+    if (Number.isFinite(quantity)) {
+      return Math.max(quantity, 0);
+    }
+
+    return 0;
+  };
+
+  // ======================================================
+  // STOCK STATUS
+  // ======================================================
+
+  const isBikeInStock = (bike) => {
+    if (!bike) {
+      return false;
+    }
+
+    // Backend boolean
+    if (
+      typeof bike.inStock === "boolean"
+    ) {
+      return bike.inStock;
+    }
+
+    // Fallback
+    return getBikeStock(bike) > 0;
+  };
+
+  // ======================================================
+  // STOCK LABEL
+  // ======================================================
+
+  const getStockStatus = (bike) => {
+    const stock = getBikeStock(bike);
+
+    if (stock <= 0) {
+      return "OUT_OF_STOCK";
+    }
+
+    if (stock <= 5) {
+      return "LOW_STOCK";
+    }
+
+    return "IN_STOCK";
+  };
 
   // ======================================================
   // ADD TO CART
@@ -126,21 +284,53 @@ const BikeList = () => {
       return;
     }
 
-    // Get existing cart
+    const stock = getBikeStock(bike);
 
-    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    if (stock <= 0) {
+      toast.warning(
+        "This motorcycle is currently out of stock."
+      );
+
+      return;
+    }
+
+    let cart =
+      JSON.parse(
+        localStorage.getItem("cart") || "[]"
+      );
 
     const index = cart.findIndex(
       (item) =>
-        String(item.id || item.bikeId) === String(bike.id)
+        String(
+          item.id || item.bikeId
+        ) === String(bike.id)
     );
 
-    // Increase quantity if bike already exists
+    // ==================================================
+    // EXISTING CART ITEM
+    // ==================================================
 
     if (index !== -1) {
+      const currentQuantity =
+        Number(
+          cart[index].quantity
+        ) || 1;
+
+      if (currentQuantity >= stock) {
+        toast.warning(
+          `Only ${stock} unit${
+            stock > 1 ? "s" : ""
+          } available in stock.`
+        );
+
+        return;
+      }
+
       cart[index].quantity =
-        (Number(cart[index].quantity) || 1) + 1;
+        currentQuantity + 1;
+
     } else {
+
       cart.push({
         id: bike.id,
         bikeId: bike.id,
@@ -149,31 +339,52 @@ const BikeList = () => {
         imageUrl: bike.imageUrl,
         quantity: 1,
       });
+
     }
 
-    localStorage.setItem("cart", JSON.stringify(cart));
-
-    // Sync cart with backend when user is logged in
-
-    const currentUser = JSON.parse(
-      localStorage.getItem("user")
+    localStorage.setItem(
+      "cart",
+      JSON.stringify(cart)
     );
 
-    if (currentUser && currentUser.id) {
+    // ==================================================
+    // BACKEND CART SYNC
+    // ==================================================
+
+    const currentUser =
+      JSON.parse(
+        localStorage.getItem("user") || "null"
+      );
+
+    if (
+      currentUser &&
+      currentUser.id
+    ) {
       try {
+
         await api.post("/cart", {
           userId: currentUser.id,
           bikeId: bike.id,
           quantity: 1,
         });
-      } catch (err) {
-        console.warn("Backend cart sync notice:", err);
+
+      } catch (error) {
+
+        console.warn(
+          "Backend cart sync failed:",
+          error
+        );
+
       }
     }
 
-    window.dispatchEvent(new Event("cartUpdated"));
+    window.dispatchEvent(
+      new Event("cartUpdated")
+    );
 
-    toast.success(`${bike.name} added to cart 🛒`);
+    toast.success(
+      `${bike.name} added to cart 🛒`
+    );
   };
 
   // ======================================================
@@ -181,7 +392,9 @@ const BikeList = () => {
   // ======================================================
 
   const handleDelete = (id) => {
+
     setConfirmState({
+
       open: true,
 
       title: "Delete Bike",
@@ -190,18 +403,40 @@ const BikeList = () => {
         "Are you sure you want to delete this bike? This action cannot be undone.",
 
       onConfirm: async () => {
-        try {
-          await api.delete(`/bikes/${id}`);
 
-          setBikes((prev) =>
-            prev.filter((bike) => bike.id !== id)
+        try {
+
+          await api.delete(
+            `/bikes/${id}`
           );
 
-          toast.success("Bike deleted successfully");
-        } catch (err) {
-          console.error("Bike delete error:", err);
+          setBikes((prev) =>
+            prev.filter(
+              (bike) =>
+                bike.id !== id
+            )
+          );
 
-          toast.error("Delete failed");
+          toast.success(
+            "Bike deleted successfully"
+          );
+
+          setConfirmState((prev) => ({
+            ...prev,
+            open: false,
+          }));
+
+        } catch (error) {
+
+          console.error(
+            "Bike delete error:",
+            error
+          );
+
+          toast.error(
+            "Delete failed"
+          );
+
         }
       },
     });
@@ -212,41 +447,116 @@ const BikeList = () => {
   // ======================================================
 
   const parseSpecsList = (specsString) => {
+
     if (!specsString) {
       return [];
     }
 
-    if (specsString.includes(":")) {
-      return specsString
-        .split(",")
-        .map((spec) => spec.trim());
-    }
-
     return specsString
-      .split("•")
-      .map((spec) => spec.trim());
+      .split(",")
+      .map(
+        (spec) =>
+          spec.trim()
+      )
+      .filter(Boolean);
   };
 
   // ======================================================
-  // IMAGE ERROR HANDLER
+  // IMAGE ERROR
   // ======================================================
 
-  const handleImageError = (e) => {
+  const handleImageError = (
+    e,
+    bike
+  ) => {
+
+    const imageUrl =
+      getBikeImageUrl(
+        bike.imageUrl
+      );
+
+    console.error(
+      "Bike image failed:",
+      imageUrl
+    );
+
     e.currentTarget.onerror = null;
 
     e.currentTarget.src =
-      "https://images.pexels.com/photos/6332594/pexels-photo-6332594.jpeg";
+      "data:image/svg+xml;charset=UTF-8," +
+      encodeURIComponent(`
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="800"
+          height="500"
+          viewBox="0 0 800 500"
+        >
+
+          <rect
+            width="800"
+            height="500"
+            fill="#f5f3fa"
+          />
+
+          <text
+            x="400"
+            y="235"
+            text-anchor="middle"
+            font-family="Arial"
+            font-size="28"
+            fill="#777"
+          >
+            Image unavailable
+          </text>
+
+          <text
+            x="400"
+            y="275"
+            text-anchor="middle"
+            font-family="Arial"
+            font-size="18"
+            fill="#aaa"
+          >
+            ${bike.name || "Motorcycle"}
+          </text>
+
+        </svg>
+      `);
   };
 
   // ======================================================
-  // JSX
+  // LOADING
+  // ======================================================
+
+  if (loading) {
+
+    return (
+      <div className="bikelist-page-wrapper">
+
+        <div className="bikelist-loading-box">
+
+          <div className="bikelist-spinner"></div>
+
+          <p>
+            Loading motorcycles...
+          </p>
+
+        </div>
+
+      </div>
+    );
+  }
+
+  // ======================================================
+  // MAIN JSX
   // ======================================================
 
   return (
+
     <div className="bikelist-page-wrapper">
 
       {/* ==================================================
-          HEADER
+          HERO
       ================================================== */}
 
       <section className="bikelist-hero">
@@ -276,18 +586,25 @@ const BikeList = () => {
           </div>
 
           <h1>
+
             EXPLORE{" "}
+
             <span>
+
               {category
                 ? `${category.toUpperCase()} MOTORCYCLES`
                 : "ALL BIKES"}
+
             </span>
+
           </h1>
 
           <p>
-            Browse high-performance bikes engineered for
-            explosive torque, precision handling, and
-            highway comfort.
+
+            Browse high-performance bikes engineered
+            for explosive torque, precision handling,
+            and highway comfort.
+
           </p>
 
         </div>
@@ -302,40 +619,60 @@ const BikeList = () => {
 
         <div className="chips-scroll-container">
 
-          {ALL_CATEGORY_CHIPS.map((chip) => {
+          {ALL_CATEGORY_CHIPS.map(
+            (chip) => {
 
-            const isActive =
-              activeCategoryKey === chip.slug;
+              const isActive =
+                activeCategoryKey ===
+                chip.slug;
 
-            return (
-              <button
-                key={chip.slug}
-                className={`filter-chip-btn ${isActive ? "active" : ""
-                  }`}
-                onClick={() =>
-                  navigate(
-                    chip.slug
-                      ? `/bikes/${encodeURIComponent(
-                        chip.slug
-                      )}`
-                      : "/bikes"
-                  )
-                }
-              >
-                {chip.label}
-              </button>
-            );
-          })}
+              return (
+
+                <button
+                  key={chip.slug}
+                  className={
+                    `filter-chip-btn ${
+                      isActive
+                        ? "active"
+                        : ""
+                    }`
+                  }
+
+                  onClick={() => {
+
+                    navigate(
+                      chip.slug
+                        ? `/bikes/${encodeURIComponent(
+                            chip.slug
+                          )}`
+                        : "/bikes"
+                    );
+
+                  }}
+                >
+
+                  {chip.label}
+
+                </button>
+
+              );
+
+            }
+          )}
 
         </div>
 
       </div>
 
       {/* ==================================================
-          MAIN CONTENT
+          MAIN
       ================================================== */}
 
       <main className="bikelist-main-container">
+
+        {/* ==================================================
+            STATUS
+        ================================================== */}
 
         <div className="bikelist-status-bar">
 
@@ -346,46 +683,41 @@ const BikeList = () => {
               : "FULL MOTORCYCLE CATALOG"}
 
             <span className="results-count-badge">
+
               {bikes.length} Models Found
+
             </span>
 
           </h3>
 
         </div>
 
-        {/* LOADING */}
+        {/* ==================================================
+            EMPTY
+        ================================================== */}
 
         {loading ? (
-
-          <div className="bikelist-loading-box">
-
-            <div className="bikelist-spinner"></div>
-
-            <p>
-              Loading motorcycles...
-            </p>
-
-          </div>
-
+          <SkeletonGrid count={6} />
         ) : bikes.length === 0 ? (
-
-          /* EMPTY */
 
           <div className="bikelist-empty-box">
 
             <FiInfo className="info-icon" />
 
             <h4>
-              No bikes available in this category
+              No bikes available
             </h4>
 
             <p>
-              Try switching to another category tab above.
+              There are currently no motorcycles
+              in this category.
             </p>
 
             <button
               className="bikelist-reset-btn"
-              onClick={() => navigate("/bikes")}
+              onClick={() =>
+                navigate("/bikes")
+              }
             >
               Browse All Bikes
             </button>
@@ -394,251 +726,455 @@ const BikeList = () => {
 
         ) : (
 
-          /* BIKE CARDS */
+          /* ==================================================
+             BIKE GRID
+          ================================================== */
 
           <div className="bikelist-cards-grid">
 
-            {bikes.map((bike) => (
+            {bikes.map(
+              (bike) => {
 
-              <div
-                key={bike.id}
-                className="bikelist-card"
-                onClick={() =>
-                  navigate(`/bike/${bike.id}`)
-                }
-              >
+                // ==================================================
+                // IMAGE
+                // ==================================================
 
-                {/* ==========================================
-                    BIKE IMAGE
-                ========================================== */}
+                const imageUrl =
+                  getBikeImageUrl(
+                    bike.imageUrl
+                  );
 
-                <div className="bikelist-image-box">
+                // ==================================================
+                // STOCK
+                // ==================================================
 
-                  <img
-                    src={getImageUrl(bike.imageUrl)}
-                    alt={bike.name}
-                    style={{
-                      width: "100%",
-                      height: "220px",
-                      objectFit: "cover",
-                      display: "block",
-                      border: "2px solid red"
-                    }}
-                    onLoad={() => console.log("Loaded:", getImageUrl(bike.imageUrl))}
-                    onError={(e) => {
-                      console.log("Failed:", getImageUrl(bike.imageUrl));
-                      e.currentTarget.src =
-                        "https://bikeverse-backend.onrender.com/bikes/ktm.jpg";
-                    }}
-                  />
+                const stock =
+                  getBikeStock(bike);
 
-                  <span className="bikelist-price-tag">
+                const isInStock =
+                  isBikeInStock(bike);
 
-                    ₹{" "}
-                    {Number(
-                      bike.price || 0
-                    ).toLocaleString("en-IN")}
+                const stockStatus =
+                  getStockStatus(bike);
 
-                  </span>
+                return (
 
-                  <span className="bikelist-rating-tag">
+                  <div
+                    key={bike.id}
+                    className="bikelist-card"
 
-                    <FiStar />
+                    onClick={() =>
+                      navigate(
+                        `/bike/${bike.id}`
+                      )
+                    }
+                  >
 
-                    {bike.rating || 4.8}
+                    {/* ==========================================
+                        IMAGE
+                    ========================================== */}
 
-                  </span>
+                    <div className="bikelist-image-box">
 
-                </div>
+                      <img
+                        src={imageUrl}
+                        alt={
+                          bike.name ||
+                          "Motorcycle"
+                        }
 
-                {/* ==========================================
-                    BIKE INFORMATION
-                ========================================== */}
+                        onLoad={() =>
+                          console.log(
+                            "Image loaded:",
+                            imageUrl
+                          )
+                        }
 
-                <div className="bikelist-card-body">
+                        onError={(e) =>
+                          handleImageError(
+                            e,
+                            bike
+                          )
+                        }
+                      />
 
-                  <span className="bikelist-brand">
+                      {/* PRICE */}
 
-                    {bike.brand || "AUTOVERSE"}
+                      <span className="bikelist-price-tag">
 
-                  </span>
+                        ₹{" "}
 
-                  <h3 className="bikelist-title">
+                        {Number(
+                          bike.price || 0
+                        ).toLocaleString(
+                          "en-IN"
+                        )}
 
-                    {bike.name}
+                      </span>
 
-                  </h3>
+                      {/* RATING */}
 
-                  <p className="bikelist-desc">
+                      <span className="bikelist-rating-tag">
 
-                    {bike.description ||
-                      "High performance motorcycle engineered for ultimate speed and stability."}
+                        <FiStar />
 
-                  </p>
+                        {bike.rating ||
+                          4.8}
 
-                  {/* SPECS */}
-
-                  {bike.specs && (
-
-                    <div className="bikelist-specs-container">
-
-                      {parseSpecsList(bike.specs)
-                        .slice(0, 3)
-                        .map((spec, index) => (
-
-                          <span
-                            key={index}
-                            className="bikelist-spec-badge"
-                          >
-                            {spec}
-                          </span>
-
-                        ))}
+                      </span>
 
                     </div>
 
-                  )}
+                    {/* ==========================================
+                        BODY
+                    ========================================== */}
 
-                  {/* ========================================
-                      ACTION BUTTONS
-                  ======================================== */}
+                    <div className="bikelist-card-body">
 
-                  <div className="bikelist-card-actions">
+                      {/* BRAND */}
 
-                    <button
-                      className="bikelist-btn-details"
-                      onClick={(e) => {
+                      <span className="bikelist-brand">
 
-                        e.stopPropagation();
+                        {bike.brand ||
+                          "AUTOVERSE"}
 
-                        navigate(
-                          `/bike/${bike.id}`
-                        );
+                      </span>
 
-                      }}
-                    >
-                      View Details
-                    </button>
+                      {/* NAME */}
 
-                    <button
-                      className="bikelist-btn-cart"
-                      title="Add to Cart"
-                      onClick={(e) =>
-                        handleAddToCart(e, bike)
-                      }
-                    >
+                      <h3 className="bikelist-title">
 
-                      <FiShoppingCart />
+                        {bike.name}
 
-                      Add
+                      </h3>
 
-                    </button>
+                      {/* DESCRIPTION */}
 
-                    <button
-                      className="bikelist-btn-buy"
-                      onClick={(e) => {
+                      <p className="bikelist-desc">
 
-                        e.stopPropagation();
+                        {bike.description ||
+                          "High performance motorcycle engineered for ultimate speed and stability."}
 
-                        navigate(
-                          `/bike/${bike.id}`
-                        );
+                      </p>
 
-                      }}
-                    >
+                      {/* ==========================================
+                          SPECS
+                      ========================================== */}
 
-                      Buy
+                      {bike.specs && (
 
-                      <FiZap />
+                        <div className="bikelist-specs-container">
 
-                    </button>
+                          {parseSpecsList(
+                            bike.specs
+                          )
+                            .slice(0, 3)
+                            .map(
+                              (
+                                spec,
+                                index
+                              ) => (
+
+                                <span
+                                  key={
+                                    index
+                                  }
+
+                                  className="bikelist-spec-badge"
+                                >
+                                  {spec}
+                                </span>
+
+                              )
+                            )}
+
+                        </div>
+
+                      )}
+
+                      {/* ==========================================
+                          STOCK STATUS
+                      ========================================== */}
+
+                      <div
+                        className={
+                          `bikelist-stock-status ${
+                            stockStatus ===
+                            "IN_STOCK"
+                              ? "stock-status-in"
+                              : stockStatus ===
+                                "LOW_STOCK"
+                              ? "stock-status-low"
+                              : "stock-status-out"
+                          }`
+                        }
+                      >
+
+                        {stockStatus ===
+                        "IN_STOCK" && (
+
+                          <>
+                            <span className="stock-status-dot"></span>
+
+                            <span className="stock-status-label">
+                              In Stock
+                            </span>
+
+                            <span className="stock-status-quantity">
+                              {stock}
+                            </span>
+                          </>
+
+                        )}
+
+                        {stockStatus ===
+                        "LOW_STOCK" && (
+
+                          <>
+                            <span className="stock-status-dot"></span>
+
+                            <span className="stock-status-label">
+                              Low Stock
+                            </span>
+
+                            <span className="stock-status-quantity">
+                              {stock} left
+                            </span>
+                          </>
+
+                        )}
+
+                        {stockStatus ===
+                        "OUT_OF_STOCK" && (
+
+                          <>
+                            <span className="stock-status-dot"></span>
+
+                            <span className="stock-status-label">
+                              Out of Stock
+                            </span>
+                          </>
+
+                        )}
+
+                      </div>
+
+                      {/* ==========================================
+                          ACTIONS
+                      ========================================== */}
+
+                      <div className="bikelist-card-actions">
+
+                        {/* VIEW DETAILS */}
+
+                        <button
+                          className="bikelist-btn-details"
+
+                          onClick={(e) => {
+
+                            e.stopPropagation();
+
+                            navigate(
+                              `/bike/${bike.id}`
+                            );
+
+                          }}
+                        >
+                          View Details
+                        </button>
+
+                        {/* ADD TO CART */}
+
+                        <button
+                          className="bikelist-btn-cart"
+
+                          disabled={
+                            !isInStock
+                          }
+
+                          title={
+                            isInStock
+                              ? "Add to Cart"
+                              : "Out of Stock"
+                          }
+
+                          onClick={(e) => {
+
+                            if (
+                              !isInStock
+                            ) {
+
+                              e.stopPropagation();
+
+                              toast.warning(
+                                "This motorcycle is currently out of stock."
+                              );
+
+                              return;
+                            }
+
+                            handleAddToCart(
+                              e,
+                              bike
+                            );
+
+                          }}
+                        >
+
+                          <FiShoppingCart />
+
+                          {isInStock
+                            ? "Add"
+                            : "Out"}
+
+                        </button>
+
+                        {/* BUY */}
+
+                        <button
+                          className="bikelist-btn-buy"
+
+                          disabled={
+                            !isInStock
+                          }
+
+                          onClick={(e) => {
+
+                            e.stopPropagation();
+
+                            if (
+                              !isInStock
+                            ) {
+
+                              toast.warning(
+                                "This motorcycle is currently out of stock."
+                              );
+
+                              return;
+                            }
+
+                            navigate(
+                              `/bike/${bike.id}`
+                            );
+
+                          }}
+                        >
+
+                          {isInStock
+                            ? "Buy"
+                            : "Out of Stock"}
+
+                          {isInStock && (
+                            <FiZap />
+                          )}
+
+                        </button>
+
+                      </div>
+
+                      {/* ==========================================
+                          ADMIN CONTROLS
+                      ========================================== */}
+
+                      {user?.role ===
+                        "ADMIN" && (
+
+                        <div className="bikelist-admin-controls">
+
+                          {/* EDIT */}
+
+                          <button
+                            className="admin-edit-btn"
+
+                            onClick={(e) => {
+
+                              e.stopPropagation();
+
+                              const newName =
+                                prompt(
+                                  "New Bike Name",
+                                  bike.name
+                                );
+
+                              const newPrice =
+                                prompt(
+                                  "New Price",
+                                  bike.price
+                                );
+
+                              if (
+                                newName &&
+                                newPrice
+                              ) {
+
+                                setBikes(
+                                  (prev) =>
+                                    prev.map(
+                                      (item) =>
+                                        item.id ===
+                                        bike.id
+                                          ? {
+                                              ...item,
+                                              name:
+                                                newName,
+                                              price:
+                                                Number(
+                                                  newPrice
+                                                ),
+                                            }
+                                          : item
+                                    )
+                                );
+
+                                toast.success(
+                                  "Bike updated"
+                                );
+
+                              }
+
+                            }}
+                          >
+
+                            <FiEdit />
+
+                            Edit
+
+                          </button>
+
+                          {/* DELETE */}
+
+                          <button
+                            className="admin-delete-btn"
+
+                            onClick={(e) => {
+
+                              e.stopPropagation();
+
+                              handleDelete(
+                                bike.id
+                              );
+
+                            }}
+                          >
+
+                            <FiTrash2 />
+
+                            Delete
+
+                          </button>
+
+                        </div>
+
+                      )}
+
+                    </div>
 
                   </div>
 
-                  {/* ========================================
-                      ADMIN CONTROLS
-                  ======================================== */}
+                );
 
-                  {user?.role === "ADMIN" && (
-
-                    <div className="bikelist-admin-controls">
-
-                      <button
-                        className="admin-edit-btn"
-                        onClick={(e) => {
-
-                          e.stopPropagation();
-
-                          const newName =
-                            prompt(
-                              "New Bike Name",
-                              bike.name
-                            );
-
-                          const newPrice =
-                            prompt(
-                              "New Price",
-                              bike.price
-                            );
-
-                          if (
-                            newName &&
-                            newPrice
-                          ) {
-
-                            setBikes((prev) =>
-                              prev.map((item) =>
-                                item.id === bike.id
-                                  ? {
-                                    ...item,
-                                    name: newName,
-                                    price: newPrice,
-                                  }
-                                  : item
-                              )
-                            );
-
-                            toast.success(
-                              "Bike updated"
-                            );
-                          }
-                        }}
-                      >
-
-                        <FiEdit />
-
-                        Edit
-
-                      </button>
-
-                      <button
-                        className="admin-delete-btn"
-                        onClick={(e) => {
-
-                          e.stopPropagation();
-
-                          handleDelete(
-                            bike.id
-                          );
-
-                        }}
-                      >
-
-                        <FiTrash2 />
-
-                        Delete
-
-                      </button>
-
-                    </div>
-
-                  )}
-
-                </div>
-
-              </div>
-
-            ))}
+              }
+            )}
 
           </div>
 
@@ -647,22 +1183,40 @@ const BikeList = () => {
       </main>
 
       {/* ==================================================
-          CONFIRM DELETE DIALOG
+          CONFIRM DELETE
       ================================================== */}
 
       <ConfirmDialog
-        open={confirmState.open}
-        title={confirmState.title}
-        message={confirmState.message}
-        confirmText="Delete"
-        cancelText="Cancel"
-        onConfirm={confirmState.onConfirm}
-        onCancel={() =>
-          setConfirmState((prev) => ({
-            ...prev,
-            open: false,
-          }))
+
+        open={
+          confirmState.open
         }
+
+        title={
+          confirmState.title
+        }
+
+        message={
+          confirmState.message
+        }
+
+        confirmText="Delete"
+
+        cancelText="Cancel"
+
+        onConfirm={
+          confirmState.onConfirm
+        }
+
+        onCancel={() =>
+          setConfirmState(
+            (prev) => ({
+              ...prev,
+              open: false,
+            })
+          )
+        }
+
       />
 
     </div>

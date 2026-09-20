@@ -1,13 +1,27 @@
-import { useEffect, useState } from "react";
+/* eslint-disable react-hooks/set-state-in-effect */
+import { useEffect, useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import "../styles/dashboard.css";
 import api from "../services/api";
 
 const UserDashboard = () => {
   const navigate = useNavigate();
-  const user = JSON.parse(localStorage.getItem("user"));
+  const storedUserStr = localStorage.getItem("user");
+  const user = storedUserStr ? JSON.parse(storedUserStr) : null;
 
   const [orders, setOrders] = useState([]);
+
+  const fetchOrders = useCallback(async (userEmail) => {
+    if (!userEmail) return;
+    try {
+      const res = await api.get(
+        `/orders/user?email=${userEmail}`   
+      );
+      setOrders(res.data || []);
+    } catch (err) {
+      console.error(err);
+    }
+  }, []);
 
   useEffect(() => {
     if (!user) {
@@ -15,20 +29,10 @@ const UserDashboard = () => {
       return;
     }
 
-    fetchOrders();
-  }, []);
-
-  const fetchOrders = async () => {
-    try {
-      const res = await api.get(
-        `/orders/user?email=${user.email}`   
-      );
-      console.log("Orders:", res.data);
-      setOrders(res.data || []);
-    } catch (err) {
-      console.error(err);
+    if (user?.email) {
+      fetchOrders(user.email);
     }
-  };
+  }, [user, navigate, fetchOrders]);
 
   const handleLogout = () => {
     localStorage.removeItem("user");

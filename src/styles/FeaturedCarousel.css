@@ -805,3 +805,45 @@
     width: 100%;
   }
 }
+
+/* =========================================================
+   FEATURED CAROUSEL DARK MODE OVERRIDES
+========================================================= */
+
+html[data-theme="dark"] .featured-carousel-section {
+  background: #0b0f19 !important;
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .featured-card {
+  background: #151c2c !important;
+  border-color: #26334d !important;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4) !important;
+}
+
+html[data-theme="dark"] .featured-card-body {
+  background: #151c2c !important;
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .featured-card-image {
+  background: #1e293b !important;
+}
+
+html[data-theme="dark"] .featured-card-title,
+html[data-theme="dark"] .featured-carousel-header h2 {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .featured-card-specs,
+html[data-theme="dark"] .featured-carousel-header p {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .featured-price {
+  color: #c084fc !important;
+}
+
+html[data-theme="dark"] .featured-price-label {
+  color: #94a3b8 !important;
+}

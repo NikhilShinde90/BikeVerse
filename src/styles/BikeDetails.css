@@ -1171,3 +1171,44 @@ textarea:focus-visible {
     transition: none;
   }
 }
+
+/* =========================================================
+   BIKE DETAILS DARK MODE OVERRIDES
+========================================================= */
+
+html[data-theme="dark"] .bike-details-page-wrapper,
+html[data-theme="dark"] .bike-details {
+  background: #0b0f19 !important;
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .gallery-main-image-container,
+html[data-theme="dark"] .bike-image-container {
+  background: #151c2c !important;
+  border-color: #26334d !important;
+}
+
+html[data-theme="dark"] .spec-table,
+html[data-theme="dark"] .spec-table td,
+html[data-theme="dark"] .category-specs p,
+html[data-theme="dark"] .address-box textarea {
+  background: #151c2c !important;
+  color: #f8fafc !important;
+  border-color: #26334d !important;
+}
+
+html[data-theme="dark"] .spec-key {
+  color: #c084fc !important;
+}
+
+html[data-theme="dark"] .spec-value {
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .bike-info h1,
+html[data-theme="dark"] .bike-info h2,
+html[data-theme="dark"] .bike-info h3,
+html[data-theme="dark"] .bike-info p,
+html[data-theme="dark"] .description {
+  color: #f8fafc !important;
+}

@@ -1072,3 +1072,58 @@
   }
 
 }
+
+/* =========================================================
+   FOOTER DARK MODE OVERRIDES
+========================================================= */
+
+html[data-theme="dark"] .bv-footer,
+body.dark-mode .bv-footer {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+  border-top-color: #26334d !important;
+}
+
+html[data-theme="dark"] .bv-footer-col h4,
+html[data-theme="dark"] .bv-footer-col h5,
+html[data-theme="dark"] .bv-newsletter-title {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .bv-footer-col p,
+html[data-theme="dark"] .bv-footer-col span,
+html[data-theme="dark"] .bv-footer-col a,
+html[data-theme="dark"] .bv-newsletter-description {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .bv-footer-col a:hover {
+  color: #c084fc !important;
+}
+
+html[data-theme="dark"] .bv-newsletter,
+html[data-theme="dark"] .bv-newsletter-card {
+  background: #151c2c !important;
+  border-color: #26334d !important;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4) !important;
+}
+
+html[data-theme="dark"] .bv-social-icon {
+  background: #1e293b !important;
+  color: #cbd5e1 !important;
+  border-color: #334155 !important;
+}
+
+html[data-theme="dark"] .bv-social-icon:hover {
+  background: #9333ea !important;
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .bv-footer-bottom {
+  border-top-color: #26334d !important;
+  color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .bv-footer-bottom a {
+  color: #cbd5e1 !important;
+}

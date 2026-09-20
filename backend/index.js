@@ -1,3 +1,4 @@
+/* global process */
 import express from "express";
 import cors from "cors";
 import { v4 as uuidv4 } from "uuid";
@@ -23,6 +24,11 @@ let bikes = [
     price: 150000,
     category: "Cruiser",
     imageUrl: "https://images.pexels.com/photos/6332594/pexels-photo-6332594.jpeg",
+    images: [
+      "https://images.pexels.com/photos/6332594/pexels-photo-6332594.jpeg",
+      "/Images/classic350.jpg",
+      "/Images/meteor350.jpg"
+    ],
     dealer: "dealer",
     rating: 4.7,
     description: "Classic styling with modern features and smooth cruising performance.",
@@ -35,6 +41,11 @@ let bikes = [
     price: 190000,
     category: "Sport",
     imageUrl: "https://images.pexels.com/photos/1069553/pexels-photo-1069553.jpeg",
+    images: [
+      "https://images.pexels.com/photos/1069553/pexels-photo-1069553.jpeg",
+      "/Images/R15.jpg",
+      "/Images/rs.jpg"
+    ],
     dealer: "dealer",
     rating: 4.6,
     description: "Aerodynamic design with track-inspired performance for sports bike enthusiasts.",
@@ -47,6 +58,11 @@ let bikes = [
     price: 1650000,
     category: "Sport",
     imageUrl: "/Images/ninja.jpg",
+    images: [
+      "/Images/ninja.jpg",
+      "/Images/Ninja H2.png",
+      "/Images/ZX 10R.png"
+    ],
     dealer: "dealer",
     rating: 4.9,
     description: "Championship winning track superbike with unmatched aerodynamics and power.",
@@ -59,6 +75,11 @@ let bikes = [
     price: 135000,
     category: "Electric",
     imageUrl: "/Images/RV400.jpg",
+    images: [
+      "/Images/RV400.jpg",
+      "/Images/RV.jpg",
+      "/Images/EE.jpg"
+    ],
     dealer: "dealer",
     rating: 4.5,
     description: "India's first AI-enabled electric motorcycle with customizable engine sounds.",
@@ -356,6 +377,76 @@ router.delete("/admin/bikes/:id", (req, res) => {
 });
 
 // =========================================================
+// AI RECOMMENDATIONS ENDPOINT
+// =========================================================
+
+router.post("/recommendations", (req, res) => {
+  const { maxBudget, category, fuelType } = req.body;
+  const budget = Number(maxBudget) || 2000000;
+
+  let matches = bikes.filter((b) => Number(b.price) <= budget);
+
+  if (category && category !== "All") {
+    matches = matches.filter((b) => (b.category || "").toLowerCase() === category.toLowerCase());
+  }
+
+  if (fuelType === "Electric") {
+    matches = matches.filter((b) => (b.category || "").toLowerCase() === "electric");
+  } else if (fuelType === "Petrol") {
+    matches = matches.filter((b) => (b.category || "").toLowerCase() !== "electric");
+  }
+
+  if (matches.length === 0) {
+    matches = bikes.slice(0, 3);
+  }
+
+  const results = matches.map((bike) => {
+    let score = 82;
+    if (bike.price <= budget * 0.9) score += 10;
+    if (bike.rating >= 4.7) score += 5;
+    return {
+      ...bike,
+      matchScore: Math.min(score, 99),
+      matchReason: `${bike.category} • Top Rated Performance (${bike.rating}★)`
+    };
+  }).sort((a, b) => b.matchScore - a.matchScore);
+
+  return res.json(results.slice(0, 3));
+});
+
+// =========================================================
+// DEALER ANALYTICS ENDPOINT
+// =========================================================
+
+router.get("/dealer/analytics/:dealerName", (req, res) => {
+  const dealer = (req.params.dealerName || "").toLowerCase();
+  const dealerBikes = bikes.filter((b) => (b.dealer || "").toLowerCase() === dealer || dealer === "dealer");
+
+  const totalListings = dealerBikes.length;
+  const inStockCount = dealerBikes.filter((b) => (Number(b.stock) || 0) > 0).length;
+  const outOfStockCount = totalListings - inStockCount;
+
+  const categoryCounts = {};
+  dealerBikes.forEach((b) => {
+    const cat = b.category || "Other";
+    categoryCounts[cat] = (categoryCounts[cat] || 0) + 1;
+  });
+
+  const totalRevenue = orders
+    .filter((o) => !o.archived)
+    .reduce((sum, o) => sum + (Number(o.totalAmount || o.amount) || 0), 0);
+
+  return res.json({
+    totalListings,
+    inStockCount,
+    outOfStockCount,
+    totalOrders: orders.filter((o) => !o.archived).length,
+    totalRevenue,
+    categoryCounts,
+  });
+});
+
+// =========================================================
 // CART ENDPOINTS
 // =========================================================
 
@@ -597,7 +688,6 @@ router.post("/orders/create-after-payment", (req, res) => {
 });
 
 router.post("/orders", (req, res) => {
-  const { orderId, email, bikeId, address, quantity } = req.body;
   return router.handle({ ...req, url: "/orders/create-after-payment" }, res);
 });
 

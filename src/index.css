@@ -10,6 +10,22 @@
   --muted: #64748b;
   --border: #e2e8f0;
   --shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+  --card-bg: #ffffff;
+  --text-primary: #0f172a;
+  --input-bg: #f8fafc;
+}
+
+[data-theme="dark"] {
+  --bg: #0f172a;
+  --surface: #1e293b;
+  --surface-alt: #334155;
+  --text: #f8fafc;
+  --muted: #94a3b8;
+  --border: #334155;
+  --shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+  --card-bg: #1e293b;
+  --text-primary: #f8fafc;
+  --input-bg: #334155;
 }
 
 /* RESET */
@@ -21,11 +37,65 @@
 
 /* BODY */
 body {
-  background: linear-gradient(135deg, #f8fbff 0%, #eef4ff 100%);
-  color: var(--text);
+  background: var(--bg, #f5f7fb);
+  color: var(--text, #0f172a);
   font-family: "Inter", "Segoe UI", sans-serif;
   min-height: 100vh;
   line-height: 1.5;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* GLOBAL DARK MODE OVERRIDES */
+[data-theme="dark"] body {
+  background-color: #0f172a !important;
+  background-image: none !important;
+  color: #f8fafc !important;
+}
+
+[data-theme="dark"] .navbar,
+[data-theme="dark"] .bike-details-page-wrapper,
+[data-theme="dark"] .bike-details,
+[data-theme="dark"] .bike-card,
+[data-theme="dark"] .card,
+[data-theme="dark"] .panel,
+[data-theme="dark"] .dashboard,
+[data-theme="dark"] .sidebar,
+[data-theme="dark"] .main,
+[data-theme="dark"] .bike-list-container,
+[data-theme="dark"] .featured-container,
+[data-theme="dark"] .chart-card,
+[data-theme="dark"] .metric-card,
+[data-theme="dark"] .footer,
+[data-theme="dark"] .specs-table,
+[data-theme="dark"] .specs-table tr,
+[data-theme="dark"] .specs-table td,
+[data-theme="dark"] .specs-table th {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+
+[data-theme="dark"] h1,
+[data-theme="dark"] h2,
+[data-theme="dark"] h3,
+[data-theme="dark"] h4,
+[data-theme="dark"] h5,
+[data-theme="dark"] h6,
+[data-theme="dark"] p,
+[data-theme="dark"] span,
+[data-theme="dark"] label,
+[data-theme="dark"] div,
+[data-theme="dark"] td,
+[data-theme="dark"] th {
+  color: #f8fafc;
+}
+
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  background-color: #334155 !important;
+  color: #f8fafc !important;
+  border-color: #475569 !important;
 }
 
 /* ROOT */
@@ -124,3 +194,67 @@ a {
   background: linear-gradient(135deg, var(--primary), var(--secondary));
   border-radius: 999px;
 }
+
+/* =========================================================
+   FULL DARK MODE RULES FOR ALL PAGE CONTAINERS
+========================================================= */
+
+body.dark-mode,
+[data-theme="dark"] body {
+  background: #0f172a !important;
+  color: #f8fafc !important;
+}
+
+body.dark-mode .navbar,
+body.dark-mode .nav-search,
+body.dark-mode .nav-cart-btn,
+body.dark-mode .bike-details-page-wrapper,
+body.dark-mode .bike-details,
+body.dark-mode .bike-card,
+body.dark-mode .card,
+body.dark-mode .panel,
+body.dark-mode .dashboard,
+body.dark-mode .sidebar,
+body.dark-mode .main,
+body.dark-mode .bike-list-container,
+body.dark-mode .featured-container,
+body.dark-mode .chart-card,
+body.dark-mode .metric-card,
+body.dark-mode .footer,
+body.dark-mode .specs-table,
+body.dark-mode .specs-table tr,
+body.dark-mode .specs-table td,
+body.dark-mode .specs-table th,
+body.dark-mode .wizard-modal,
+body.dark-mode .slider-container,
+body.dark-mode .recommend-card,
+body.dark-mode .option-chip {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}
+
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3,
+body.dark-mode h4,
+body.dark-mode h5,
+body.dark-mode h6,
+body.dark-mode p,
+body.dark-mode span,
+body.dark-mode label,
+body.dark-mode div,
+body.dark-mode td,
+body.dark-mode th,
+body.dark-mode a {
+  color: #f8fafc;
+}
+
+body.dark-mode input,
+body.dark-mode select,
+body.dark-mode textarea {
+  background-color: #334155 !important;
+  color: #f8fafc !important;
+  border-color: #475569 !important;
+}
+

@@ -184,3 +184,111 @@ body {
 
   border-radius: var(--radius-lg);
 }
+
+/* =========================================================
+   DARK MODE SYSTEM OVERRIDES
+========================================================= */
+
+html[data-theme="dark"],
+body.dark-mode {
+  --bg: #0b0f19 !important;
+  --surface: #151c2c !important;
+  --surface-soft: #1e293b !important;
+  --text: #f8fafc !important;
+  --text-dark: #ffffff !important;
+  --muted: #94a3b8 !important;
+  --muted-light: #64748b !important;
+  --border: #26334d !important;
+  --border-light: #1e293b !important;
+  --glass: rgba(21, 28, 44, 0.85) !important;
+  --glass-border: rgba(255, 255, 255, 0.1) !important;
+  background-color: #0b0f19 !important;
+  background-image: none !important;
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] body,
+html[data-theme="dark"] .welcome-page,
+html[data-theme="dark"] .welcome-hero,
+html[data-theme="dark"] .welcome-container {
+  background: #0b0f19 !important;
+  background-image: none !important;
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .navbar {
+  background: rgba(15, 23, 42, 0.9) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.1) !important;
+}
+
+html[data-theme="dark"] .nav-search {
+  background: rgba(30, 41, 59, 0.8) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+}
+
+html[data-theme="dark"] .nav-search input {
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .nav-links li a {
+  color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .nav-links li:hover a,
+html[data-theme="dark"] .nav-links li.active a {
+  color: #c084fc !important;
+}
+
+html[data-theme="dark"] .nav-cart-btn {
+  background: rgba(30, 41, 59, 0.8) !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .card,
+html[data-theme="dark"] .panel,
+html[data-theme="dark"] .bike-card,
+html[data-theme="dark"] .glass-card,
+html[data-theme="dark"] .bike-details,
+html[data-theme="dark"] .bike-details-page-wrapper,
+html[data-theme="dark"] .bike-list-container,
+html[data-theme="dark"] .featured-container,
+html[data-theme="dark"] .categories-container,
+html[data-theme="dark"] .blog-page,
+html[data-theme="dark"] .contact-page,
+html[data-theme="dark"] .dashboard,
+html[data-theme="dark"] .chart-card,
+html[data-theme="dark"] .metric-card,
+html[data-theme="dark"] .wizard-modal,
+html[data-theme="dark"] .hero-right,
+html[data-theme="dark"] .hero-card-floating,
+html[data-theme="dark"] .footer {
+  background: #151c2c !important;
+  color: #f8fafc !important;
+  border-color: #26334d !important;
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4) !important;
+}
+
+html[data-theme="dark"] h1,
+html[data-theme="dark"] h2,
+html[data-theme="dark"] h3,
+html[data-theme="dark"] h4,
+html[data-theme="dark"] h5,
+html[data-theme="dark"] h6,
+html[data-theme="dark"] p,
+html[data-theme="dark"] span:not(.logo),
+html[data-theme="dark"] label,
+html[data-theme="dark"] strong,
+html[data-theme="dark"] b,
+html[data-theme="dark"] div,
+html[data-theme="dark"] li {
+  color: #f8fafc;
+}
+
+html[data-theme="dark"] input,
+html[data-theme="dark"] select,
+html[data-theme="dark"] textarea {
+  background-color: #1e293b !important;
+  color: #f8fafc !important;
+  border-color: #334155 !important;
+}

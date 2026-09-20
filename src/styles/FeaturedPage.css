@@ -1772,3 +1772,82 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* =========================================================
+   FEATURED PAGE DARK MODE OVERRIDES
+========================================================= */
+
+html[data-theme="dark"] .featured-page-wrapper {
+  background: #0b0f19 !important;
+  color: #f8fafc !important;
+}
+
+html[data-theme="dark"] .featured-hero {
+  background: linear-gradient(135deg, #0b0f19 0%, #151c2c 100%) !important;
+  border-bottom-color: #26334d !important;
+}
+
+html[data-theme="dark"] .featured-filter-section {
+  background: rgba(21, 28, 44, 0.9) !important;
+  border-bottom-color: #26334d !important;
+}
+
+html[data-theme="dark"] .brand-chip {
+  background: #1e293b !important;
+  color: #94a3b8 !important;
+  border-color: #334155 !important;
+}
+
+html[data-theme="dark"] .brand-chip.active {
+  color: #ffffff !important;
+  background: linear-gradient(135deg, #7c3aed, #d946ef) !important;
+}
+
+html[data-theme="dark"] .featured-card {
+  background: #151c2c !important;
+  border-color: #26334d !important;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4) !important;
+}
+
+html[data-theme="dark"] .featured-card:hover {
+  border-color: #9333ea !important;
+  box-shadow: 0 20px 45px rgba(147, 51, 234, 0.25) !important;
+}
+
+html[data-theme="dark"] .card-image-box {
+  background: #1e293b !important;
+}
+
+html[data-theme="dark"] .card-brand {
+  color: #c084fc !important;
+}
+
+html[data-theme="dark"] .card-title {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .card-specs {
+  color: #cbd5e1 !important;
+}
+
+html[data-theme="dark"] .card-price {
+  color: #c084fc !important;
+}
+
+html[data-theme="dark"] .price-label {
+  color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .featured-section-heading h2 {
+  color: #ffffff !important;
+}
+
+html[data-theme="dark"] .featured-section-heading p {
+  color: #94a3b8 !important;
+}
+
+html[data-theme="dark"] .bike-count {
+  background: #1e293b !important;
+  color: #94a3b8 !important;
+  border-color: #334155 !important;
+}

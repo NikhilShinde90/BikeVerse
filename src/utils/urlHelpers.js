@@ -1,72 +1,28 @@
 export const getImageUrl = (imageUrl) => {
-  const serverBase = "https://bikeverse-backend.onrender.com";
+  const defaultFallback = "https://images.pexels.com/photos/2116475/pexels-photo-2116475.jpeg";
 
-  // No image
   if (!imageUrl) {
-    return "/Images/placeholder.jpg";
+    return defaultFallback;
   }
 
-  // Remove accidental spaces
   imageUrl = String(imageUrl).trim();
 
-  // =====================================================
-  // FRONTEND PUBLIC IMAGES
-  // These are inside:
-  // frontend/public/Images/
-  // =====================================================
-
-  if (
-    imageUrl.startsWith("/Images/") ||
-    imageUrl.startsWith("/images/")
-  ) {
+  // If already a full http/https URL
+  if (imageUrl.startsWith("http://") || imageUrl.startsWith("https://")) {
     return imageUrl;
   }
 
-  // =====================================================
-  // ALREADY A FULL URL
-  // =====================================================
-
-  if (imageUrl.startsWith("https://")) {
+  // Frontend public static images (/Images/ or /images/)
+  if (imageUrl.toLowerCase().startsWith("/images/")) {
     return imageUrl;
   }
 
-  if (imageUrl.startsWith("http://")) {
-    // Old localhost backend URL
-    if (imageUrl.startsWith("http://localhost:8080")) {
-      return imageUrl.replace(
-        "http://localhost:8080",
-        serverBase
-      );
-    }
-
-    return imageUrl;
-  }
-
-  // =====================================================
-  // BACKEND UPLOAD PATH
-  //
-  // Example:
-  // /uploads/images/bmw.jpg
-  // =====================================================
-
+  // Backend upload path
   if (imageUrl.startsWith("/uploads/")) {
+    const serverBase = "http://localhost:8081";
     return `${serverBase}${imageUrl}`;
   }
 
-  // =====================================================
-  // OTHER BACKEND RELATIVE PATH
-  // =====================================================
-
-  if (imageUrl.startsWith("/")) {
-    return `${serverBase}${imageUrl}`;
-  }
-
-  // =====================================================
-  // ONLY FILENAME
-  //
-  // Example:
-  // bmw.jpg
-  // =====================================================
-
-  return `${serverBase}/bikes/${imageUrl}`;
+  // Fallback Pexels image if unspecified format
+  return defaultFallback;
 };

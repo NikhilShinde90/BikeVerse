@@ -4,6 +4,7 @@ import { toast } from "react-toastify";
 
 import api from "../services/api";
 import { getImageUrl } from "../utils/urlHelpers";
+import { SkeletonGrid } from "../components/SkeletonCard";
 
 import {
   FiStar,
@@ -709,22 +710,7 @@ const FeaturedPage = () => {
         ================================================= */}
 
         {loading ? (
-
-          <div className="featured-loading">
-
-            <div className="spinner" />
-
-            <h3>
-              Loading Featured Bikes
-            </h3>
-
-            <p>
-              Finding the best motorcycles
-              for you...
-            </p>
-
-          </div>
-
+          <SkeletonGrid count={6} />
         ) : displayBikes.length === 0 ? (
 
           /* =================================================

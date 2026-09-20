@@ -1,47 +1,40 @@
-import { useEffect, useState } from "react";
+/* eslint-disable react-hooks/set-state-in-effect */
+import { useEffect, useState, useCallback } from "react";
 import { FiUser, FiMail, FiPhone, FiMapPin, FiEdit2 } from "react-icons/fi";
 import { toast } from "react-toastify";
 import api from "../services/api";
 import "../styles/Profile.css";
 
 const Profile = () => {
-  const loggedUser = JSON.parse(localStorage.getItem("user"));
+  const storedUserStr = localStorage.getItem("user");
+  const loggedUser = storedUserStr ? JSON.parse(storedUserStr) : null;
 
-  const [profile, setProfile] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    address: "",
-    role: "",
-  });
+  const [profile, setProfile] = useState(() => ({
+    name: loggedUser?.name || loggedUser?.displayName || "User",
+    email: loggedUser?.email || "",
+    phone: loggedUser?.phone || "",
+    address: loggedUser?.address || localStorage.getItem("address") || "",
+    role: loggedUser?.role || "USER",
+  }));
 
   const [editing, setEditing] = useState(false);
 
-  useEffect(() => {
-    if (loggedUser) {
-      setProfile({
-        name: loggedUser.name || loggedUser.displayName || "User",
-        email: loggedUser.email || "",
-        phone: loggedUser.phone || "",
-        address: loggedUser.address || localStorage.getItem("address") || "",
-        role: loggedUser.role || "USER",
-      });
-    }
-
-    if (loggedUser?.email) {
-      loadProfile();
-    }
-  }, []);
-
-  const loadProfile = async () => {
+  const loadProfile = useCallback(async (userEmail) => {
+    if (!userEmail) return;
     try {
-      const res = await api.get(`/users/profile/${loggedUser.email}`);
+      const res = await api.get(`/users/profile/${userEmail}`);
       setProfile(res.data);
     } catch (err) {
       console.error(err);
       toast.error("Unable to load profile");
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    if (loggedUser?.email) {
+      loadProfile(loggedUser.email);
+    }
+  }, [loggedUser?.email, loadProfile]);
 
   const handleChange = (e) => {
     setProfile({

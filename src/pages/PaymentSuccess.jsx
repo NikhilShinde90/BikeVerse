@@ -53,23 +53,16 @@ const PaymentSuccess = () => {
   // =====================================================
 
   useEffect(() => {
-
-    if (!orderId) {
-
-      setStatus("failed");
-
-      setMessage(
-        "Order ID was not found."
-      );
-
-      return;
-    }
-
-
     let cancelled = false;
 
-
     const processPayment = async () => {
+      if (!orderId) {
+        if (!cancelled) {
+          setStatus("failed");
+          setMessage("Order ID was not found.");
+        }
+        return;
+      }
 
       try {
 
